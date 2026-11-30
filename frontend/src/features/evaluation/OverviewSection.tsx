@@ -1,13 +1,14 @@
 /**
- * Overview: how the selected test run went, in three numbers and a note about
- * anything that did not finish. Details live in the other sections.
+ * Overview: how the selected test run went, in a few numbers, one safety check
+ * and a note about anything that did not finish. Details live in the other
+ * sections.
  */
 import { AlertTriangle } from "lucide-react";
 import type { EvalMetrics, EvalRun, EvalTargets } from "../../types/api";
 import { Fact, Panel } from "../../components/ui/primitives";
 import { Chip } from "../../components/ui/chips";
 import { int, istDateTime, pct } from "../../lib/format";
-import { atLeast, atMost, headline } from "./numbers";
+import { atLeast, atMost, headline, STATUS_META } from "./numbers";
 import { RunNotReady } from "./RunNotReady";
 import { SectionHeader } from "./SectionHeader";
 import type { SectionProps } from "./sectionTypes";
@@ -31,14 +32,28 @@ function Numbers({ m, targets }: { m: EvalMetrics; targets: EvalTargets | undefi
         status={atLeast(h.honest, targets?.strict_accuracy_min)}
         target={targets && `at least ${pct(targets.strict_accuracy_min)}`}
       />
-      <TargetTile
-        label="Mules closed"
-        value={int(m.mules_closed)}
-        hint="real mule accounts wrongly closed"
-        status={atMost(m.mules_closed, targets?.mules_closed_max)}
-        target={targets && `at most ${targets.mules_closed_max}`}
-      />
+      {m.evidence_recall !== undefined && (
+        <TargetTile
+          label="Evidence found"
+          value={pct(m.evidence_recall, 1)}
+          hint={`${m.evidence_signs_found ?? 0} of ${m.evidence_signs_expected ?? 0} planted signs`}
+          status={atLeast(m.evidence_recall, targets?.evidence_recall_min)}
+          target={targets && `at least ${pct(targets.evidence_recall_min)}`}
+        />
+      )}
     </div>
+  );
+}
+
+/** Things that must stay at zero, listed apart from the headline numbers. */
+function Safety({ m, targets }: { m: EvalMetrics; targets: EvalTargets | undefined }) {
+  const status = STATUS_META[atMost(m.mules_closed, targets?.mules_closed_max)];
+  return (
+    <Panel title="Safety check" bodyClass="px-3 py-2">
+      <Fact label="Real mule accounts wrongly closed" mono>
+        {int(m.mules_closed)} <span style={{ color: status.color }}>· {status.label}</span>
+      </Fact>
+    </Panel>
   );
 }
 
@@ -78,6 +93,7 @@ export function OverviewSection({ run, results, targets }: SectionProps) {
       {m ? (
         <>
           <Numbers m={m} targets={targets} />
+          <Safety m={m} targets={targets} />
           <Unfinished run={run} m={m} />
         </>
       ) : (

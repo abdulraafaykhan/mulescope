@@ -525,6 +525,13 @@ export interface ActionPatch {
 
 // --- evals (written by `uv run evals`, read by GET /evals/runs) -------------
 
+/** Planted warning signs found per scenario family (mule, seller, group, ...). */
+export interface EvalFamilyRecall {
+  expected: number;
+  found: number;
+  recall: number | null;
+}
+
 /** A confusion-table column: a decision, or `error` for a failed case or one with no decision. */
 export type EvalColumn = Disposition | "error";
 
@@ -554,6 +561,11 @@ export interface EvalMetrics {
   per_class?: Record<Disposition, EvalDecisionScores>;
   macro_f1?: number | null;
   balanced_accuracy?: number | null;
+  // Added by metrics_version 3 (evidence recall).
+  evidence_recall?: number | null;
+  evidence_signs_expected?: number;
+  evidence_signs_found?: number;
+  evidence_by_family?: Record<string, EvalFamilyRecall>;
   citation_validity: number;
   claim_coverage: number;
   tipping_off_violations: number;
@@ -597,6 +609,13 @@ export interface EvalResult {
   latency_ms: number;
   tokens: number;
   error?: string | null;
+  // Evidence recall (metrics_version 3). Evidence keys look like `signal:fast_exit`.
+  evidence_expected?: string[];
+  evidence_found?: string[];
+  evidence_missing?: string[];
+  /** Signs that fired but were not planted. Information only. */
+  evidence_extra?: string[];
+  evidence_recall?: number | null;
 }
 
 /** Pass marks from config/evals.yaml. */
@@ -604,6 +623,7 @@ export interface EvalTargets {
   completion_rate_min: number;
   strict_accuracy_min: number;
   mules_closed_max: number;
+  evidence_recall_min: number;
 }
 
 export interface EvalRunDetail {

@@ -3,13 +3,13 @@
  * stays in the URL (`?run=`), so moving between sections keeps the same run.
  */
 import { NavLink } from "react-router";
-import { SECTIONS } from "./sections";
+import type { EvalSection } from "./sections";
 
 function rowClass({ isActive }: { isActive: boolean }) {
   return `flex h-9 items-center gap-2.5 rounded-md px-3 text-sm ${isActive ? "bg-elevated font-medium text-primary" : "text-secondary hover:bg-elevated/60 hover:text-primary"}`;
 }
 
-export function SideMenu({ search }: { search: string }) {
+export function SideMenu({ sections, search }: { sections: EvalSection[]; search: string }) {
   return (
     <aside className="no-print flex w-56 shrink-0 flex-col border-r border-line bg-panel">
       <div className="px-4 pt-4 pb-3">
@@ -17,7 +17,7 @@ export function SideMenu({ search }: { search: string }) {
         <p className="mt-0.5 text-xs text-muted">Practice test on planted cases</p>
       </div>
       <nav aria-label="Evaluation sections" className="flex flex-col gap-0.5 px-2">
-        {SECTIONS.map(({ id, label, icon: Icon }) => (
+        {sections.map(({ id, label, icon: Icon }) => (
           <NavLink key={id} to={{ pathname: `/evaluation/${id}`, search }} className={rowClass}>
             <Icon size={15} aria-hidden /> {label}
           </NavLink>

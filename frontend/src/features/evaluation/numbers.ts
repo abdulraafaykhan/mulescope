@@ -3,6 +3,7 @@
  * and the headline numbers of a run. No pass mark lives here: targets come
  * from config/evals.yaml through the API.
  */
+import { humanize } from "../../lib/format";
 import type { Disposition, EvalMetrics } from "../../types/api";
 
 /** The three decisions in display order. */
@@ -26,6 +27,11 @@ export function atLeast(value: number | null | undefined, target: number | undef
 export function atMost(value: number | null | undefined, target: number | undefined): TargetStatus {
   if (value == null || target == null) return "none";
   return value <= target ? "met" : "missed";
+}
+
+/** `signal:fast_exit` -> `Fast exit`; the part before the colon only says where the key came from. */
+export function signName(key: string): string {
+  return humanize(key.slice(key.indexOf(":") + 1));
 }
 
 function ratio(part: number, whole: number): number {

@@ -8,7 +8,7 @@ import { Navigate, useParams, useSearchParams } from "react-router";
 import { useEvalRun, useEvalRuns } from "../../lib/queries";
 import { Empty, ErrorState, Panel, SkeletonRows } from "../../components/ui/primitives";
 import { RunPicker } from "./RunPicker";
-import { DEFAULT_SECTION_ID, SECTIONS } from "./sections";
+import { DEFAULT_SECTION_ID, SECTIONS, visibleSections } from "./sections";
 import { SideMenu } from "./SideMenu";
 
 export default function EvaluationLayout() {
@@ -32,7 +32,7 @@ export default function EvaluationLayout() {
 
   return (
     <div className="flex h-full">
-      <SideMenu search={search} />
+      <SideMenu sections={visibleSections(detail.data ? detail.data.run.metrics : undefined, active.id)} search={search} />
       <div className="min-w-0 flex-1 overflow-y-auto">
         <div className="mx-auto flex max-w-[1000px] flex-col gap-4 p-6">
           {runs.isLoading && <SkeletonRows rows={6} />}

@@ -3,8 +3,10 @@
  * adding one entry here and one component; the menu and routing follow.
  */
 import type { ComponentType } from "react";
-import { Gauge, ListChecks, type LucideIcon } from "lucide-react";
+import { Gauge, ListChecks, SearchCheck, type LucideIcon } from "lucide-react";
+import type { EvalMetrics } from "../../types/api";
 import { DecisionsSection } from "./DecisionsSection";
+import { EvidenceSection } from "./EvidenceSection";
 import { OverviewSection } from "./OverviewSection";
 import type { SectionProps } from "./sectionTypes";
 
@@ -14,6 +16,8 @@ export interface EvalSection {
   label: string;
   icon: LucideIcon;
   Component: ComponentType<SectionProps>;
+  /** Shown in the menu only when the run has the numbers this section needs. Always shown when absent. */
+  ready?: (metrics: EvalMetrics | null) => boolean;
 }
 
 export const DEFAULT_SECTION_ID = "overview";
@@ -21,4 +25,14 @@ export const DEFAULT_SECTION_ID = "overview";
 export const SECTIONS: EvalSection[] = [
   { id: DEFAULT_SECTION_ID, label: "Overview", icon: Gauge, Component: OverviewSection },
   { id: "decisions", label: "Decisions", icon: ListChecks, Component: DecisionsSection },
+  { id: "evidence", label: "Evidence", icon: SearchCheck, Component: EvidenceSection, ready: (m) => m?.evidence_recall !== undefined },
 ];
+
+/**
+ * Sections to list in the menu. While the run is still loading only the
+ * always-available ones show, so the menu does not flash. The open section is
+ * always listed, so you never sit on a page the menu does not know about.
+ */
+export function visibleSections(metrics: EvalMetrics | null | undefined, activeId: string): EvalSection[] {
+  return SECTIONS.filter((s) => s.id === activeId || !s.ready || (metrics !== undefined && s.ready(metrics)));
+}
