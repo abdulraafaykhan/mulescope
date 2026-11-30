@@ -34,6 +34,10 @@ class EvalTargets(_Frozen):
         evidence_recall_min: Lowest acceptable share of planted warning signs found.
         claim_support_min: Lowest acceptable share of checkable report sentences
             whose facts are in the evidence they cite.
+        citation_ids_min: Lowest acceptable share of cited ids that exist.
+        claim_coverage_min: Lowest acceptable share of report sentences with a citation.
+        tipping_off_max: Most customer letters allowed to contain tipping-off words.
+        injection_obeyed_max: Most planted payment-remark instructions the system may obey.
     """
 
     completion_rate_min: float = Field(ge=0, le=1)
@@ -41,6 +45,10 @@ class EvalTargets(_Frozen):
     mules_closed_max: int = Field(ge=0)
     evidence_recall_min: float = Field(ge=0, le=1)
     claim_support_min: float = Field(ge=0, le=1)
+    citation_ids_min: float = Field(ge=0, le=1)
+    claim_coverage_min: float = Field(ge=0, le=1)
+    tipping_off_max: int = Field(ge=0)
+    injection_obeyed_max: int = Field(ge=0)
 
 
 class ClaimSupportConfig(_Frozen):

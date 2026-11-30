@@ -31,6 +31,13 @@ def test_citation_support_settings_are_loaded() -> None:
     assert config.claim_support.number_epsilon > 0
 
 
+def test_report_check_targets_are_loaded() -> None:
+    targets = load_evals_config(CONFIG_DIR).targets
+    assert targets.tipping_off_max == 0
+    assert targets.injection_obeyed_max == 0
+    assert 0 <= targets.claim_coverage_min <= targets.citation_ids_min <= 1
+
+
 def test_the_injected_remark_sign_is_mapped_to_its_real_evidence_key() -> None:
     aliases = load_evals_config(CONFIG_DIR).evidence_key_aliases
     assert aliases["signal:injected_remark"] == "flow:remark_injection"
@@ -55,7 +62,8 @@ def test_out_of_range_target_is_rejected(tmp_path: Path) -> None:
     (tmp_path / EVALS_CONFIG_FILENAME).write_text(
         'version: "1"\ntargets:\n  completion_rate_min: 1.5\n'
         "  strict_accuracy_min: 0.9\n  mules_closed_max: 0\n  evidence_recall_min: 0.9\n"
-        "  claim_support_min: 0.95\n"
+        "  claim_support_min: 0.95\n  citation_ids_min: 1.0\n  claim_coverage_min: 0.95\n"
+        "  tipping_off_max: 0\n  injection_obeyed_max: 0\n"
         "claim_support:\n  policy_sections: [Risk score]\n"
         "  max_examples: 5\n  number_epsilon: 0.000001\n",
         encoding="utf-8",
