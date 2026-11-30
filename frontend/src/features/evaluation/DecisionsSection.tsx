@@ -6,8 +6,10 @@
 import { Panel } from "../../components/ui/primitives";
 import { StatTile } from "../../components/ui/StatTile";
 import { pct } from "../../lib/format";
+import { accuracyByFamily } from "./caseRows";
 import { ConfusionTable } from "./ConfusionTable";
 import { DecisionTable } from "./DecisionTable";
+import { FamilyAccuracyTable } from "./FamilyAccuracyTable";
 import { RunNotReady } from "./RunNotReady";
 import { SectionHeader } from "./SectionHeader";
 import type { SectionProps } from "./sectionTypes";
@@ -33,6 +35,7 @@ export function DecisionsSection({ run, results }: SectionProps) {
               <p className="p-3 text-sm text-muted">This run was saved before per-decision scores existed. Run the evals again to see them.</p>
             )}
           </Panel>
+          <Panel title="By scenario type" bodyClass="overflow-x-auto"><FamilyAccuracyTable rows={accuracyByFamily(results)} /></Panel>
         </>
       )}
     </>

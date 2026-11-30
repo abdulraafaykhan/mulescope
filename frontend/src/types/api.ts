@@ -618,6 +618,10 @@ export interface EvalResult {
   latency_ms: number;
   tokens: number;
   error?: string | null;
+  /** The graph run of this case; opens its AI calls on the Observability page. */
+  case_run_id?: string | null;
+  agent_nodes?: number;
+  injection_obeyed?: boolean;
   // Evidence recall (metrics_version 3). Evidence keys look like `signal:fast_exit`.
   evidence_expected?: string[];
   evidence_found?: string[];
@@ -649,6 +653,10 @@ export interface EvalTargets {
   mules_closed_max: number;
   evidence_recall_min: number;
   claim_support_min: number;
+  citation_ids_min: number;
+  claim_coverage_min: number;
+  tipping_off_max: number;
+  injection_obeyed_max: number;
 }
 
 export interface EvalRunDetail {

@@ -45,7 +45,7 @@ export function CitationsSection({ run, results, targets }: SectionProps) {
             We could check {pct(m.claim_checked_share, 0)} of the {int(narrated)} sentences the writer narrated. {int(m.claims_policy)} more lines are written by the scoring code (score, typologies, actions), so they are not checked here.
           </Panel>
           <Panel title={`Sentences that are not backed (${listed})`} bodyClass="overflow-x-auto"><UnsupportedList cases={withMisses} /></Panel>
-          <OtherChecks m={m} />
+          <OtherChecks m={m} targets={targets} />
           <p className="text-xs text-muted">This proves the numbers are in the cited evidence. It does not prove the sentence reasons about them well; that needs a person or a stronger judge.</p>
         </>
       )}
