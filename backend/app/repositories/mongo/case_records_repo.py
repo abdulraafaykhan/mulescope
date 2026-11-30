@@ -58,6 +58,14 @@ class MongoReportRepository:
     async def latest(self, case_id: str) -> dict[str, Any] | None:
         return plain(await self._col.find_one({"case_id": case_id}, sort=[("version", -1)]))
 
+    async def latest_for_run(self, case_id: str, run_id: str) -> dict[str, Any] | None:
+        """Newest report written by one run, not by a later run of the same case.
+
+        Why: the evals score what a given run produced; ``latest`` could return a
+        report from a later run if the case was investigated again.
+        """
+        return plain(await self._col.find_one({"case_id": case_id, "run_id": run_id}, sort=[("version", -1)]))
+
     async def update(self, report_id: str, fields: dict[str, Any]) -> None:
         await self._col.update_one({"_id": report_id}, {"$set": fields})
 

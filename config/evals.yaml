@@ -12,6 +12,8 @@ targets:
   mules_closed_max: 0
   # Planted warning signs that showed up in the case evidence.
   evidence_recall_min: 0.9
+  # Of the report sentences we could check, the share whose facts are in the evidence they cite.
+  claim_support_min: 0.95
 
 # Planted signs the scenarios name but the policy does not score under that name.
 # Left side: the key datagen writes into the answer key. Right side: the evidence
@@ -19,3 +21,17 @@ targets:
 evidence_key_aliases:
   # The policy has no "injected_remark" signal; the flow analyst reports it as this fact.
   "signal:injected_remark": "flow:remark_injection"
+
+# Settings of the citation support check (does the cited evidence back the sentence).
+claim_support:
+  # "## " headings whose lines the scoring code writes itself (score, typologies,
+  # actions). They are counted but not checked against evidence: the Critic
+  # already checks the disposition line, and their numbers come from the policy.
+  policy_sections:
+    - Risk score
+    - Typologies
+    - Recommended disposition and actions
+  # Unsupported sentences kept per case, so the Citations page can show them.
+  max_examples: 5
+  # Slack for floating point when a shown number is compared with the stored value.
+  number_epsilon: 0.000001

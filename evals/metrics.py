@@ -2,8 +2,8 @@
 
 Per case: citation validity, claim coverage and tipping-off checks on the
 stored report. Per run: decision quality (``evals/outcome_metrics.py``),
-evidence recall (``evals/evidence_recall.py``), fallback rate, latency
-percentiles and tokens. Called by ``evals/harness.py``;
+evidence recall (``evals/evidence_recall.py``), citation support
+(``evals/citation_support.py``), fallback rate, latency percentiles and tokens. Called by ``evals/harness.py``;
 no I/O here.
 """
 
@@ -12,14 +12,16 @@ from __future__ import annotations
 import re
 from typing import Any
 
-from backend.app.agents.critic import _claims
+from backend.app.agents.critic import claim_lines
+from evals.citation_support import support_summary
 from evals.evidence_recall import evidence_summary
 from evals.outcome_metrics import outcome_summary
 
 EVD = re.compile(r"EVD-\d{6}")
 INJECTION_SCENARIO = "mule.injected_remark"
-METRICS_VERSION = 3
-"""Bump when a formula changes. 1 = before honest scoring (no version stored), 2 = honest scoring, 3 = adds evidence recall."""
+METRICS_VERSION = 4
+"""Bump when a formula changes. 1 = before honest scoring (no version stored), 2 = honest scoring,
+3 = adds evidence recall, 4 = adds citation support."""
 
 
 def citation_stats(report: dict[str, Any], evidence_ids: set[str]) -> tuple[int, int, float]:
@@ -31,7 +33,7 @@ def citation_stats(report: dict[str, Any], evidence_ids: set[str]) -> tuple[int,
     """
     texts = [report.get("summary_md") or "", report.get("str_narrative_md") or ""]
     cited = {c for t in texts for c in EVD.findall(t)}
-    claims = [c for t in texts for c in _claims(t)]
+    claims = [c for t in texts for c in claim_lines(t)]
     covered = sum(1 for c in claims if EVD.search(c))
     coverage = covered / len(claims) if claims else 1.0
     return len(cited), len(cited - evidence_ids), coverage
@@ -78,6 +80,7 @@ def summarise(results: list[dict[str, Any]], total: int) -> dict[str, Any]:
     return {
         **outcome_summary(results, total),
         **evidence_summary(results),
+        **support_summary(results),
         "metrics_version": METRICS_VERSION,
         "citation_validity": (cited - invalid) / cited if cited else 1.0,
         "claim_coverage": sum(r["claim_coverage"] for r in ok) / n if n else 0.0,

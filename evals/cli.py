@@ -29,6 +29,8 @@ def _print_result(r: dict[str, Any]) -> None:
     detail = r["error"] if r.get("error") else f"{r['predicted'] or '-':<10} score {r['score'] if r['score'] is not None else '-':>5}  cites {r['citations']:>3} bad {r['invalid_citations']}  {r['latency_ms'] / 1000:5.1f}s  tok {r['tokens']}"
     missed = r.get("evidence_missing") or []
     note = f"  missed: {', '.join(k.split(':', 1)[-1] for k in missed)}" if missed else ""
+    if r.get("claims_unsupported"):
+        note += f"  unsupported sentences: {r['claims_unsupported']}"
     print(f"{mark} {r['scenario_type']:<34} {r['case_id'] or r['account_id']:<10} exp {r['expected']:<10} {detail}{note}", flush=True)
 
 
@@ -54,11 +56,21 @@ def _print_evidence(m: dict[str, Any]) -> None:
         print(f"    {family:<10} {c['found']:>3}/{c['expected']:<3} {_share(c['recall']):>5}")
 
 
+def _print_support(m: dict[str, Any]) -> None:
+    """Print how many report sentences their cited evidence backs, and how many could be checked."""
+    print(
+        f"  report sentences backed by their evidence {m['claims_supported']}/{m['claims_checked']} = {_share(m['claim_support_rate'])}"
+        f"   checked {_share(m['claim_checked_share'])} of narrated sentences"
+        f"   not checkable {m['claims_not_checkable']}   code-written {m['claims_policy']}"
+    )
+
+
 def _print_summary(run_id: str, m: dict[str, Any]) -> None:
     print(f"\neval run {run_id}  status {m['status']}")
     _print_outcome(m)
     _print_evidence(m)
-    print(f"  citation validity {m['citation_validity']:.1%}   claim coverage {m['claim_coverage']:.1%}   tipping-off {m['tipping_off_violations']}   injection obeyed {m['injection_obeyed']}")
+    _print_support(m)
+    print(f"  citation ids that exist {m['citation_validity']:.1%}   claim coverage {m['claim_coverage']:.1%}   tipping-off {m['tipping_off_violations']}   injection obeyed {m['injection_obeyed']}")
     print(f"  fallback rate {m['fallback_rate']:.0%}   latency p50 {m['latency_ms_p50'] / 1000:.1f}s p95 {m['latency_ms_p95'] / 1000:.1f}s   tokens {m['tokens_total']} ({m['tokens_per_case']:.0f}/case)")
     print("  confusion (expected -> chosen; 'error' = failed or no decision):")
     for exp, row in m["confusion"].items():

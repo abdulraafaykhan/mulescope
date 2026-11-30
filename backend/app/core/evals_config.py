@@ -32,12 +32,30 @@ class EvalTargets(_Frozen):
         strict_accuracy_min: Lowest acceptable correct / selected cases.
         mules_closed_max: Most real mule accounts the run may close.
         evidence_recall_min: Lowest acceptable share of planted warning signs found.
+        claim_support_min: Lowest acceptable share of checkable report sentences
+            whose facts are in the evidence they cite.
     """
 
     completion_rate_min: float = Field(ge=0, le=1)
     strict_accuracy_min: float = Field(ge=0, le=1)
     mules_closed_max: int = Field(ge=0)
     evidence_recall_min: float = Field(ge=0, le=1)
+    claim_support_min: float = Field(ge=0, le=1)
+
+
+class ClaimSupportConfig(_Frozen):
+    """Settings of the citation support check.
+
+    Attributes:
+        policy_sections: ``##`` headings whose lines the scoring code writes
+            itself. Counted, but not checked against evidence.
+        max_examples: Unsupported sentences kept per case for the UI.
+        number_epsilon: Floating point slack when comparing numbers.
+    """
+
+    policy_sections: list[str] = Field(min_length=1)
+    max_examples: int = Field(ge=0)
+    number_epsilon: float = Field(gt=0)
 
 
 class EvalsConfig(_Frozen):
@@ -49,11 +67,13 @@ class EvalsConfig(_Frozen):
         evidence_key_aliases: Planted sign key -> the evidence key the
             investigation really produces, for signs the policy does not score
             under the planted name.
+        claim_support: Settings of the citation support check.
     """
 
     version: str = Field(min_length=1)
     targets: EvalTargets
     evidence_key_aliases: dict[str, str] = Field(default_factory=dict)
+    claim_support: ClaimSupportConfig
 
 
 def load_evals_config(config_dir: Path) -> EvalsConfig:

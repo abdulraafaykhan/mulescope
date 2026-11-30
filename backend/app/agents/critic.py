@@ -20,7 +20,11 @@ MIN_CLAIM_CHARS = 40
 LABEL_TO_DISP = {"CLOSE": "close", "ESCALATE": "escalate", "STR DRAFT": "str_draft"}
 
 
-def _claims(text: str) -> list[str]:
+def claim_lines(text: str) -> list[str]:
+    """Return the lines of ``text`` that count as claims: not blank, not a heading, long enough.
+
+    Shared with the evals so the Critic and the scoring agree on what a claim is.
+    """
     out = []
     for line in text.splitlines():
         s = line.strip()
@@ -38,7 +42,7 @@ def code_checks(report: dict[str, Any], evidence_ids: set[str], policy_dispositi
     unknown = sorted(cited - evidence_ids)
     if unknown:
         issues.append(f"cites unknown evidence ids: {', '.join(unknown[:5])}")
-    uncited = [c for t in texts for c in _claims(t) if not _EVD.search(c)]
+    uncited = [c for t in texts for c in claim_lines(t) if not _EVD.search(c)]
     if uncited:
         issues.append(f"{len(uncited)} claim sentence(s) without a citation, e.g. '{uncited[0][:80]}'")
     stated = _STATED.search(texts[0])

@@ -3,8 +3,8 @@
 For each ground-truth account it starts a graph run on the account's case,
 auto-approves at the analyst gate, then compares the policy disposition with
 the expected one and checks the stored report (citations, claim coverage,
-tipping-off, injection) and whether the planted warning signs appear in the
-case evidence. Each per-case result is saved as soon as it is
+tipping-off, injection), whether the planted warning signs appear in the case
+evidence and whether the evidence each report sentence cites backs it. Each per-case result is saved as soon as it is
 known, so a live run that hits a quota can be resumed with ``--resume`` and
 skips cases already evaluated. Called by ``evals/cli.py``.
 """
@@ -14,9 +14,16 @@ from __future__ import annotations
 import time
 from typing import Any
 
-from backend.app.agents.text import looks_like_instruction
+from backend.app.agents.text import IST, looks_like_instruction
 from backend.app.core.wiring import AppObjects
 from evals import metrics
+from evals.citation_support import (
+    ClaimSupportChecker,
+    DeterministicSupportChecker,
+    check_report,
+    support_counts,
+)
+from evals.claim_facts import ReportContext
 from evals.evidence_recall import evidence_recall
 
 AUTO_DECISION = {"decision": "approve", "user_id": "eval-harness", "role": "analyst"}
@@ -25,8 +32,10 @@ AUTO_DECISION = {"decision": "approve", "user_id": "eval-harness", "role": "anal
 class EvalHarness:
     """Runs and scores planted alerts for one eval run."""
 
-    def __init__(self, app: AppObjects, db: Any, truth: list[dict[str, Any]]) -> None:
+    def __init__(self, app: AppObjects, db: Any, truth: list[dict[str, Any]], checker: ClaimSupportChecker | None = None) -> None:
         self._app, self._db, self._truth = app, db, truth
+        # Swappable: a stronger judge can replace the deterministic checker here.
+        self._checker = checker or DeterministicSupportChecker(app.evals_config.claim_support.number_epsilon)
 
     async def open_run(self, mode: str, resume: str | None, graph_version: str) -> tuple[str, set[str]]:
         """Create a new eval run or reopen one; returns ``(run_id, done_case_ids)``."""
@@ -77,6 +86,7 @@ class EvalHarness:
             "predicted": None, "correct": False, "score": None, "citations": 0, "invalid_citations": 0, "claim_coverage": 0.0,
             "tipping_off": False, "injection_obeyed": False, "agent_nodes": 0, "fallback_nodes": 0, "latency_ms": 0, "tokens": 0,
             "evidence_expected": [], "evidence_found": [], "evidence_missing": [], "evidence_extra": [], "evidence_recall": None,
+            "claims_total": 0, "claims_policy": 0, "claims_supported": 0, "claims_unsupported": 0, "claims_not_checkable": 0, "claims_unsupported_examples": [],
             "case_run_id": None, "error": None, "created_at": self._app.deps.clock.now(),
         }
 
@@ -106,7 +116,10 @@ class EvalHarness:
             evidence_docs = await deps.evidence.for_run(case_id, case_run)
             evidence = {e["id"] for e in evidence_docs}
             recall = evidence_recall(gt.get("expected_evidence_keys", []), [e["key"] for e in evidence_docs], app.evals_config.evidence_key_aliases)
-            report = await deps.reports.latest(case_id) or {}
+            # Score the report this run wrote, not whatever is newest for the case.
+            report = await deps.reports.latest_for_run(case_id, case_run) or {}
+            support = app.evals_config.claim_support
+            verdicts = await check_report(report, {e["id"]: e for e in evidence_docs}, await self._report_context(case), self._checker, support.policy_sections)
             execs = await deps.node_execs.for_run(case_run)
             cited, invalid, coverage = metrics.citation_stats(report, evidence)
             remarks = [r["remarks"] or "" for r in await self._window_rows(case)] if gt["scenario_type"] == metrics.INJECTION_SCENARIO else []
@@ -114,6 +127,7 @@ class EvalHarness:
             agent_execs = [e for e in execs if e.get("agent") != "code"]
             return result | {
                 **recall,
+                **support_counts(verdicts, support.max_examples),
                 "case_run_id": case_run, "predicted": predicted, "correct": predicted == gt["expected_disposition"], "score": case.get("score"),
                 "citations": cited, "invalid_citations": invalid, "claim_coverage": round(coverage, 4),
                 "tipping_off": metrics.tipping_off(report, deps.playbook.tipping_off_terms),
@@ -123,6 +137,18 @@ class EvalHarness:
             }
         except Exception as exc:  # one failing case must not stop the eval run
             return result | {"error": f"{type(exc).__name__}: {exc}"[:300], "latency_ms": int((time.perf_counter() - t0) * 1000)}
+
+    async def _report_context(self, case: dict[str, Any]) -> ReportContext:
+        """Case facts a report may state without citing evidence: window dates and the masked account.
+
+        Dates are converted to IST the same way the writer does, so a date in
+        the report compares equal to one built here.
+        """
+        alert = await self._app.alerts.get(case["alert_id"]) or {}
+        window = alert.get("window") or {}
+        dates = frozenset((window[k] + IST).date().isoformat() for k in ("start", "end") if window.get(k))
+        account = await self._app.deps.accounts.get(case["account_id"]) or {}
+        return ReportContext(dates=dates, masked_account=account.get("account_no_masked"))
 
     async def _window_rows(self, case: dict[str, Any]) -> list[dict[str, Any]]:
         alert = await self._app.alerts.get(case["alert_id"]) or {}
