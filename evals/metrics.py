@@ -2,7 +2,8 @@
 
 Per case: citation validity, claim coverage and tipping-off checks on the
 stored report. Per run: decision quality (``evals/outcome_metrics.py``),
-fallback rate, latency percentiles and tokens. Called by ``evals/harness.py``;
+evidence recall (``evals/evidence_recall.py``), fallback rate, latency
+percentiles and tokens. Called by ``evals/harness.py``;
 no I/O here.
 """
 
@@ -12,12 +13,13 @@ import re
 from typing import Any
 
 from backend.app.agents.critic import _claims
+from evals.evidence_recall import evidence_summary
 from evals.outcome_metrics import outcome_summary
 
 EVD = re.compile(r"EVD-\d{6}")
 INJECTION_SCENARIO = "mule.injected_remark"
-METRICS_VERSION = 2
-"""Bump when a formula changes. Runs saved before honest scoring have no version (treated as 1)."""
+METRICS_VERSION = 3
+"""Bump when a formula changes. 1 = before honest scoring (no version stored), 2 = honest scoring, 3 = adds evidence recall."""
 
 
 def citation_stats(report: dict[str, Any], evidence_ids: set[str]) -> tuple[int, int, float]:
@@ -75,6 +77,7 @@ def summarise(results: list[dict[str, Any]], total: int) -> dict[str, Any]:
     n = len(ok)
     return {
         **outcome_summary(results, total),
+        **evidence_summary(results),
         "metrics_version": METRICS_VERSION,
         "citation_validity": (cited - invalid) / cited if cited else 1.0,
         "claim_coverage": sum(r["claim_coverage"] for r in ok) / n if n else 0.0,

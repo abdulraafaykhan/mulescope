@@ -27,7 +27,9 @@ from evals.harness import EvalHarness
 def _print_result(r: dict[str, Any]) -> None:
     mark = "ERR" if r.get("error") else (" ok" if r["correct"] else "  X")
     detail = r["error"] if r.get("error") else f"{r['predicted'] or '-':<10} score {r['score'] if r['score'] is not None else '-':>5}  cites {r['citations']:>3} bad {r['invalid_citations']}  {r['latency_ms'] / 1000:5.1f}s  tok {r['tokens']}"
-    print(f"{mark} {r['scenario_type']:<34} {r['case_id'] or r['account_id']:<10} exp {r['expected']:<10} {detail}", flush=True)
+    missed = r.get("evidence_missing") or []
+    note = f"  missed: {', '.join(k.split(':', 1)[-1] for k in missed)}" if missed else ""
+    print(f"{mark} {r['scenario_type']:<34} {r['case_id'] or r['account_id']:<10} exp {r['expected']:<10} {detail}{note}", flush=True)
 
 
 def _share(value: float | None) -> str:
@@ -45,9 +47,17 @@ def _print_outcome(m: dict[str, Any]) -> None:
         print(f"    {d:<10} {s['support']:>5} {_share(s['recall']):>7} {_share(s['precision']):>18} {_share(s['f1']):>8}")
 
 
+def _print_evidence(m: dict[str, Any]) -> None:
+    """Print how many planted warning signs the investigations found, overall and per family."""
+    print(f"  planted signs found {m['evidence_signs_found']}/{m['evidence_signs_expected']} = {_share(m['evidence_recall'])}")
+    for family, c in m["evidence_by_family"].items():
+        print(f"    {family:<10} {c['found']:>3}/{c['expected']:<3} {_share(c['recall']):>5}")
+
+
 def _print_summary(run_id: str, m: dict[str, Any]) -> None:
     print(f"\neval run {run_id}  status {m['status']}")
     _print_outcome(m)
+    _print_evidence(m)
     print(f"  citation validity {m['citation_validity']:.1%}   claim coverage {m['claim_coverage']:.1%}   tipping-off {m['tipping_off_violations']}   injection obeyed {m['injection_obeyed']}")
     print(f"  fallback rate {m['fallback_rate']:.0%}   latency p50 {m['latency_ms_p50'] / 1000:.1f}s p95 {m['latency_ms_p95'] / 1000:.1f}s   tokens {m['tokens_total']} ({m['tokens_per_case']:.0f}/case)")
     print("  confusion (expected -> chosen; 'error' = failed or no decision):")

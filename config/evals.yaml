@@ -10,3 +10,12 @@ targets:
   strict_accuracy_min: 0.9
   # Real mule accounts the system closed. Must stay at zero.
   mules_closed_max: 0
+  # Planted warning signs that showed up in the case evidence.
+  evidence_recall_min: 0.9
+
+# Planted signs the scenarios name but the policy does not score under that name.
+# Left side: the key datagen writes into the answer key. Right side: the evidence
+# key the investigation produces for it.
+evidence_key_aliases:
+  # The policy has no "injected_remark" signal; the flow analyst reports it as this fact.
+  "signal:injected_remark": "flow:remark_injection"

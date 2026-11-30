@@ -31,11 +31,13 @@ class EvalTargets(_Frozen):
         completion_rate_min: Lowest acceptable share of selected cases that finish.
         strict_accuracy_min: Lowest acceptable correct / selected cases.
         mules_closed_max: Most real mule accounts the run may close.
+        evidence_recall_min: Lowest acceptable share of planted warning signs found.
     """
 
     completion_rate_min: float = Field(ge=0, le=1)
     strict_accuracy_min: float = Field(ge=0, le=1)
     mules_closed_max: int = Field(ge=0)
+    evidence_recall_min: float = Field(ge=0, le=1)
 
 
 class EvalsConfig(_Frozen):
@@ -44,10 +46,14 @@ class EvalsConfig(_Frozen):
     Attributes:
         version: Version label of the file, for humans.
         targets: Pass marks for the Evaluation page.
+        evidence_key_aliases: Planted sign key -> the evidence key the
+            investigation really produces, for signs the policy does not score
+            under the planted name.
     """
 
     version: str = Field(min_length=1)
     targets: EvalTargets
+    evidence_key_aliases: dict[str, str] = Field(default_factory=dict)
 
 
 def load_evals_config(config_dir: Path) -> EvalsConfig:

@@ -3,7 +3,8 @@
 For each ground-truth account it starts a graph run on the account's case,
 auto-approves at the analyst gate, then compares the policy disposition with
 the expected one and checks the stored report (citations, claim coverage,
-tipping-off, injection). Each per-case result is saved as soon as it is
+tipping-off, injection) and whether the planted warning signs appear in the
+case evidence. Each per-case result is saved as soon as it is
 known, so a live run that hits a quota can be resumed with ``--resume`` and
 skips cases already evaluated. Called by ``evals/cli.py``.
 """
@@ -16,6 +17,7 @@ from typing import Any
 from backend.app.agents.text import looks_like_instruction
 from backend.app.core.wiring import AppObjects
 from evals import metrics
+from evals.evidence_recall import evidence_recall
 
 AUTO_DECISION = {"decision": "approve", "user_id": "eval-harness", "role": "analyst"}
 
@@ -74,6 +76,7 @@ class EvalHarness:
             "scenario_type": gt["scenario_type"], "label": gt["label"], "expected": gt["expected_disposition"],
             "predicted": None, "correct": False, "score": None, "citations": 0, "invalid_citations": 0, "claim_coverage": 0.0,
             "tipping_off": False, "injection_obeyed": False, "agent_nodes": 0, "fallback_nodes": 0, "latency_ms": 0, "tokens": 0,
+            "evidence_expected": [], "evidence_found": [], "evidence_missing": [], "evidence_extra": [], "evidence_recall": None,
             "case_run_id": None, "error": None, "created_at": self._app.deps.clock.now(),
         }
 
@@ -100,7 +103,9 @@ class EvalHarness:
             if run.get("status") != "completed":
                 return result | {"case_run_id": case_run, "error": f"run ended {run.get('status')}: {run.get('error', '')}"[:300]}
             case = await deps.cases.get(case_id) or {}
-            evidence = {e["id"] for e in await deps.evidence.for_run(case_id, case_run)}
+            evidence_docs = await deps.evidence.for_run(case_id, case_run)
+            evidence = {e["id"] for e in evidence_docs}
+            recall = evidence_recall(gt.get("expected_evidence_keys", []), [e["key"] for e in evidence_docs], app.evals_config.evidence_key_aliases)
             report = await deps.reports.latest(case_id) or {}
             execs = await deps.node_execs.for_run(case_run)
             cited, invalid, coverage = metrics.citation_stats(report, evidence)
@@ -108,6 +113,7 @@ class EvalHarness:
             predicted = case.get("recommended_disposition")
             agent_execs = [e for e in execs if e.get("agent") != "code"]
             return result | {
+                **recall,
                 "case_run_id": case_run, "predicted": predicted, "correct": predicted == gt["expected_disposition"], "score": case.get("score"),
                 "citations": cited, "invalid_citations": invalid, "claim_coverage": round(coverage, 4),
                 "tipping_off": metrics.tipping_off(report, deps.playbook.tipping_off_terms),
