@@ -525,13 +525,35 @@ export interface ActionPatch {
 
 // --- evals (written by `uv run evals`, read by GET /evals/runs) -------------
 
+/** A confusion-table column: a decision, or `error` for a failed case or one with no decision. */
+export type EvalColumn = Disposition | "error";
+
+/** Quality of one decision. A value is null when it cannot be computed (no cases, nothing chosen). */
+export interface EvalDecisionScores {
+  support: number; // cases that should get this decision
+  chosen: number; // times the system chose it
+  precision: number | null; // right when chosen
+  recall: number | null; // cases that should get it and did
+  f1: number | null;
+}
+
 export interface EvalMetrics {
   total: number;
   evaluated: number;
   correct: number;
+  /** Accuracy when finished: correct / finished cases (failed cases are not in it). */
   accuracy: number;
   mules_closed: number;
-  confusion: Record<Disposition, Record<Disposition, number>>;
+  confusion: Record<Disposition, Partial<Record<EvalColumn, number>>>;
+  // Added by metrics_version 2. Runs saved before it do not have these.
+  metrics_version?: number;
+  errors?: number;
+  pending?: number;
+  completion_rate?: number;
+  strict_accuracy?: number;
+  per_class?: Record<Disposition, EvalDecisionScores>;
+  macro_f1?: number | null;
+  balanced_accuracy?: number | null;
   citation_validity: number;
   claim_coverage: number;
   tipping_off_violations: number;
@@ -577,9 +599,17 @@ export interface EvalResult {
   error?: string | null;
 }
 
+/** Pass marks from config/evals.yaml. */
+export interface EvalTargets {
+  completion_rate_min: number;
+  strict_accuracy_min: number;
+  mules_closed_max: number;
+}
+
 export interface EvalRunDetail {
   run: EvalRun;
   results: EvalResult[];
+  targets?: EvalTargets;
 }
 
 // --- observability (api/schemas/observability.py) ---------------------------

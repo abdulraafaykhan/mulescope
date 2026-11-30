@@ -4,7 +4,7 @@
  */
 import { NavLink, Outlet } from "react-router";
 import { useQuery } from "@tanstack/react-query";
-import { Activity, FlaskConical, Gauge, ListChecks, ScanSearch } from "lucide-react";
+import { Activity, ClipboardCheck, FlaskConical, Gauge, ListChecks, ScanSearch } from "lucide-react";
 import { fetchHealth } from "../lib/api";
 import { usePublicConfig } from "../lib/queries";
 import { Chip } from "../components/ui/chips";
@@ -30,6 +30,9 @@ export function Layout() {
           <nav className="flex items-center gap-1" aria-label="Main">
             <NavLink to="/" end className={navClass}>
               <ListChecks size={14} aria-hidden /> Alert queue
+            </NavLink>
+            <NavLink to="/evaluation" className={navClass}>
+              <ClipboardCheck size={14} aria-hidden /> Evaluation
             </NavLink>
             <NavLink to="/evals" className={navClass}>
               <FlaskConical size={14} aria-hidden /> Evals

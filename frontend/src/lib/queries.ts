@@ -53,6 +53,8 @@ export const keys = {
 const ACTIVE_POLL_MS = 3000;
 // The free-tier watch looks at the last minute, so the summary refreshes often.
 const OBSERVABILITY_POLL_MS = 15_000;
+// An eval run saves a result per case, so the page refreshes while one is going.
+const EVAL_POLL_MS = 5_000;
 
 export function usePublicConfig() {
   return useQuery({ queryKey: keys.config, queryFn: () => api.get<PublicConfig>("/config/public"), staleTime: 60_000 });
@@ -131,11 +133,20 @@ export function useAccountSummary(accountId: string | null) {
 }
 
 export function useEvalRuns() {
-  return useQuery({ queryKey: keys.evalRuns, queryFn: () => api.get<EvalRun[]>("/evals/runs") });
+  return useQuery({
+    queryKey: keys.evalRuns,
+    queryFn: () => api.get<EvalRun[]>("/evals/runs"),
+    refetchInterval: (query) => (query.state.data?.some((r) => r.status === "running") ? EVAL_POLL_MS : false),
+  });
 }
 
 export function useEvalRun(runId: string | null) {
-  return useQuery({ queryKey: keys.evalRun(runId ?? "none"), queryFn: () => api.get<EvalRunDetail>(`/evals/runs/${runId}`), enabled: Boolean(runId) });
+  return useQuery({
+    queryKey: keys.evalRun(runId ?? "none"),
+    queryFn: () => api.get<EvalRunDetail>(`/evals/runs/${runId}`),
+    enabled: Boolean(runId),
+    refetchInterval: (query) => (query.state.data?.run.status === "running" ? EVAL_POLL_MS : false),
+  });
 }
 
 export function useObservabilitySummary(period: ObservabilityPeriod) {

@@ -1,0 +1,89 @@
+/**
+ * Overview: how the selected test run went, in three numbers and a note about
+ * anything that did not finish. Details live in the other sections.
+ */
+import { AlertTriangle } from "lucide-react";
+import type { EvalMetrics, EvalRun, EvalTargets } from "../../types/api";
+import { Fact, Panel } from "../../components/ui/primitives";
+import { Chip } from "../../components/ui/chips";
+import { int, istDateTime, pct } from "../../lib/format";
+import { atLeast, atMost, headline } from "./numbers";
+import { RunNotReady } from "./RunNotReady";
+import { SectionHeader } from "./SectionHeader";
+import type { SectionProps } from "./sectionTypes";
+import { TargetTile } from "./TargetTile";
+
+function Numbers({ m, targets }: { m: EvalMetrics; targets: EvalTargets | undefined }) {
+  const h = headline(m);
+  return (
+    <div className="grid gap-3 md:grid-cols-3">
+      <TargetTile
+        label="Finished"
+        value={pct(h.finished, 1)}
+        hint={`${m.evaluated} of ${m.total} cases`}
+        status={atLeast(h.finished, targets?.completion_rate_min)}
+        target={targets && `at least ${pct(targets.completion_rate_min)}`}
+      />
+      <TargetTile
+        label="Honest accuracy"
+        value={pct(h.honest, 1)}
+        hint="cases that failed count as wrong"
+        status={atLeast(h.honest, targets?.strict_accuracy_min)}
+        target={targets && `at least ${pct(targets.strict_accuracy_min)}`}
+      />
+      <TargetTile
+        label="Mules closed"
+        value={int(m.mules_closed)}
+        hint="real mule accounts wrongly closed"
+        status={atMost(m.mules_closed, targets?.mules_closed_max)}
+        target={targets && `at most ${targets.mules_closed_max}`}
+      />
+    </div>
+  );
+}
+
+/** Tells the reader what to do when some cases failed or were never run. */
+function Unfinished({ run, m }: { run: EvalRun; m: EvalMetrics }) {
+  const failed = m.errors ?? 0;
+  const waiting = m.pending ?? 0;
+  if (failed === 0 && waiting === 0) return null;
+  return (
+    <div role="status" className="flex items-start gap-2 rounded-[8px] border border-risk-medium/40 bg-risk-medium/10 px-4 py-2 text-sm text-risk-medium">
+      <AlertTriangle size={15} className="mt-0.5 shrink-0" aria-hidden />
+      <span>
+        {failed} failed and {waiting} not run yet. To continue, run <code className="num">uv run evals --mode {run.mode} --resume {run.id}</code>
+      </span>
+    </div>
+  );
+}
+
+function AboutRun({ run }: { run: EvalRun }) {
+  return (
+    <Panel title="About this run" bodyClass="px-3 py-2">
+      <Fact label="Mode"><Chip color={run.mode === "live" ? "var(--c-agent-flow)" : "var(--c-risk-medium)"}>{run.mode}</Chip></Fact>
+      <Fact label="Started">{istDateTime(run.started_at)}</Fact>
+      <Fact label="Ended">{istDateTime(run.ended_at)}</Fact>
+      <Fact label="Dataset seed" mono>{run.dataset_seed ?? "—"}</Fact>
+      <Fact label="Policy version" mono>{run.policy_version}</Fact>
+      <Fact label="Graph version" mono>{run.graph_version}</Fact>
+    </Panel>
+  );
+}
+
+export function OverviewSection({ run, results, targets }: SectionProps) {
+  const m = run.metrics;
+  return (
+    <>
+      <SectionHeader title="Overview" blurb="How this test run went, in a few numbers." />
+      {m ? (
+        <>
+          <Numbers m={m} targets={targets} />
+          <Unfinished run={run} m={m} />
+        </>
+      ) : (
+        <RunNotReady scored={results.length} />
+      )}
+      <AboutRun run={run} />
+    </>
+  );
+}
