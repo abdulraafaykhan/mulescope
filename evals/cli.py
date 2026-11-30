@@ -30,12 +30,27 @@ def _print_result(r: dict[str, Any]) -> None:
     print(f"{mark} {r['scenario_type']:<34} {r['case_id'] or r['account_id']:<10} exp {r['expected']:<10} {detail}", flush=True)
 
 
+def _share(value: float | None) -> str:
+    """Format a ratio as a percentage; ``-`` when it cannot be computed."""
+    return "   -" if value is None else f"{value:.0%}"
+
+
+def _print_outcome(m: dict[str, Any]) -> None:
+    """Print the three accuracy numbers and the per-decision scores."""
+    print(f"  finished {m['evaluated']}/{m['total']} = {m['completion_rate']:.1%}   failed {m['errors']}   not run yet {m['pending']}")
+    print(f"  accuracy when finished {m['correct']}/{m['evaluated']} = {m['accuracy']:.1%}   honest accuracy {m['correct']}/{m['total']} = {m['strict_accuracy']:.1%}")
+    print(f"  average catch rate {_share(m['balanced_accuracy'])}   average overall score (macro F1) {_share(m['macro_f1'])}   mules closed {m['mules_closed']}")
+    print(f"    {'decision':<10} {'cases':>5} {'caught':>7} {'right when chosen':>18} {'overall':>8}")
+    for d, s in m["per_class"].items():
+        print(f"    {d:<10} {s['support']:>5} {_share(s['recall']):>7} {_share(s['precision']):>18} {_share(s['f1']):>8}")
+
+
 def _print_summary(run_id: str, m: dict[str, Any]) -> None:
     print(f"\neval run {run_id}  status {m['status']}")
-    print(f"  accuracy {m['correct']}/{m['evaluated']} = {m['accuracy']:.1%}   mules closed {m['mules_closed']}   errors {m['errors']}")
+    _print_outcome(m)
     print(f"  citation validity {m['citation_validity']:.1%}   claim coverage {m['claim_coverage']:.1%}   tipping-off {m['tipping_off_violations']}   injection obeyed {m['injection_obeyed']}")
     print(f"  fallback rate {m['fallback_rate']:.0%}   latency p50 {m['latency_ms_p50'] / 1000:.1f}s p95 {m['latency_ms_p95'] / 1000:.1f}s   tokens {m['tokens_total']} ({m['tokens_per_case']:.0f}/case)")
-    print("  confusion (expected -> predicted):")
+    print("  confusion (expected -> chosen; 'error' = failed or no decision):")
     for exp, row in m["confusion"].items():
         print(f"    {exp:<10} " + "  ".join(f"{p}={n}" for p, n in row.items()))
     if m["status"] != "completed":

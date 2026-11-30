@@ -17,6 +17,7 @@ from backend.app.core.config_files import (
     load_playbook_config,
     load_scoring_config,
 )
+from backend.app.core.evals_config import EvalsConfig, load_evals_config
 from backend.app.graph.builder import build_graph
 from backend.app.graph.deps import GraphDeps
 from backend.app.llm.factory import build_agent_suite
@@ -69,6 +70,7 @@ class AppObjects:
     bus: RunEventBus
     audit: MongoAuditRepository
     evals: MongoEvalRepository
+    evals_config: EvalsConfig
     alerts: MongoAlertRepository
     counterparties: MongoCounterpartyRepository
     observability: ObservabilityService
@@ -116,7 +118,7 @@ def build_app_objects(
     query = CaseQueryService(cases=cases, alerts=alerts, accounts=accounts, customers=customers, tx=tx, evidence=deps.evidence, reports=deps.reports, actions=deps.actions, decisions=deps.decisions, runs=runs, node_execs=node_execs, complaints=complaints, clock=clock)
     return AppObjects(
         deps=deps, graph=graph, runner=runner, query=query, actions=ActionService(deps.actions, audit, clock),
-        detector=PassThroughDetector(tx, alerts, cases, scoring, playbook, clock), bus=bus, audit=audit, evals=MongoEvalRepository(db), alerts=alerts,
+        detector=PassThroughDetector(tx, alerts, cases, scoring, playbook, clock), bus=bus, audit=audit, evals=MongoEvalRepository(db), evals_config=load_evals_config(config_dir), alerts=alerts,
         counterparties=MongoCounterpartyRepository(db),
         observability=ObservabilityService(
             calls=llm_calls, runs=runs, node_execs=node_execs, models=llm_cfg.models,

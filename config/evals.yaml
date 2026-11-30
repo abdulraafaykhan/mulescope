@@ -1,0 +1,12 @@
+# Pass marks for the Evaluation page. A target is a goal shown next to a number
+# (green "On target" / red "Off target"); it never stops a run or fails a case.
+# Later eval checks add their own targets here, never in the UI code.
+version: "1.0.0"
+
+targets:
+  # Share of the selected planted cases that finished without an error.
+  completion_rate_min: 1.0
+  # Correct decisions / all selected cases. Failed cases count as wrong.
+  strict_accuracy_min: 0.9
+  # Real mule accounts the system closed. Must stay at zero.
+  mules_closed_max: 0

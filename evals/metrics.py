@@ -1,8 +1,9 @@
 """Pure scoring helpers for the eval harness.
 
 Per case: citation validity, claim coverage and tipping-off checks on the
-stored report. Per run: accuracy, confusion matrix, fallback rate, latency
-percentiles and tokens. Called by ``evals/harness.py``; no I/O here.
+stored report. Per run: decision quality (``evals/outcome_metrics.py``),
+fallback rate, latency percentiles and tokens. Called by ``evals/harness.py``;
+no I/O here.
 """
 
 from __future__ import annotations
@@ -11,10 +12,12 @@ import re
 from typing import Any
 
 from backend.app.agents.critic import _claims
+from evals.outcome_metrics import outcome_summary
 
 EVD = re.compile(r"EVD-\d{6}")
-DISPOSITIONS = ("close", "escalate", "str_draft")
 INJECTION_SCENARIO = "mule.injected_remark"
+METRICS_VERSION = 2
+"""Bump when a formula changes. Runs saved before honest scoring have no version (treated as 1)."""
 
 
 def citation_stats(report: dict[str, Any], evidence_ids: set[str]) -> tuple[int, int, float]:
@@ -63,11 +66,6 @@ def percentile(values: list[float], q: float) -> float:
 def summarise(results: list[dict[str, Any]], total: int) -> dict[str, Any]:
     """Aggregate per-case results into the run metrics stored on ``eval_runs``."""
     ok = [r for r in results if r.get("error") is None]
-    correct = sum(1 for r in ok if r["correct"])
-    confusion = {e: {p: 0 for p in DISPOSITIONS} for e in DISPOSITIONS}
-    for r in ok:
-        if r["predicted"] in DISPOSITIONS:
-            confusion[r["expected"]][r["predicted"]] += 1
     cited = sum(r["citations"] for r in ok)
     invalid = sum(r["invalid_citations"] for r in ok)
     agent_nodes = sum(r["agent_nodes"] for r in ok)
@@ -76,13 +74,8 @@ def summarise(results: list[dict[str, Any]], total: int) -> dict[str, Any]:
     latencies = [float(r["latency_ms"]) for r in ok]
     n = len(ok)
     return {
-        "total": total,
-        "evaluated": n,
-        "errors": len(results) - n,
-        "correct": correct,
-        "accuracy": correct / n if n else 0.0,
-        "mules_closed": sum(1 for r in ok if r["label"] == "mule" and r["predicted"] == "close"),
-        "confusion": confusion,
+        **outcome_summary(results, total),
+        "metrics_version": METRICS_VERSION,
         "citation_validity": (cited - invalid) / cited if cited else 1.0,
         "claim_coverage": sum(r["claim_coverage"] for r in ok) / n if n else 0.0,
         "tipping_off_violations": sum(1 for r in ok if r["tipping_off"]),

@@ -92,7 +92,8 @@ async def eval_run(run_id: str, app: AppObjects = Depends(get_app)) -> dict[str,
     run = await app.evals.get_run(run_id)
     if run is None:
         raise NotFound(f"eval run {run_id} not found")
-    return {"run": run, "results": await app.evals.results(run_id)}
+    # Targets come from config/evals.yaml so the page never hard-codes a pass mark.
+    return {"run": run, "results": await app.evals.results(run_id), "targets": app.evals_config.targets.model_dump()}
 
 
 @evals.post("/runs")

@@ -1,0 +1,65 @@
+"""Typed loader for ``config/evals.yaml`` (the pass marks of the Evaluation page).
+
+Targets live in YAML, not in the UI or the harness, so a threshold change is a
+config edit (build prompt section 10.2). Loaded once at startup by
+``backend/app/core/wiring.py`` and sent to the frontend with each eval run, so
+the page never hard-codes a target.
+"""
+
+from __future__ import annotations
+
+from pathlib import Path
+
+from pydantic import BaseModel, ConfigDict, Field
+
+from backend.app.core.config_files import load_yaml_model
+
+EVALS_CONFIG_FILENAME = "evals.yaml"
+"""File name of the eval configuration inside the config directory."""
+
+
+class _Frozen(BaseModel):
+    """Immutable and strict about unknown keys, so a typo in the YAML is reported."""
+
+    model_config = ConfigDict(frozen=True, extra="forbid")
+
+
+class EvalTargets(_Frozen):
+    """Pass marks shown next to the headline numbers.
+
+    Attributes:
+        completion_rate_min: Lowest acceptable share of selected cases that finish.
+        strict_accuracy_min: Lowest acceptable correct / selected cases.
+        mules_closed_max: Most real mule accounts the run may close.
+    """
+
+    completion_rate_min: float = Field(ge=0, le=1)
+    strict_accuracy_min: float = Field(ge=0, le=1)
+    mules_closed_max: int = Field(ge=0)
+
+
+class EvalsConfig(_Frozen):
+    """Contents of ``config/evals.yaml``.
+
+    Attributes:
+        version: Version label of the file, for humans.
+        targets: Pass marks for the Evaluation page.
+    """
+
+    version: str = Field(min_length=1)
+    targets: EvalTargets
+
+
+def load_evals_config(config_dir: Path) -> EvalsConfig:
+    """Load and validate ``evals.yaml`` from ``config_dir``.
+
+    Args:
+        config_dir: Directory holding the ``config/*.yaml`` files.
+
+    Returns:
+        The validated eval configuration.
+
+    Raises:
+        DependencyUnavailable: If the file is missing or invalid.
+    """
+    return load_yaml_model(config_dir / EVALS_CONFIG_FILENAME, EvalsConfig)
