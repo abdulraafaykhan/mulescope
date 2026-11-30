@@ -566,6 +566,15 @@ export interface EvalMetrics {
   evidence_signs_expected?: number;
   evidence_signs_found?: number;
   evidence_by_family?: Record<string, EvalFamilyRecall>;
+  // Added by metrics_version 4 (citation support). A rate is null when nothing could be checked.
+  claims_total?: number;
+  claims_policy?: number; // written by the scoring code, not narrated
+  claims_checked?: number; // supported + unsupported
+  claims_supported?: number;
+  claims_unsupported?: number;
+  claims_not_checkable?: number;
+  claim_support_rate?: number | null; // supported / checked
+  claim_checked_share?: number | null; // checked / narrated sentences
   citation_validity: number;
   claim_coverage: number;
   tipping_off_violations: number;
@@ -616,6 +625,21 @@ export interface EvalResult {
   /** Signs that fired but were not planted. Information only. */
   evidence_extra?: string[];
   evidence_recall?: number | null;
+  // Citation support (metrics_version 4).
+  claims_total?: number;
+  claims_policy?: number;
+  claims_supported?: number;
+  claims_unsupported?: number;
+  claims_not_checkable?: number;
+  /** A few of this case's sentences that their cited evidence does not back. */
+  claims_unsupported_examples?: EvalUnsupportedExample[];
+}
+
+/** One report sentence the cited evidence does not back, and why. */
+export interface EvalUnsupportedExample {
+  sentence: string;
+  cited: string[];
+  reason: string;
 }
 
 /** Pass marks from config/evals.yaml. */
@@ -624,6 +648,7 @@ export interface EvalTargets {
   strict_accuracy_min: number;
   mules_closed_max: number;
   evidence_recall_min: number;
+  claim_support_min: number;
 }
 
 export interface EvalRunDetail {

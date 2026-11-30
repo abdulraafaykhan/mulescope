@@ -17,7 +17,7 @@ import { TargetTile } from "./TargetTile";
 function Numbers({ m, targets }: { m: EvalMetrics; targets: EvalTargets | undefined }) {
   const h = headline(m);
   return (
-    <div className="grid gap-3 md:grid-cols-3">
+    <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-4">
       <TargetTile
         label="Finished"
         value={pct(h.finished, 1)}
@@ -39,6 +39,15 @@ function Numbers({ m, targets }: { m: EvalMetrics; targets: EvalTargets | undefi
           hint={`${m.evidence_signs_found ?? 0} of ${m.evidence_signs_expected ?? 0} planted signs`}
           status={atLeast(m.evidence_recall, targets?.evidence_recall_min)}
           target={targets && `at least ${pct(targets.evidence_recall_min)}`}
+        />
+      )}
+      {m.claim_support_rate !== undefined && (
+        <TargetTile
+          label="Claims backed"
+          value={pct(m.claim_support_rate, 1)}
+          hint={`${m.claims_supported ?? 0} of ${m.claims_checked ?? 0} checked sentences`}
+          status={atLeast(m.claim_support_rate, targets?.claim_support_min)}
+          target={targets && `at least ${pct(targets.claim_support_min)}`}
         />
       )}
     </div>
