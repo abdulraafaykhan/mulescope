@@ -9,10 +9,7 @@ import { Fact, Panel } from "../../components/ui/primitives";
 import { Chip } from "../../components/ui/chips";
 import { int, istDateTime, pct } from "../../lib/format";
 import { atLeast, atMost, headline, STATUS_META } from "./numbers";
-import { RunNotReady } from "./RunNotReady";
-import { SectionHeader } from "./SectionHeader";
-import type { SectionProps } from "./sectionTypes";
-import { TargetTile } from "./TargetTile";
+import { RunNotReady, SectionHeader, TargetTile, type SectionProps } from "./parts";
 
 function Numbers({ m, targets }: { m: EvalMetrics; targets: EvalTargets | undefined }) {
   const h = headline(m);

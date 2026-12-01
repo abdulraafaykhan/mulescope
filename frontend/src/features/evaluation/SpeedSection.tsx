@@ -4,12 +4,9 @@
  * errors) stays on the Observability page, which this page links to.
  */
 import { Link } from "react-router";
-import { Panel } from "../../components/ui/primitives";
-import { StatTile } from "../../components/ui/StatTile";
+import { Panel, StatTile } from "../../components/ui/primitives";
 import { int, ms, pct } from "../../lib/format";
-import { RunNotReady } from "./RunNotReady";
-import { SectionHeader } from "./SectionHeader";
-import type { SectionProps } from "./sectionTypes";
+import { RunNotReady, SectionHeader, type SectionProps } from "./parts";
 
 export function SpeedSection({ run, results }: SectionProps) {
   const m = run.metrics;

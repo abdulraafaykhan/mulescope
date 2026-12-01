@@ -10,7 +10,7 @@ import { CitationsSection } from "./CitationsSection";
 import { DecisionsSection } from "./DecisionsSection";
 import { EvidenceSection } from "./EvidenceSection";
 import { OverviewSection } from "./OverviewSection";
-import type { SectionProps } from "./sectionTypes";
+import type { SectionProps } from "./parts";
 import { SpeedSection } from "./SpeedSection";
 
 export interface EvalSection {

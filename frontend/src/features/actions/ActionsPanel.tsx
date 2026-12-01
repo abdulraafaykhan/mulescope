@@ -11,7 +11,7 @@ import { usePatchAction } from "../../lib/queries";
 import { Button, Empty, Panel, SkeletonRows } from "../../components/ui/primitives";
 import { ActionStatusChip } from "../../components/ui/chips";
 import { humanize, istDate, istDateTime, maskAccount } from "../../lib/format";
-import { EvdChip } from "../case-workspace/EvdChip";
+import { EvdChip } from "../case-workspace/EvidenceContext";
 
 const MAX_CHIPS = 4;
 

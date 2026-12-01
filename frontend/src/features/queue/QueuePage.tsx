@@ -8,8 +8,7 @@ import { AlertTriangle, Bot, Clock, FolderOpen, Search, UserCheck } from "lucide
 import { useQueue } from "../../lib/queries";
 import type { Disposition, QueueRow } from "../../types/api";
 import { Empty, ErrorState, Panel, SkeletonRows } from "../../components/ui/primitives";
-import { CaseStatusChip, DispositionChip, PriorityBadge } from "../../components/ui/chips";
-import { ScoreGauge } from "../../components/ui/ScoreGauge";
+import { CaseStatusChip, DispositionChip, PriorityBadge, ScoreGauge } from "../../components/ui/chips";
 import { inrShort, int, istDateTime, relative } from "../../lib/format";
 
 const STATUSES = ["", "new", "investigating", "awaiting_decision", "escalated", "str_drafted", "closed", "returned"];

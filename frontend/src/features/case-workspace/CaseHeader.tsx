@@ -10,8 +10,7 @@ import type { CaseDetail, Report } from "../../types/api";
 import type { StreamState } from "../../lib/useRunStream";
 import { useDecision, useStartRun } from "../../lib/queries";
 import { Button } from "../../components/ui/primitives";
-import { CaseStatusChip, Chip, DispositionChip, PriorityBadge } from "../../components/ui/chips";
-import { ScoreGauge } from "../../components/ui/ScoreGauge";
+import { CaseStatusChip, Chip, DispositionChip, PriorityBadge, ScoreGauge } from "../../components/ui/chips";
 import { istDateTime, relative } from "../../lib/format";
 import { DecisionDialog, type DialogKind } from "./DecisionDialog";
 

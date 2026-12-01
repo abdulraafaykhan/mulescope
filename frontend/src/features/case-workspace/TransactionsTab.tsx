@@ -12,8 +12,7 @@ import { useTransactions } from "../../lib/queries";
 import { Button, Empty, ErrorState, SkeletonRows } from "../../components/ui/primitives";
 import { inr, istDateTime, istDay, istTime } from "../../lib/format";
 import { isInternalAccount, useAccountDrawer } from "../../app/AccountDrawerContext";
-import { EvdChip } from "./EvdChip";
-import { useEvidenceCtx } from "./EvidenceContext";
+import { EvdChip, useEvidenceCtx } from "./EvidenceContext";
 
 const ROW_H = 34;
 const HEADER_H = 30;

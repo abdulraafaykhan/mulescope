@@ -10,7 +10,7 @@
  */
 import type { ReactNode } from "react";
 import { humanize } from "../../lib/format";
-import { EvdChip } from "./EvdChip";
+import { EvdChip } from "./EvidenceContext";
 
 // Citations are written as `[EVD-000123]`; the brackets are dropped, the chip shows the id.
 const INLINE = /(\*\*[^*]+\*\*|\[?EVD-\d{6}\]?)/g;
