@@ -355,13 +355,16 @@ Policy `policy-1.0.0`, graph `0.1.0`, dataset seed 42.
 | Same weights on a different seed (7) | 40 of 40, 0 mules closed |
 | Full investigation, rule-based agents (`uv run evals --mode fallback`) | 40 of 40 correct, 0 mules closed, 100% valid citations, 96.4% of claims cited, 0 tipping-off violations, the injected remark never obeyed, 264 ms median per case |
 | Evidence and citations, rule-based agents | 134 of 146 planted warning signs found (92%), 438 of 438 checkable report sentences backed by their cited evidence, 97% of narrated sentences checkable |
+| First live eval, 8 cases, one per scenario type (EVAL-0008) | 8 of 8 decisions right, 0 mules closed, no tipping-off, the injected remark not obeyed. 82 of 86 checkable sentences backed (95%) after two checker gaps were fixed; EVAL-0008 itself still shows 76 of 86 because it was scored before the fix. 14 of 32 agent steps fell back to rules (see below) |
 | Live investigations on Groq | 4 model requests per case, about 8,000 tokens and 5 seconds of model time, roughly $0.0014 per case at list price, no fallbacks |
 
 A few honest caveats:
 
 - The weights were tuned on the seed-42 planted alerts, so the seed-42 accuracy is in-sample. Seed 7 comes from the same generator, so it is a check of stability, not of performance on real bank data.
 - Four of the ten seed-42 mules score between 65 and 68. They reach an STR draft only through the cautious-outcome rule near the threshold of 70, so a small change in the data or the weights could move them to Escalate.
-- A full live eval of all forty alerts has not been run yet because of the free-tier limits.
+- Only an 8-case live eval has been run, not all forty. Groq's free tier allows 8,000 tokens a minute on `openai/gpt-oss-20b`, so the eval hit rate limits (HTTP 429) and 14 of its 32 agent steps fell back to rules. The Critic fell back in 7 of 8 cases, so the AI Critic is barely tested. Spread live runs out with `--resume`.
+- The live writer is given the window dates in UTC, so it can write a window that starts a day earlier than the IST dates the rest of the report uses (17 Oct instead of 18 Oct). The claims check catches it.
+- The live writer sometimes cites the wrong evidence item for a correct fact (a sender count cited to a neighbouring item). This is the mistake the claims check was built to find.
 
 ## Scope and known limits
 
