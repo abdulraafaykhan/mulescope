@@ -203,9 +203,41 @@ Many of these are deliberate lookalikes: a busy kirana store also has many sende
 
 ### Evals
 
-`uv run evals` runs all forty planted alerts through the full investigation, approves each one automatically, and compares the outcome with the hidden answer. The Evals page shows accuracy, a confusion matrix, how many real mules were wrongly closed, whether every citation points to real evidence, whether any customer letter tipped off the customer, and whether the injected-remark mule managed to influence the result.
+`uv run evals` runs all forty planted alerts through the full investigation, approves each one automatically, and scores the result against the hidden answer. Open **Evaluation** in the UI to read it. It has six pages: Overview, Decisions, Evidence, Citations, Cases and Speed. Pick the run at the top. Click a case on the Cases page to see why it passed or failed.
 
-![Evals page with accuracy, safety checks, a confusion matrix and pass or fail by scenario family](docs/images/evals.png)
+What each number means:
+
+| Number | What it tells you | How it is worked out |
+| --- | --- | --- |
+| Finished | How many cases ran to the end | cases that finished ÷ cases selected |
+| Honest accuracy | How often the decision was right. A case that failed counts as wrong | correct decisions ÷ cases selected |
+| Accuracy when finished | The same, leaving out cases that failed | correct decisions ÷ cases that finished |
+| Caught | For one decision (Close, Escalate, STR draft), how many of the cases that should get it did get it | correct ÷ cases that should get it |
+| Right when chosen | For one decision, how often it was right when the system chose it | correct ÷ times it was chosen |
+| Mules closed | Planted mule accounts the system closed. Must be zero | count |
+| Evidence found | Whether the investigation found the warning signs planted in each case | signs found ÷ signs planted. Signs that fired but were not planted are not counted against it |
+| Claims backed | Whether the evidence a report sentence cites contains the numbers, dates and ids in it | backed sentences ÷ (backed + not backed) |
+| Checked share | How much of the report the claims check could cover | checked sentences ÷ sentences the writer narrated |
+| Steps on a template | How often an agent step ran its rule-based version instead of the AI | template steps ÷ agent steps |
+
+Read these with their limits in mind:
+
+- The answer key comes from this project's own data generator, and the rules were tuned against it. 40 of 40 is a consistency check, not proof that it works on real bank data.
+- Claims backed only proves the numbers are in the cited evidence. It cannot judge whether a sentence reasons well, and a sentence with no number, date or id cannot be checked at all.
+- With rule-based agents the report copies evidence word for word, so claims backed is 100% by design. Run `uv run evals --mode live --limit 5` to test the AI writer.
+- Evidence found is 90%, not 100%. Most of the 15 missed signs are `low_retention`, which fires only when the typical end-of-day balance is 20% or less of the typical daily inflow. Several mule accounts keep a little more than that, and some planted labels are optimistic.
+- Lines the scoring code writes itself (the risk score, typologies and actions) are counted but not checked against evidence.
+
+The pass marks next to each number are in `config/evals.yaml`. The claims check sits behind a small interface (`ClaimSupportChecker` in `evals/citation_support.py`), so a stronger judge, such as an AI model, can replace the rule-based one without changing anything else.
+
+### Baseline tests
+
+A baseline is the set of numbers a normal rule-based eval scores today. It is saved in `tests/fixtures`, and two tests compare against it.
+
+- `uv run pytest` includes a quick test. It recomputes the numbers from the saved per-case results, so it catches a changed formula. It needs no database.
+- `uv run pytest -m slow` runs the slow test. It seeds a fresh dataset into two temporary databases on whatever `MONGO_URI` points to, runs all forty alerts through the full investigation, and compares with the baseline. It catches a changed rule, dataset or investigation step. It takes several minutes and drops the databases afterwards.
+- If a number moves on purpose, run `uv run evals --mode fallback`, then `uv run eval-baseline` to save that run as the new baseline, and check the change in git before you commit it.
+- `npm test` in `frontend` runs the tests for the Cases and Decisions page rules.
 
 ### Observability
 
@@ -306,6 +338,8 @@ In the UI, open a case, press **Start investigation**, watch the steps complete,
 | `uv run evals --mode fallback` | Run all forty alerts with rule-based agents and score them |
 | `uv run evals --mode live --limit 5` | Score the first five alerts with the AI agents |
 | `uv run evals --mode live --resume` | Continue an unfinished live eval, skipping cases already scored |
+| `uv run eval-baseline` | Save the newest completed rule-based eval as the baseline the tests compare against |
+| `uv run pytest -m slow` | Seed a temporary database and run all forty alerts against the baseline (several minutes) |
 | `uv run dev` | Start the API |
 
 Evals start a new run on every planted case and approve it automatically, so they overwrite the state of cases you were reviewing. A full live eval uses roughly half a million tokens, which is more than the free tier allows in a day, so run it in parts with `--limit` and `--resume`.
@@ -319,6 +353,7 @@ Policy `policy-1.0.0`, graph `0.1.0`, dataset seed 42.
 | Policy only (`uv run check-policy`) | 40 of 40 outcomes match the planted answer, 0 mules closed |
 | Same weights on a different seed (7) | 40 of 40, 0 mules closed |
 | Full investigation, rule-based agents (`uv run evals --mode fallback`) | 40 of 40 correct, 0 mules closed, 100% valid citations, 96.4% of claims cited, 0 tipping-off violations, the injected remark never obeyed, 264 ms median per case |
+| Evidence and citations, rule-based agents | 135 of 150 planted warning signs found (90%), 438 of 438 checkable report sentences backed by their cited evidence, 97% of narrated sentences checkable |
 | Live investigations on Groq | 4 model requests per case, about 8,000 tokens and 5 seconds of model time, roughly $0.0014 per case at list price, no fallbacks |
 
 A few honest caveats:
