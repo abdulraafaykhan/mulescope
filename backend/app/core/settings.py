@@ -175,5 +175,20 @@ class DatagenSettings(_TruthSettingsMixin):
 class EvalsSettings(_TruthSettingsMixin):
     """Settings for the evals process (``uv run evals``).
 
-    Reads the truth database to score runs; never writes to it.
+    Reads the truth database to score runs; never writes to it. Also holds the
+    key of the optional AI judge, which the API process never needs.
+
+    Attributes:
+        jev_api_key: Key of the Jev-compatible judge service (env ``JEV_API_KEY``).
+            Unset means the judge is not available and ``--judge`` is refused.
     """
+
+    jev_api_key: SecretStr | None = None
+
+    @field_validator("jev_api_key", mode="before")
+    @classmethod
+    def _empty_judge_key_is_unset(cls, value: object) -> object:
+        """Treat an empty ``JEV_API_KEY=`` line in ``.env`` as no key."""
+        if isinstance(value, str) and not value.strip():
+            return None
+        return value

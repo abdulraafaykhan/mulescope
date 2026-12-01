@@ -68,6 +68,72 @@ class ClaimSupportConfig(_Frozen):
     risk_score_scale: int = Field(gt=0)
 
 
+class JudgeTargets(_Frozen):
+    """How much the judge must be trusted before its verdicts are used.
+
+    Attributes:
+        catch_rate_min: Lowest share of deliberately damaged sentences it must flag.
+        false_alarm_max: Highest share of clean sentences it may flag.
+    """
+
+    catch_rate_min: float = Field(ge=0, le=1)
+    false_alarm_max: float = Field(ge=0, le=1)
+
+
+class CalibrationConfig(_Frozen):
+    """Settings of the judge calibration set (clean and deliberately damaged sentences).
+
+    Attributes:
+        seed: Seed of the random choices, so the set is the same every time.
+        clean_sentences: Clean sentences to include.
+        damaged_per_kind: Damaged sentences to make of each kind.
+        invented_claims: Statements added to a real sentence's evidence as an invented fact.
+    """
+
+    seed: int
+    clean_sentences: int = Field(gt=0)
+    damaged_per_kind: int = Field(gt=0)
+    invented_claims: list[str] = Field(min_length=1)
+
+
+class JudgeConfig(_Frozen):
+    """Settings of the optional AI judge. The key is never here (``JEV_API_KEY``).
+
+    Attributes:
+        base_url: Service address.
+        path: Path of the System One endpoint.
+        model: Model id asked.
+        prompt_version: Version of the questions, part of any cache key.
+        timeout_seconds: Wall-clock limit for one request.
+        max_attempts: Tries per request on a rate limit or server error.
+        backoff_seconds: First wait between tries; doubles each time.
+        requests_per_minute: Our own ceiling, below the service limit.
+        max_concurrency: Requests in flight at once.
+        evidence_chars: Cap of evidence text sent per sentence.
+        data_chars: Cap of the stored data shown per evidence item.
+        backed_at: P(supports) at or above this makes a sentence backed.
+        not_backed_at: P(supports) at or below ``1 - not_backed_at`` makes it not backed.
+        targets: Trust marks for the judge.
+        calibration: The calibration set settings.
+    """
+
+    base_url: str = Field(min_length=1)
+    path: str = Field(min_length=1)
+    model: str = Field(min_length=1)
+    prompt_version: str = Field(min_length=1)
+    timeout_seconds: float = Field(gt=0)
+    max_attempts: int = Field(gt=0)
+    backoff_seconds: float = Field(ge=0)
+    requests_per_minute: int = Field(gt=0)
+    max_concurrency: int = Field(gt=0)
+    evidence_chars: int = Field(gt=0)
+    data_chars: int = Field(gt=0)
+    backed_at: float = Field(gt=0.5, le=1)
+    not_backed_at: float = Field(gt=0.5, le=1)
+    targets: JudgeTargets
+    calibration: CalibrationConfig
+
+
 class EvalsConfig(_Frozen):
     """Contents of ``config/evals.yaml``.
 
@@ -78,12 +144,14 @@ class EvalsConfig(_Frozen):
             investigation really produces, for signs the policy does not score
             under the planted name.
         claim_support: Settings of the citation support check.
+        judge: Settings of the optional AI judge.
     """
 
     version: str = Field(min_length=1)
     targets: EvalTargets
     evidence_key_aliases: dict[str, str] = Field(default_factory=dict)
     claim_support: ClaimSupportConfig
+    judge: JudgeConfig
 
 
 def load_evals_config(config_dir: Path) -> EvalsConfig:

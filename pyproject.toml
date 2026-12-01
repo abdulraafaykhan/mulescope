@@ -40,6 +40,7 @@ evals = "evals.run:main"
 eval-baseline = "evals.baseline:main"
 check-policy = "evals.check_policy:main"
 smoke = "evals.smoke:main"
+judge-calibrate = "evals.judge_calibration:main"
 
 [build-system]
 requires = ["hatchling==1.33.0"]

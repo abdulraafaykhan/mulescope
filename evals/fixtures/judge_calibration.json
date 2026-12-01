@@ -1,0 +1,70 @@
+{
+  "source_run": "EVAL-0007",
+  "model": "openjev-latest",
+  "prompt_version": "support-1",
+  "per_kind": {
+    "clean": {
+      "items": 40,
+      "answered": 40,
+      "unavailable": 0,
+      "flagged": 1,
+      "not_backed": 1,
+      "review": 0,
+      "flag_rate": 0.025
+    },
+    "number_changed": {
+      "items": 20,
+      "answered": 20,
+      "unavailable": 0,
+      "flagged": 20,
+      "not_backed": 19,
+      "review": 1,
+      "flag_rate": 1.0
+    },
+    "wrong_evidence": {
+      "items": 20,
+      "answered": 20,
+      "unavailable": 0,
+      "flagged": 19,
+      "not_backed": 19,
+      "review": 0,
+      "flag_rate": 0.95
+    },
+    "invented_fact": {
+      "items": 20,
+      "answered": 20,
+      "unavailable": 0,
+      "flagged": 20,
+      "not_backed": 20,
+      "review": 0,
+      "flag_rate": 1.0
+    }
+  },
+  "catch_rate": 0.9833333333333333,
+  "false_alarm_rate": 0.025,
+  "catch_passes": true,
+  "false_alarm_passes": true,
+  "rule_based_catch_rate": {
+    "number_changed": 1.0,
+    "wrong_evidence": 1.0,
+    "invented_fact": 0.0
+  },
+  "missed": [
+    {
+      "item": "CASE-0022:wrong_evidence2",
+      "kind": "wrong_evidence",
+      "claim": "\u20b93,47,178 went out; the top beneficiaries were Jyoti Mody (\u20b93,46,303, 30 transfers), Vi Prepaid (\u20b9571, 2 transfers), together 100% of outflow. [EVD-007075]",
+      "p_supports": 0.9911,
+      "zone": "backed"
+    }
+  ],
+  "false_alarms": [
+    {
+      "item": "CASE-0012:clean5",
+      "kind": "clean",
+      "claim": "Window credits are equivalent to \u20b94,32,334 a month, 0.8 times the declared turnover. [EVD-007347]",
+      "p_supports": 0.089,
+      "zone": "not_backed"
+    }
+  ]
+}

@@ -46,3 +46,40 @@ claim_support:
   # The risk score is out of this many points ("a score of 72 out of 100"). The score and
   # this scale come from the scoring code, so no evidence item holds them.
   risk_score_scale: 100
+
+# The optional AI judge (uv run judge-calibrate, later uv run evals --judge jev). It only
+# measures; it never decides a disposition. The key is JEV_API_KEY in .env, never here.
+judge:
+  base_url: "https://api.codiv.ai"
+  path: "/v1/systemone"
+  model: "openjev-latest"
+  prompt_version: "support-1"
+  timeout_seconds: 30
+  max_attempts: 3
+  backoff_seconds: 2
+  # The service allows 60 requests a minute per key; stay under it.
+  requests_per_minute: 50
+  max_concurrency: 4
+  # Caps on what is sent per sentence, so one long evidence item cannot flood a request.
+  evidence_chars: 6000
+  data_chars: 600
+  # Three zones: a sentence is backed when P(supports) is at least backed_at, not backed
+  # when P(supports) is at most 1 - not_backed_at, and goes to review in between.
+  backed_at: 0.85
+  not_backed_at: 0.85
+  # How much to trust the judge: it must catch damaged sentences and leave clean ones alone.
+  targets:
+    catch_rate_min: 0.9
+    false_alarm_max: 0.05
+  calibration:
+    seed: 7
+    clean_sentences: 40
+    damaged_per_kind: 20
+    # Statements nobody wrote the evidence for. Added to a real sentence's evidence they
+    # must be flagged. The rule-based check cannot see them: they hold no number or date.
+    invented_claims:
+      - "The customer also holds a joint account with a relative at another bank."
+      - "The account owner was previously reported to the police for fraud."
+      - "The funds were used to buy gold from a jeweller in another city."
+      - "The customer confirmed by phone that every payment was a gift."
+      - "The account was opened using a forged address proof."
