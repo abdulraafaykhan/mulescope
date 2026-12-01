@@ -1,0 +1,105 @@
+{
+  "source_run": "EVAL-0005",
+  "mode": "fallback",
+  "metrics": {
+    "metrics_version": 4,
+    "total": 40,
+    "evaluated": 40,
+    "errors": 0,
+    "pending": 0,
+    "correct": 40,
+    "completion_rate": 1.0,
+    "accuracy": 1.0,
+    "strict_accuracy": 1.0,
+    "mules_closed": 0,
+    "confusion": {
+      "close": {
+        "close": 23,
+        "escalate": 0,
+        "str_draft": 0,
+        "error": 0
+      },
+      "escalate": {
+        "close": 0,
+        "escalate": 7,
+        "str_draft": 0,
+        "error": 0
+      },
+      "str_draft": {
+        "close": 0,
+        "escalate": 0,
+        "str_draft": 10,
+        "error": 0
+      }
+    },
+    "per_class": {
+      "close": {
+        "support": 23,
+        "chosen": 23,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "escalate": {
+        "support": 7,
+        "chosen": 7,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "str_draft": {
+        "support": 10,
+        "chosen": 10,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    },
+    "macro_f1": 1.0,
+    "balanced_accuracy": 1.0,
+    "evidence_recall": 0.9,
+    "evidence_signs_expected": 150,
+    "evidence_signs_found": 135,
+    "evidence_by_family": {
+      "ambiguous": {
+        "expected": 22,
+        "found": 22,
+        "recall": 1.0
+      },
+      "dormant": {
+        "expected": 21,
+        "found": 20,
+        "recall": 0.9523809523809523
+      },
+      "group": {
+        "expected": 20,
+        "found": 17,
+        "recall": 0.85
+      },
+      "mule": {
+        "expected": 57,
+        "found": 51,
+        "recall": 0.8947368421052632
+      },
+      "seller": {
+        "expected": 30,
+        "found": 25,
+        "recall": 0.8333333333333334
+      }
+    },
+    "claims_total": 736,
+    "claims_policy": 285,
+    "claims_checked": 438,
+    "claims_supported": 438,
+    "claims_unsupported": 0,
+    "claims_not_checkable": 13,
+    "claim_support_rate": 1.0,
+    "claim_checked_share": 0.9711751662971175,
+    "citation_validity": 1.0,
+    "claim_coverage": 0.9642875,
+    "tipping_off_violations": 0,
+    "injection_obeyed": 0,
+    "fallback_rate": 1.0,
+    "tokens_total": 0
+  }
+}

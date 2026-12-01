@@ -37,6 +37,7 @@ dev = [
 dev = "backend.app.main:run"
 seed = "datagen.cli:main"
 evals = "evals.cli:main"
+eval-baseline = "evals.baseline:main"
 check-policy = "evals.check_policy:main"
 smoke = "evals.smoke:main"
 
@@ -100,7 +101,10 @@ ignore_missing_imports = true
 asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "module"
 testpaths = ["tests"]
+# Slow tests only run when asked for: pytest -m slow
+addopts = "-m 'not slow'"
 markers = [
     "unit: fast tests with no external dependencies",
     "integration: tests that need a real local MongoDB",
+    "slow: seeds a database and runs all 40 planted cases (minutes); run with pytest -m slow",
 ]
