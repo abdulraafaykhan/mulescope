@@ -1,5 +1,5 @@
-"""Integration tests: API, bootstrap and graph runs in fallback LLM mode.
+"""Integration tests: collection bootstrap, index plan, fixtures and the slow eval pipeline.
 
-Run against a real local MongoDB (``docker compose up -d``), collected by
-``uv run pytest``.
+Run against a real MongoDB in throwaway databases, collected by
+``uv run pytest`` (the slow one only with ``-m slow``).
 """

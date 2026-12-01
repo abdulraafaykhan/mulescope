@@ -69,7 +69,7 @@ _UNREACHABLE_MESSAGE: Final[str] = (
     "MongoDB ({role}) is unreachable for the integration tests ({error_type}). "
     "Check MONGO_URI / MONGO_TRUTH_URI and, for Atlas, that this machine's IP is "
     "allowed under Network Access. For a local server run `docker compose up -d` "
-    "from mulescope/."
+    "from the repository root."
 )
 
 

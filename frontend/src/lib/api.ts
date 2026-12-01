@@ -2,7 +2,7 @@
  * Thin fetch client for the MuleScope API. Throws `ApiError` with the backend
  * error envelope (`{error: {code, message, detail}}`) so panels can show it.
  */
-import type { ApiErrorEnvelope } from "../types/api";
+import type { ApiErrorEnvelope, Health } from "../types/api";
 
 export const API_URL: string = (import.meta.env.VITE_API_URL as string | undefined) ?? "http://127.0.0.1:8742";
 export const API_V1 = `${API_URL}/api/v1`;
@@ -45,7 +45,7 @@ export const api = {
 };
 
 /** Fetch the root health route (outside /api/v1). */
-export async function fetchHealth(): Promise<{ status: string; db: string }> {
+export async function fetchHealth(): Promise<Health> {
   const res = await fetch(`${API_URL}/health`);
-  return (await res.json()) as { status: string; db: string };
+  return (await res.json()) as Health;
 }

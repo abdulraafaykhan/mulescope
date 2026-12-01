@@ -16,8 +16,8 @@ are assembled from string fragments at import time, so no literal in this file
 matches them, and the positive samples used to sanity-check the detectors are
 also built at runtime.
 
-Safety: the walk only opens ``*.py`` files inside the ``mulescope/`` project
-root, prunes ``.venv`` and cache directories, and refuses any file whose name
+Safety: the walk only opens ``*.py`` files inside the repository's source
+folders, prunes ``.venv`` and cache directories, and refuses any file whose name
 starts with ``.env``. The only env-style file ever read is ``.env.example``.
 
 **Validates: Requirements 3.4, 3.5**

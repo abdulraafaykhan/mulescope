@@ -26,11 +26,6 @@ from backend.app.graph.nodes.investigate import aggregate_evidence, compute_metr
 from backend.app.graph.nodes.review import analyst_gate, apply_decision, execute_actions, finalize
 from backend.app.graph.state import CaseState
 
-GRAPH_NODES = (
-    "load_case", "compute_metrics", "profiler", "flow_analyst", "aggregate_evidence", "sufficiency_check", "score_and_policy",
-    "plan_actions", "narrative_writer", "critic", "analyst_gate", "apply_decision", "execute_actions", "finalize",
-)
-
 
 def build_graph(checkpointer: BaseCheckpointSaver[Any]) -> CompiledStateGraph[Any, Any, Any, Any]:
     """Compile the case graph with the given checkpointer."""

@@ -1,4 +1,4 @@
-﻿"""Structured LLM calls: cache, global semaphore, retry with backoff, schema repair.
+"""Structured LLM calls: cache, global semaphore, retry with backoff, schema repair.
 
 ``LlmClient.structured`` is the only way agents reach a model:
 

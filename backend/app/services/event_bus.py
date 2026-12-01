@@ -12,7 +12,6 @@ from collections import defaultdict
 from collections.abc import AsyncIterator
 from typing import Any
 
-TERMINAL = {"run_completed", "run_failed", "interrupt"}
 HISTORY_LIMIT = 500
 
 

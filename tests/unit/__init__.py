@@ -1,4 +1,4 @@
-"""Unit tests: signals, scoring, policy, settings, logging and repository contracts.
+"""Unit tests: config files, settings, logging, import and secret guards, LLM wiring, and the eval layer.
 
-Fast tests with no external dependencies, collected by ``uv run pytest``.
+Fast tests with no database, collected by ``uv run pytest``.
 """

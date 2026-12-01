@@ -1,5 +1,4 @@
-"""LLM providers: provider interface, Groq, Gemini, template fallback, cache and rate limiter.
+"""LLM access: providers (Groq, Gemini), the client with retry, cache and limits, and the call log.
 
-Every provider is substitutable behind the ``LLMProvider`` interface. Built by
-``core.container`` and used by agents. Populated from M4 onward.
+Built by ``core.wiring`` and used by the live agents in ``agents/``.
 """
