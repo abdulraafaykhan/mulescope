@@ -18,7 +18,7 @@ from backend.app.agents.critic import code_checks
 from backend.app.agents.narrative import TemplateNarrativeWriter, _ids
 from backend.app.agents.prompts import load_prompt
 from backend.app.agents.schemas import CriticOutput, NarrativeOutput, Sentence
-from backend.app.agents.text import cite, fallback_reason, strip_unknown_ids
+from backend.app.agents.text import cite, fallback_reason, ist, strip_unknown_ids
 from backend.app.core.config_files import AgentModelConfig
 from backend.app.core.errors import LLMUnavailable
 from backend.app.llm.client import LlmClient
@@ -59,7 +59,7 @@ class LiveNarrativeWriter:
         base, meta = await self._template.run(evidence=evidence, policy=policy, actions=actions, account=account, customer=customer, window=window, issues=issues)
         disp = policy["disposition"]
         user = (
-            f"Customer: {customer.get('kyc', {}).get('name')}, account {account.get('account_no_masked')}. Window {window['start'][:10]} to {window['end'][:10]}.\n"
+            f"Customer: {customer.get('kyc', {}).get('name')}, account {account.get('account_no_masked')}. Window {ist(window['start'])} to {ist(window['end'])}.\n"
             f"Policy result (final, do not change): disposition {disp}, score {policy['score']:.0f}/100, reasons: {'; '.join(policy['reasons'])}.\n"
             f"Typologies: {', '.join(t['label'] for t in policy.get('typologies', [])) or 'none'}.\n"
             f"Proposed actions: {', '.join(a['type'] for a in actions) or 'none'}.\n"
