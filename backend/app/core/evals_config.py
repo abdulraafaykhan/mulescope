@@ -59,11 +59,13 @@ class ClaimSupportConfig(_Frozen):
             itself. Counted, but not checked against evidence.
         max_examples: Unsupported sentences kept per case for the UI.
         number_epsilon: Floating point slack when comparing numbers.
+        risk_score_scale: The risk score is out of this many points.
     """
 
     policy_sections: list[str] = Field(min_length=1)
     max_examples: int = Field(ge=0)
     number_epsilon: float = Field(gt=0)
+    risk_score_scale: int = Field(gt=0)
 
 
 class EvalsConfig(_Frozen):

@@ -26,13 +26,18 @@ from enum import StrEnum
 from typing import Any
 
 CITATION = re.compile(r"\[?EVD-\d{6}\]?")
-_DATE = re.compile(r"\b(\d{1,2})\s+([A-Za-z]{3,9})\.?,?\s+(\d{4})\b")
+# A date may be written "18 Oct 2026", "18 October 2026" or run together as "18Oct2026".
+_DATE = re.compile(r"\b(\d{1,2})\s*([A-Za-z]{3,9})\.?,?\s*(\d{4})\b")
 _ISO_DATE = re.compile(r"\b(\d{4})-(\d{2})-(\d{2})\b")
 _MASKED = re.compile(r"\bX{4}\d{4}\b")
+# "account ending 0045" names the masked account by its last four digits.
+_ENDING = re.compile(r"\b(?:ending|ends with)\s+(\d{4})\b", re.IGNORECASE)
 _ID = re.compile(r"\b[A-Z]{2,5}-\d+\b")
-_MONEY = re.compile(r"₹\s?(\d[\d,]*(?:\.\d+)?)")
+# Ends on a digit, so a comma or full stop after the amount is not part of it.
+_MONEY = re.compile(r"₹\s?(\d(?:[\d,]*\d)?(?:\.\d+)?)")
 _PERCENT = re.compile(r"(\d+(?:\.\d+)?)\s?%")
-_NUMBER = re.compile(r"(?<![\w.])\d+(?:\.\d+)?")
+# "2,669" and "1,23,456" are one number; "10, 20" is two.
+_NUMBER = re.compile(r"(?<![\w.])(?:\d{1,3}(?:,\d{2,3})+|\d+)(?:\.\d+)?")
 MONTH_PREFIX_LENGTH = 3
 PERCENT_SCALE = 100.0
 """A percentage shown as 97% may be stored as the fraction 0.97."""
@@ -74,10 +79,13 @@ class ReportContext:
     Attributes:
         dates: ISO dates of the case window (start and end).
         masked_account: The masked account number shown in the report, if known.
+        numbers: Figures of the case itself, such as the risk score and its scale.
+            The scoring code produces them, so they are in no evidence item.
     """
 
     dates: frozenset[str] = frozenset()
     masked_account: str | None = None
+    numbers: frozenset[float] = frozenset()
 
 
 @dataclass
@@ -137,6 +145,7 @@ def extract_facts(sentence: str) -> list[Fact]:
         iso = _parse_date(m.group(1), m.group(2), m.group(3))
         return Fact(FactKind.DATE, iso, 0, m.group(0)) if iso else None
 
+    take(_ENDING, lambda m: Fact(FactKind.MASKED_ACCOUNT, f"XXXX{m.group(1)}", 0, m.group(0)))
     take(_DATE, date_fact)
     take(_ISO_DATE, lambda m: Fact(FactKind.DATE, m.group(0), 0, m.group(0)))
     take(_MASKED, lambda m: Fact(FactKind.MASKED_ACCOUNT, m.group(0), 0, m.group(0)))
@@ -187,7 +196,10 @@ def fact_supported(fact: Fact, pool: EvidencePool, context: ReportContext, epsil
     if fact.kind is FactKind.ID:
         return str(fact.value).lower() in pool.text
     shown = float(fact.value)
-    if any(abs(shown - s) <= epsilon for s in pool.shown):
+    # The case's own figures (risk score and scale) excuse plain numbers only, never a
+    # percentage or an amount, so a made-up "100%" still has to be in the evidence.
+    own = context.numbers if fact.kind is FactKind.NUMBER else frozenset()
+    if any(abs(shown - s) <= epsilon for s in pool.shown | own):
         return True
     scales = (1.0, PERCENT_SCALE) if fact.kind is FactKind.PERCENT else (1.0,)
     slack = HALF * 10 ** (-fact.decimals) + epsilon

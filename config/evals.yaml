@@ -43,3 +43,6 @@ claim_support:
   max_examples: 5
   # Slack for floating point when a shown number is compared with the stored value.
   number_epsilon: 0.000001
+  # The risk score is out of this many points ("a score of 72 out of 100"). The score and
+  # this scale come from the scoring code, so no evidence item holds them.
+  risk_score_scale: 100

@@ -184,6 +184,89 @@ async def test_account_ids_must_appear_in_the_cited_evidence() -> None:
     ).verdict is Verdict.UNSUPPORTED
 
 
+# --- wording an AI writer produces (found in the first live run) -------------------
+
+SCORED = ReportContext(
+    dates=frozenset({"2026-10-17", "2026-10-31"}),
+    masked_account="XXXX0045",
+    numbers=frozenset({72.0, 100.0}),
+)
+EXIT_47 = _evidence(
+    9, "Money left a median of 47 minutes after it arrived.", {"median_exit_minutes": 2669.0}
+)
+BENEFICIARIES = _evidence(
+    10, "₹3,18,930 went out; top beneficiaries were Harish Sarin (₹1,81,900, 25 transfers)."
+)
+
+
+def test_a_thousands_separator_is_one_number_not_two() -> None:
+    values = [
+        f.value
+        for f in extract_facts("The account was 1,101 days old and left after 2,669 minutes.")
+    ]
+    assert values == [1101.0, 2669.0]
+
+
+def test_two_numbers_in_a_list_stay_two_numbers() -> None:
+    assert [f.value for f in extract_facts("Counts were 10, 20 and 30.")] == [10.0, 20.0, 30.0]
+
+
+def test_a_comma_after_an_amount_is_not_part_of_it() -> None:
+    facts = extract_facts("Harish Sarin (₹1,81,900, 25 transfers)")
+    assert [(f.kind, f.value) for f in facts] == [
+        (FactKind.AMOUNT, 181900.0),
+        (FactKind.NUMBER, 25.0),
+    ]
+
+
+def test_a_date_written_without_spaces_is_still_a_date() -> None:
+    facts = extract_facts("Activity occurred between 17Oct2026 and 31 October 2026.")
+    assert {f.value for f in facts if f.kind is FactKind.DATE} == {"2026-10-17", "2026-10-31"}
+
+
+def test_account_ending_names_the_masked_account() -> None:
+    (fact,) = extract_facts("Customer Bhavani, account ending 0045, is a delivery partner.")
+    assert (fact.kind, fact.value) == (FactKind.MASKED_ACCOUNT, "XXXX0045")
+
+
+async def test_a_number_with_a_thousands_separator_matches_the_evidence() -> None:
+    sentence = "Money left a median of 2,669 minutes after it arrived. [EVD-000009]"
+    assert (await _check(sentence, EXIT_47)).verdict is Verdict.SUPPORTED
+    wrong = "Money left a median of 2,670 minutes after it arrived. [EVD-000009]"
+    assert (await _check(wrong, EXIT_47)).verdict is Verdict.UNSUPPORTED
+
+
+async def test_account_ending_must_be_the_case_account() -> None:
+    ok = await _check("Customer X, account ending 0045. [EVD-000001]", FAN_IN, context=SCORED)
+    assert ok.verdict is Verdict.SUPPORTED
+    bad = await _check("Customer X, account ending 9999. [EVD-000001]", FAN_IN, context=SCORED)
+    assert bad.verdict is Verdict.UNSUPPORTED
+
+
+async def test_the_case_score_and_its_scale_are_known_to_the_checker() -> None:
+    sentence = "The case was scored 72 out of 100. [EVD-000001]"
+    assert (await _check(sentence, FAN_IN, context=SCORED)).verdict is Verdict.SUPPORTED
+    wrong = "The case was scored 81 out of 100. [EVD-000001]"
+    assert (await _check(wrong, FAN_IN, context=SCORED)).verdict is Verdict.UNSUPPORTED
+
+
+async def test_the_case_figures_do_not_excuse_a_percentage_or_an_amount() -> None:
+    # 100 is the score scale, but "100%" or "₹100" must still be in the cited evidence.
+    pct = await _check(
+        "All of the money left within a day (100%). [EVD-000001]", FAN_IN, context=SCORED
+    )
+    assert pct.verdict is Verdict.UNSUPPORTED
+    amount = await _check("The account sent out ₹100. [EVD-000001]", FAN_IN, context=SCORED)
+    assert amount.verdict is Verdict.UNSUPPORTED
+
+
+async def test_a_made_up_beneficiary_amount_is_still_caught() -> None:
+    wrong = "The money went to Harish Sarin (₹1,99,999, 25 transfers). [EVD-000010]"
+    verdict = await _check(wrong, BENEFICIARIES)
+    assert verdict.verdict is Verdict.UNSUPPORTED
+    assert verdict.reason == "not in the cited evidence: ₹1,99,999"
+
+
 # --- splitting and the per-report flow --------------------------------------------
 
 LEDGER: dict[str, Mapping[str, Any]] = {e["id"]: e for e in (FAN_IN, EXIT)}

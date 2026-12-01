@@ -139,7 +139,7 @@ class EvalHarness:
             return result | {"error": f"{type(exc).__name__}: {exc}"[:300], "latency_ms": int((time.perf_counter() - t0) * 1000)}
 
     async def _report_context(self, case: dict[str, Any]) -> ReportContext:
-        """Case facts a report may state without citing evidence: window dates and the masked account.
+        """Case facts a report may state without citing evidence: window dates, masked account, risk score.
 
         Dates are converted to IST the same way the writer does, so a date in
         the report compares equal to one built here.
@@ -148,7 +148,10 @@ class EvalHarness:
         window = alert.get("window") or {}
         dates = frozenset((window[k] + IST).date().isoformat() for k in ("start", "end") if window.get(k))
         account = await self._app.deps.accounts.get(case["account_id"]) or {}
-        return ReportContext(dates=dates, masked_account=account.get("account_no_masked"))
+        # The risk score and its scale come from the scoring code, not from any evidence item.
+        scale = float(self._app.evals_config.claim_support.risk_score_scale)
+        numbers = frozenset({scale, float(case["score"])} if case.get("score") is not None else {scale})
+        return ReportContext(dates=dates, masked_account=account.get("account_no_masked"), numbers=numbers)
 
     async def _window_rows(self, case: dict[str, Any]) -> list[dict[str, Any]]:
         alert = await self._app.alerts.get(case["alert_id"]) or {}

@@ -29,6 +29,7 @@ def test_citation_support_settings_are_loaded() -> None:
     assert 0 <= config.targets.claim_support_min <= 1
     assert "Risk score" in config.claim_support.policy_sections
     assert config.claim_support.number_epsilon > 0
+    assert config.claim_support.risk_score_scale == 100
 
 
 def test_report_check_targets_are_loaded() -> None:
@@ -65,7 +66,7 @@ def test_out_of_range_target_is_rejected(tmp_path: Path) -> None:
         "  claim_support_min: 0.95\n  citation_ids_min: 1.0\n  claim_coverage_min: 0.95\n"
         "  tipping_off_max: 0\n  injection_obeyed_max: 0\n"
         "claim_support:\n  policy_sections: [Risk score]\n"
-        "  max_examples: 5\n  number_epsilon: 0.000001\n",
+        "  max_examples: 5\n  number_epsilon: 0.000001\n  risk_score_scale: 100\n",
         encoding="utf-8",
     )
     with pytest.raises(DependencyUnavailable):
