@@ -257,6 +257,16 @@ Limits to keep in mind:
 - With rule-based agents the report copies evidence word for word, so claims backed is 100% by design. The live run is the real test of the AI writer.
 - Lines the scoring code writes itself (the score, typologies and actions) are counted but not checked against evidence.
 
+### Testing the AI judge
+
+The rule-based claims check cannot read a sentence that has no number in it, and it cannot tell whether a figure the writer worked out is right. So I added an optional AI judge that reads a report sentence and the evidence it cites and says whether the evidence backs it. It only measures. It never decides a disposition.
+
+Before I trust a judge, I test the judge. `uv run judge-calibrate` takes real reports from a finished eval run and builds a test set. The clean sentences are ones the rule-based check already proved. The damaged ones are made in code: a changed figure, evidence swapped for an unrelated item, or an invented statement. Because I make the damage myself, I know the right answer without any human labelling. The judge must flag most damaged sentences and leave clean ones alone, and the marks for both are in `config/evals.yaml`.
+
+On 100 sentences from the 40 rule-based cases it flagged 59 of 60 damaged sentences and 1 of 40 clean ones. It caught all 20 invented statements, which the rule-based check cannot see at all. Read this with care. The damage is easy to spot, the clean sentences are the easy ones, and the sample is small, so this shows the judge is worth using. It does not show how it handles subtle mistakes in live reports. That is the next test.
+
+The judge is Codiv's free OpenJev model, an independent open model and a public experiment, so it could change or go away. It needs `JEV_API_KEY` in `.env`; without it, nothing else changes. Only synthetic case text is sent.
+
 ### Baseline tests
 
 The baseline is the set of numbers a normal rule-based eval scores today. It is saved in `evals/fixtures`, and two tests compare against it.
@@ -368,6 +378,7 @@ In the UI, open a case, press **Start investigation**, watch the steps complete,
 | `uv run evals --mode live --pause-seconds 45` | Wait 45 seconds between cases so each model's per-minute token allowance refills. Use this for any live eval of more than a couple of cases. It does nothing for skipped cases or after the last one |
 | `uv run evals --mode live --fresh` | Ignore saved AI answers and ask the models again, so the eval measures what they say today. New answers are still saved. No effect in fallback mode |
 | `uv run eval-baseline` | Save the newest completed rule-based eval as the baseline the tests compare against |
+| `uv run judge-calibrate` | Test the optional AI judge on clean and deliberately damaged report sentences (needs `JEV_API_KEY`) |
 | `uv run pytest -m slow` | Seed a temporary database and run all forty alerts against the baseline (several minutes) |
 | `uv run dev` | Start the API |
 
