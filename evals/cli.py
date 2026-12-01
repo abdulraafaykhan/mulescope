@@ -22,6 +22,7 @@ from backend.app.core.wiring import build_app_objects, secret
 from backend.app.domain.enums import LlmMode
 from backend.app.graph.checkpoint import build_checkpointer
 from evals.harness import EvalHarness
+from evals.selection import select_cases
 
 
 def _print_result(r: dict[str, Any]) -> None:
@@ -79,7 +80,7 @@ def _print_summary(run_id: str, m: dict[str, Any]) -> None:
         print(f"  some cases are missing or errored; continue with: uv run evals --mode <mode> --resume {run_id}")
 
 
-async def run(mode: str, resume: str | None, limit: int | None) -> None:
+async def run(mode: str, resume: str | None, limit: int | None, scenarios: list[str], per_scenario: int | None) -> None:
     s = EvalsSettings(llm_mode=LlmMode(mode))
     client: AsyncMongoClient[Any] = AsyncMongoClient(s.mongo_uri.get_secret_value(), tz_aware=True)
     truth_client: AsyncMongoClient[Any] = AsyncMongoClient(s.mongo_truth_uri.get_secret_value(), tz_aware=True)
@@ -87,10 +88,12 @@ async def run(mode: str, resume: str | None, limit: int | None) -> None:
     try:
         db = client[s.mongo_db_name]
         truth = [t async for t in truth_client[s.mongo_truth_db_name].ground_truth.find().sort("scenario_type", 1)]
-        if limit:
-            truth = truth[:limit]
         if not truth:
             print("no ground truth found; run: uv run seed --seed 42 --customers 300 --reset")
+            return
+        truth = select_cases(truth, scenarios, per_scenario, limit)
+        if not truth:
+            print(f"no planted case matches --scenario {', '.join(scenarios)}")
             return
         saver = await asyncio.to_thread(build_checkpointer, sync_client, s.mongo_db_name, s.checkpoint_ttl_seconds)
         app = build_app_objects(db, saver, config_dir=s.config_dir, graph_version=s.graph_version, llm_mode=s.llm_mode.value, groq_key=secret(s.groq_api_key), gemini_key=secret(s.gemini_api_key))
@@ -114,6 +117,8 @@ def main() -> None:
     parser.add_argument("--mode", choices=[m.value for m in LlmMode], default=LlmMode.FALLBACK.value)
     parser.add_argument("--resume", nargs="?", const="latest", default=None, help="continue the latest unfinished run of this mode, or the given eval run id")
     parser.add_argument("--limit", type=int, default=None, help="evaluate only the first N planted alerts (quick checks)")
+    parser.add_argument("--scenario", action="append", default=[], help="only this scenario type (mule.classic) or family (mule); repeat to add more")
+    parser.add_argument("--per-scenario", type=int, default=None, help="only the first N cases of each scenario type")
     args = parser.parse_args()
     configure_logging("WARNING")
-    asyncio.run(run(args.mode, args.resume, args.limit))
+    asyncio.run(run(args.mode, args.resume, args.limit, args.scenario, args.per_scenario))

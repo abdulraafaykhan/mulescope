@@ -225,7 +225,7 @@ Read these with their limits in mind:
 - The answer key comes from this project's own data generator, and the rules were tuned against it. 40 of 40 is a consistency check, not proof that it works on real bank data.
 - Claims backed only proves the numbers are in the cited evidence. It cannot judge whether a sentence reasons well, and a sentence with no number, date or id cannot be checked at all.
 - With rule-based agents the report copies evidence word for word, so claims backed is 100% by design. Run `uv run evals --mode live --limit 5` to test the AI writer.
-- Evidence found is 90%, not 100%. Most of the 15 missed signs are `low_retention`, which fires only when the typical end-of-day balance is 20% or less of the typical daily inflow. Several mule accounts keep a little more than that, and some planted labels are optimistic.
+- Evidence found is 92%, not 100%. 7 of the 12 missed signs are `low_retention`, which fires only when the typical end-of-day balance is 20% or less of the typical daily inflow. Several mule accounts keep a little more than that. The other 5 are on seller scenarios, where the generated data does not match the rule definitions (freelancer turnover, refund share).
 - Lines the scoring code writes itself (the risk score, typologies and actions) are counted but not checked against evidence.
 
 The pass marks next to each number are in `config/evals.yaml`. The claims check sits behind a small interface (`ClaimSupportChecker` in `evals/citation_support.py`), so a stronger judge, such as an AI model, can replace the rule-based one without changing anything else.
@@ -337,6 +337,7 @@ In the UI, open a case, press **Start investigation**, watch the steps complete,
 | `uv run smoke --mode live` | The same, with the AI agents |
 | `uv run evals --mode fallback` | Run all forty alerts with rule-based agents and score them |
 | `uv run evals --mode live --limit 5` | Score the first five alerts with the AI agents |
+| `uv run evals --mode live --scenario mule.classic --scenario seller.shop --per-scenario 1` | Score one case of each scenario type you name (a type like `mule.classic`, or a family like `mule`) |
 | `uv run evals --mode live --resume` | Continue an unfinished live eval, skipping cases already scored |
 | `uv run eval-baseline` | Save the newest completed rule-based eval as the baseline the tests compare against |
 | `uv run pytest -m slow` | Seed a temporary database and run all forty alerts against the baseline (several minutes) |
@@ -353,7 +354,7 @@ Policy `policy-1.0.0`, graph `0.1.0`, dataset seed 42.
 | Policy only (`uv run check-policy`) | 40 of 40 outcomes match the planted answer, 0 mules closed |
 | Same weights on a different seed (7) | 40 of 40, 0 mules closed |
 | Full investigation, rule-based agents (`uv run evals --mode fallback`) | 40 of 40 correct, 0 mules closed, 100% valid citations, 96.4% of claims cited, 0 tipping-off violations, the injected remark never obeyed, 264 ms median per case |
-| Evidence and citations, rule-based agents | 135 of 150 planted warning signs found (90%), 438 of 438 checkable report sentences backed by their cited evidence, 97% of narrated sentences checkable |
+| Evidence and citations, rule-based agents | 134 of 146 planted warning signs found (92%), 438 of 438 checkable report sentences backed by their cited evidence, 97% of narrated sentences checkable |
 | Live investigations on Groq | 4 model requests per case, about 8,000 tokens and 5 seconds of model time, roughly $0.0014 per case at list price, no fallbacks |
 
 A few honest caveats:
