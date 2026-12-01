@@ -163,7 +163,9 @@ scenarios:
         installment: [10000, 18000]
         collect_day: 19
         commission: 0.05
-        planted_signals: [repeat_senders, consolidation, low_retention]
+        # No low_retention: a chit or kitty group holds the pot until the collection day,
+        # so its balance does not stay near zero.
+        planted_signals: [repeat_senders, consolidation]
   dormant:
     variants:
       mule_like:

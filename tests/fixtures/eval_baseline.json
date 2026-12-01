@@ -1,5 +1,5 @@
 {
-  "source_run": "EVAL-0005",
+  "source_run": "EVAL-0007",
   "mode": "fallback",
   "metrics": {
     "metrics_version": 4,
@@ -57,9 +57,9 @@
     },
     "macro_f1": 1.0,
     "balanced_accuracy": 1.0,
-    "evidence_recall": 0.9,
-    "evidence_signs_expected": 150,
-    "evidence_signs_found": 135,
+    "evidence_recall": 0.9178082191780822,
+    "evidence_signs_expected": 146,
+    "evidence_signs_found": 134,
     "evidence_by_family": {
       "ambiguous": {
         "expected": 22,
@@ -72,9 +72,9 @@
         "recall": 0.9523809523809523
       },
       "group": {
-        "expected": 20,
-        "found": 17,
-        "recall": 0.85
+        "expected": 16,
+        "found": 16,
+        "recall": 1.0
       },
       "mule": {
         "expected": 57,
