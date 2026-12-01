@@ -40,53 +40,52 @@ Create exactly this layout. Every module gets a module docstring explaining its 
 
 ```text
 ./                            # repository root (no mulescope/ subfolder)
-├── pyproject.toml            # uv project, scripts: seed, dev, evals, lint
+├── pyproject.toml            # uv project, scripts: seed, dev, evals, eval-baseline, check-policy, smoke
 ├── docker-compose.yml        # local MongoDB 7 only
 ├── .env.example
-├── README.md                 # architecture diagram, setup, eval results, scope
+├── README.md                 # architecture diagram, setup, eval results, scope, where things live
 ├── config/
 │   ├── llm.yaml              # models, temperatures, limits per agent
 │   ├── scoring.yaml          # signal weights and thresholds
 │   ├── playbook.yaml         # verdict/signal -> action mapping
-│   └── scenarios.yaml        # planted scenario counts and parameters
+│   ├── scenarios.yaml        # planted scenario counts and parameters
+│   └── evals.yaml            # eval pass marks
 ├── backend/
 │   └── app/
 │       ├── main.py           # FastAPI app factory, lifespan, graph compile
-│       ├── core/             # settings, container (DI), logging, errors, clock
-│       ├── domain/           # entities, enums, value objects, pure functions
-│       │   ├── entities/     # account, customer, transaction, alert, case, action
-│       │   ├── signals/      # one file per signal + registry
-│       │   └── policy/       # scoring.py, disposition.py
-│       ├── repositories/     # interfaces/ + mongo/ implementations
-│       ├── services/         # detection, case_runner, decision, report, evals
-│       ├── agents/           # profiler, flow_analyst, narrative, critic
-│       │   ├── prompts/      # versioned prompt files, one per agent
-│       │   └── tools/        # read-only tools exposed to agents
-│       ├── graph/            # state.py, nodes/, edges.py, builder.py, checkpoint.py
-│       ├── llm/              # provider interface, groq, gemini, template, cache, limiter
+│       ├── core/             # settings, container and wiring (DI), logging, errors, clock, config loaders
+│       ├── domain/           # enums, metrics, pure functions
+│       │   ├── signals/      # all_signals.py (risk signals and mitigators) + registry
+│       │   └── policy/       # scoring.py, disposition.py (with typologies), action planner
+│       ├── repositories/     # ports.py + mongo/ implementations
+│       ├── services/         # detection, case_runner (with event bus), metrics, read models, observability
+│       ├── agents/           # template_* and live_* versions of the four agents, flow_tools.py
+│       │   └── prompts/      # versioned prompt files, one per agent
+│       ├── graph/            # state.py, nodes/, builder.py (with edges), checkpoint.py
+│       ├── llm/              # providers, client, cache, call recorder, factory
 │       └── api/
-│           ├── routers/      # alerts, cases, accounts, actions, audit, evals, stream
+│           ├── routers/      # cases, resources (alerts, accounts, actions, audit, runs, evals), observability, system
 │           ├── schemas/      # request/response DTOs
 │           └── deps.py
-├── datagen/                  # synthetic data package (own CLI: uv run seed)
-│   ├── cli.py
+├── datagen/                  # synthetic data package (own command: uv run seed)
+│   ├── seed.py
 │   ├── factories/            # customers, accounts, background transactions
-│   ├── scenarios/            # one class per planted scenario type
-│   ├── writers.py            # bulk insert, index creation
+│   ├── scenarios/            # planted scenario classes (mule_and_dormant, seller_and_ambiguous, group)
+│   ├── writers.py            # bulk insert documents
 │   └── validate.py           # post-seed sanity checks
-├── evals/                    # harness, golden cases, metrics, report
+├── evals/                    # run.py (uv run evals), harness, scoring, baseline and fixtures/, check_policy, smoke
 ├── tests/
-│   ├── unit/                 # signals, scoring, policy, repositories contracts
-│   ├── integration/          # API and graph runs in fallback LLM mode
+│   ├── unit/                 # config, settings, logging, guards, LLM wiring, eval layer
+│   ├── integration/          # bootstrap, indexes, slow eval pipeline
 │   └── conftest.py
 └── frontend/
     └── src/
         ├── app/              # router, providers, layout
-        ├── features/         # queue, case-workspace, flow-graph, agents, actions, audit, evals
-        ├── components/ui/    # shadcn primitives
+        ├── features/         # queue, case-workspace, flow-graph, agents, actions, audit, account, evaluation, observability
+        ├── components/ui/    # shared UI primitives
         ├── lib/              # api client, sse hook, formatters (INR, IST, masking)
         ├── styles/           # tokens.css, tailwind config
-        └── types/            # generated from the OpenAPI schema
+        └── types/            # API types (hand-written, see PROGRESS.md)
 ```
 
 **File rules**

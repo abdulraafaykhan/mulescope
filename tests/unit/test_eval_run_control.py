@@ -1,4 +1,4 @@
-"""Unit tests for how an eval run is controlled: pausing between cases, the ``--pause-seconds`` argument, and choosing which planted cases a run covers."""
+"""Unit tests for eval run control: pausing between cases, ``--pause-seconds``, and case selection."""
 
 from __future__ import annotations
 

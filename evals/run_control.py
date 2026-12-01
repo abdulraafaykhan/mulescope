@@ -1,4 +1,4 @@
-"""How an eval run is paced and which planted cases it covers. Called by ``evals/run.py`` and ``evals/harness.py``.
+"""How an eval run is paced and which cases it covers (used by ``run.py`` and ``harness.py``).
 
 Pacing: pause between eval cases so the models' per-minute token allowance can
 refill. Groq's free tier gives each model 8,000 tokens per minute and one case

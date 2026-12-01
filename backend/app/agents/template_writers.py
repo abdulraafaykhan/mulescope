@@ -1,4 +1,4 @@
-"""Template (deterministic) Narrative Writer and Critic, used in fallback mode and whenever an LLM call fails.
+"""Rule-based Narrative Writer and Critic, used in fallback mode and when an LLM call fails.
 
 ``TemplateNarrativeWriter`` writes the case summary, STR narrative and customer
 clarification draft. It sees only the evidence ledger, the policy result and the

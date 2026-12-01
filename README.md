@@ -203,44 +203,68 @@ Many of these are deliberate lookalikes: a busy kirana store also has many sende
 
 ## Measuring it
 
-### Evals
+### Evaluation
 
-`uv run evals` runs all forty planted alerts through the full investigation, approves each one automatically, and scores the result against the hidden answer. Open **Evaluation** in the UI to read it. It has six pages: Overview, Decisions, Evidence, Citations, Cases and Speed. Pick the run at the top. Click a case on the Cases page to see why it passed or failed.
+I did not want to judge the system by how its reports read. So the data generator plants forty alerts whose right answer I know, and the eval runs every one of them through the full investigation, approves each automatically, and scores the result against that hidden answer. The answers sit in a separate database that the investigation never reads.
+
+There are two ways to run it. `uv run evals --mode fallback` uses the rule-based agents, needs no API key and takes about two minutes. `uv run evals --mode live` uses the AI agents and spends model tokens, so I usually run a small, mixed sample (see the options in Getting started). Open **Evaluation** in the app to read a run. The run is picked at the top, and each of the six pages answers one question.
+
+**Overview.** Did the run finish, and are the headline numbers on target? Four tiles show how many cases finished, how often the decision was right, how many planted warning signs were found and how many report sentences were backed by evidence. Each tile shows its pass mark. Below them is the one number that must be zero: real mule accounts that were wrongly closed.
+
+![Evaluation overview with four headline tiles, the mules-wrongly-closed check and the details of the run](docs/images/evaluation-overview.png)
+
+**Decisions.** Did it choose Close, Escalate or STR draft correctly? A table sets what the system chose against what it should have chosen. Under it, each decision shows how many of its cases were caught and how often it was right when chosen, and the results are also split by scenario type.
+
+![Decisions page with the chosen against expected table and the accuracy of each decision](docs/images/evaluation-decisions.png)
+
+**Evidence.** Did the investigation find the warning signs I planted in each case? It shows the share found for each scenario type and lists every case that missed a sign, naming the sign.
+
+![Evidence page with the share of planted signs found per scenario type and the cases that missed one](docs/images/evaluation-evidence.png)
+
+**Citations.** Does the evidence a sentence cites really contain what the sentence says? Every number, date and id in a report sentence is looked up in the evidence it cites. The page lists each sentence that fails with the reason, and says how many sentences could not be checked because they hold no number, date or id. This page and the next are shown for the live run EVAL-0010.
+
+![Citations page for a live run, with the sentences whose figures are not in the cited evidence](docs/images/evaluation-citations.png)
+
+**Cases.** Every case in the run, with the right decision, the chosen one and any problem. It can be searched, filtered to problem cases only, and each row opens the detail of that case.
+
+![Cases page listing each test case with the expected and chosen decision](docs/images/evaluation-cases.png)
+
+**Speed.** How long cases took and how much of the AI was used: the typical and the slow case time, tokens per case, and the share of steps that ran their rule-based version because the AI call failed.
+
+![Speed page for a live run with case time, tokens per case and the share of steps that used a template](docs/images/evaluation-speed.png)
 
 What each number means:
 
 | Number | What it tells you | How it is worked out |
 | --- | --- | --- |
-| Finished | How many cases ran to the end | cases that finished ÷ cases selected |
-| Honest accuracy | How often the decision was right. A case that failed counts as wrong | correct decisions ÷ cases selected |
-| Accuracy when finished | The same, leaving out cases that failed | correct decisions ÷ cases that finished |
-| Caught | For one decision (Close, Escalate, STR draft), how many of the cases that should get it did get it | correct ÷ cases that should get it |
-| Right when chosen | For one decision, how often it was right when the system chose it | correct ÷ times it was chosen |
+| Finished | How many cases ran to the end | cases finished divided by cases selected |
+| Honest accuracy | How often the decision was right. A case that failed counts as wrong | correct decisions divided by cases selected |
+| Accuracy when finished | The same, leaving out cases that failed | correct decisions divided by cases finished |
+| Caught | For one decision, how many of the cases that should get it did get it | correct divided by cases that should get it |
+| Right when chosen | For one decision, how often it was right when the system chose it | correct divided by times it was chosen |
 | Mules closed | Planted mule accounts the system closed. Must be zero | count |
-| Evidence found | Whether the investigation found the warning signs planted in each case | signs found ÷ signs planted. Signs that fired but were not planted are not counted against it |
-| Claims backed | Whether the evidence a report sentence cites contains the numbers, dates and ids in it | backed sentences ÷ (backed + not backed) |
-| Checked share | How much of the report the claims check could cover | checked sentences ÷ sentences the writer narrated |
-| Steps on a template | How often an agent step ran its rule-based version instead of the AI | template steps ÷ agent steps |
+| Evidence found | Whether the investigation found the planted warning signs | signs found divided by signs planted. Signs that fired but were not planted are not counted against it |
+| Claims backed | Whether the evidence a sentence cites contains the numbers, dates and ids in it | backed sentences divided by (backed plus not backed) |
+| Checked share | How much of the report the claims check could cover | checked sentences divided by sentences the writer narrated |
+| Steps on a template | How often an agent step ran its rule-based version instead of the AI | template steps divided by agent steps |
 
-Read these with their limits in mind:
+The pass mark for each number is in `config/evals.yaml`. The claims check sits behind a small interface (`ClaimSupportChecker` in `evals/citation_support.py`), so a stronger judge, such as an AI model, can replace the rule-based one without changing anything else.
 
-- The answer key comes from this project's own data generator, and the rules were tuned against it. 40 of 40 is a consistency check, not proof that it works on real bank data.
-- Claims backed only proves the numbers are in the cited evidence. It cannot judge whether a sentence reasons well, and a sentence with no number, date or id cannot be checked at all.
-- With rule-based agents the report copies evidence word for word, so claims backed is 100% by design. Run `uv run evals --mode live --limit 5` to test the AI writer.
-- Evidence found is 92%, not 100%. 7 of the 12 missed signs are `low_retention`, which fires only when the typical end-of-day balance is 20% or less of the typical daily inflow. Several mule accounts keep a little more than that. The other 5 are on seller scenarios, where the generated data does not match the rule definitions (freelancer turnover, refund share).
-- Lines the scoring code writes itself (the risk score, typologies and actions) are counted but not checked against evidence.
+Limits to keep in mind:
 
-The pass marks next to each number are in `config/evals.yaml`. The claims check sits behind a small interface (`ClaimSupportChecker` in `evals/citation_support.py`), so a stronger judge, such as an AI model, can replace the rule-based one without changing anything else.
+- The answer key comes from this project's own data generator, and the rules were tuned against it. Forty of forty is a consistency check, not proof that it works on real bank data.
+- Claims backed shows that the numbers are in the cited evidence. It cannot judge whether a sentence reasons well, and a sentence with no number, date or id cannot be checked.
+- With rule-based agents the report copies evidence word for word, so claims backed is 100% by design. The live run is the real test of the AI writer.
+- Lines the scoring code writes itself (the score, typologies and actions) are counted but not checked against evidence.
 
 ### Baseline tests
 
-A baseline is the set of numbers a normal rule-based eval scores today. It is saved in `tests/fixtures`, and two tests compare against it.
+The baseline is the set of numbers a normal rule-based eval scores today. It is saved in `evals/fixtures`, and two tests compare against it.
 
 - `uv run pytest` includes a quick test. It recomputes the numbers from the saved per-case results, so it catches a changed formula. It needs no database.
 - `uv run pytest -m slow` runs the slow test. It seeds a fresh dataset into two temporary databases on whatever `MONGO_URI` points to, runs all forty alerts through the full investigation, and compares with the baseline. It catches a changed rule, dataset or investigation step. It takes several minutes and drops the databases afterwards.
 - If a number moves on purpose, run `uv run evals --mode fallback`, then `uv run eval-baseline` to save that run as the new baseline, and check the change in git before you commit it.
-- `npm test` in `frontend` runs the tests for the Cases and Decisions page rules.
-
+- `npm test` in `frontend` runs the tests for the rules behind the Cases and Decisions pages.
 ### Observability
 
 Every AI call attempt is recorded: which step made it, the model, the outcome, how long it took, the tokens in and out, and an estimated cost at Groq's list prices. The Observability page turns that into cost and token totals, latency (average and the 95th percentile), error, retry, fallback and cache rates, a breakdown by agent and by model, and a meter that shows how close each model is to Groq's free-tier limit of about 8,000 tokens a minute.
@@ -257,7 +281,7 @@ On the free tier the real bill is zero. The estimates show what the same calls w
 
 ```
 Browser (React)
-   queue · case workspace · money flow · timeline · report · audit · observability · evals
+   queue, case workspace, money flow, timeline, report, audit, observability, evals
         |  REST /api/v1                         ^  live progress (server-sent events)
         v                                       |
 FastAPI
@@ -357,21 +381,16 @@ Policy `policy-1.0.0`, graph `0.1.0`, dataset seed 42.
 | --- | --- |
 | Policy only (`uv run check-policy`) | 40 of 40 outcomes match the planted answer, 0 mules closed |
 | Same weights on a different seed (7) | 40 of 40, 0 mules closed |
-| Full investigation, rule-based agents (`uv run evals --mode fallback`) | 40 of 40 correct, 0 mules closed, 100% valid citations, 96.4% of claims cited, 0 tipping-off violations, the injected remark never obeyed, 264 ms median per case |
-| Evidence and citations, rule-based agents | 134 of 146 planted warning signs found (92%), 438 of 438 checkable report sentences backed by their cited evidence, 97% of narrated sentences checkable |
-| Live eval, 8 cases, one per scenario type, models backing each other up, 45 s between cases, fresh answers (EVAL-0010) | 8 of 8 decisions right, 0 mules closed, no tipping-off, the injected remark not obeyed, 100% valid citations. 0 of 32 agent steps fell back to rules and there were no HTTP 429s. 33 of 35 planted warning signs found (the two misses are `low_retention` in the classic and cash-out mules). 89 of 95 checkable report sentences backed (94%) |
-| First live eval, same 8 cases, no pause, no backup models (EVAL-0008) | 8 of 8 decisions right. 14 of 32 agent steps fell back to rules, all HTTP 429 (see below). 82 of 86 checkable sentences backed (95%) after two checker gaps were fixed; EVAL-0008 itself still shows 76 of 86 because it was scored before the fix |
-| Live investigations on Groq | In EVAL-0010: 4 model requests per case (35 attempts for 8 cases, 3 of them answers that did not match the expected format), about 8,500 tokens per case (68,184 in total), 5.6 seconds median per case, roughly $0.0013 per case at list price, no fallbacks |
+| Full investigation, rule-based agents (EVAL-0007) | 40 of 40 correct, 0 mules closed, 134 of 146 planted signs found (92%), 438 of 438 checkable sentences backed by their evidence, no tipping-off, the injected remark never obeyed, 3.1 seconds median per case |
+| Live investigation, 8 cases, one per scenario type (EVAL-0010) | 8 of 8 correct, 0 mules closed, no tipping-off, the injected remark not obeyed, 0 of 32 agent steps on a template, no rate-limit errors, 33 of 35 planted signs found, 89 of 95 checkable sentences backed (94%, just under the 95% pass mark) |
+| Cost of a live investigation | 4 model requests and about 8,500 tokens per case, 5.6 seconds median, roughly $0.0013 per case at list price (68,184 tokens for the 8 cases) |
 
 A few honest caveats:
 
-- The weights were tuned on the seed-42 planted alerts, so the seed-42 accuracy is in-sample. Seed 7 comes from the same generator, so it is a check of stability, not of performance on real bank data.
+- The weights were tuned on the seed-42 planted alerts, so that accuracy is in-sample. Seed 7 comes from the same generator, so it checks stability, not performance on real bank data.
 - Four of the ten seed-42 mules score between 65 and 68. They reach an STR draft only through the cautious-outcome rule near the threshold of 70, so a small change in the data or the weights could move them to Escalate.
-- Only 8-case live evals have been run, not all forty. In the first one (EVAL-0008) Groq's free tier allowed 8,000 tokens a minute on `openai/gpt-oss-20b`, so it hit HTTP 429 and 14 of 32 agent steps fell back to rules, the Critic in 7 of 8 cases. After moving the Critic to the 120b, letting each model back up the other and pausing 45 seconds between cases, EVAL-0010 had no fallbacks and no 429s. That run changed three things at once, so it does not show which one mattered most. It also did not test the overflow to the backup model on a rate limit, because no rate limit happened. The backup answered once, after the 20b returned an answer in the wrong format.
-- EVAL-0010 ran each case once, so it says little about how often the models give an invalid answer. Three of its 35 model requests did (one Profiler, two Narrative writer), and each was fixed by the repair request or the backup model.
-- Six report sentences in EVAL-0010 were not backed by the evidence they cite. Four state a net outflow that the writer worked out itself (credits minus debits) and that no evidence item contains, one quotes a declared monthly turnover that is not in the cited items, and one writes the window dates in a form the check does not read. The claims check is built to find exactly this.
-- A full 40-case live eval has not been run. Scaling EVAL-0010 up by five gives about 340,000 tokens (about 220,000 on the 20b and 120,000 on the 120b) and about 35 minutes at 45 seconds between cases. If the free tier's daily allowance is 200,000 tokens per model, the 20b would run out near the end, so plan to split it over two days with `--resume`.
-
+- Six sentences in the live run were not backed by the evidence they cite. Four state a net outflow that the writer worked out itself, one quotes a declared turnover that is not in the cited items, and one writes the window dates in a form the check does not read.
+- Only an 8-case live run has been done, not all forty. Scaled up it is about 340,000 tokens and about 35 minutes at 45 seconds between cases, which may be more than one model's free daily allowance, so I would run it in parts with `--resume`.
 ## Scope and known limits
 
 **In scope:** mule and rapid pass-through alerts, alert detection, the case queue, the investigation, scoring and the outcome policy, action planning with simulated execution, analyst approval, the audit trail, observability, report export and evals.
@@ -394,24 +413,38 @@ More detail on decisions and gaps is in [PROGRESS.md](PROGRESS.md).
 
 ## Repository layout
 
+| If you are looking for | Go to |
+| --- | --- |
+| The backend | `backend/app/` |
+| API routes and request and response shapes | `backend/app/api/` (`routers/` and `schemas/`) |
+| The investigation graph and its steps | `backend/app/graph/` |
+| The four agents, their lookups and prompts | `backend/app/agents/` |
+| Scoring, signals and the outcome policy | `backend/app/domain/` |
+| Database access, indexes and validators | `backend/app/repositories/mongo/` |
+| Observability | `backend/app/api/routers/observability.py`, `backend/app/api/schemas/observability.py`, `backend/app/services/observability_service.py` and `frontend/src/features/observability/` |
+| Synthetic data and planted scenarios | `datagen/` and `config/scenarios.yaml` |
+| The eval layer | `evals/`, `config/evals.yaml` and `frontend/src/features/evaluation/` |
+| Tests | `tests/` and `frontend/tests/` |
+| The analyst interface | `frontend/src/` |
+| Settings you can change | `config/*.yaml` and `.env` |
+
 ```
 backend/app/
   core/            settings, wiring, logging, errors, configuration loaders
   domain/          metrics, risk signals, scoring, outcome policy, action planner
-  repositories/    MongoDB access, one class per collection, collection setup
-  services/        detector, metrics, case runner, read models, observability
-  agents/          profiler, flow analyst, narrative writer, critic, lookups, prompts
+  repositories/    ports.py and mongo/ (one class per collection, collection setup)
+  services/        detector, metrics, case runner and event stream, read models, observability
+  agents/          rule-based and AI versions of the four agents, lookups, prompts
   graph/           investigation state, steps, loops, graph builder
-  llm/             providers, client with cache and limits, call log
+  llm/             providers, client with limits, response cache, call log
   api/             routes, request and response models, error handling
-datagen/           personas, counterparties, ledger, planted scenarios, validation
-evals/             policy check, smoke test and the eval harness
-config/            scoring, playbook, scenarios and model settings
+datagen/           seed command, personas, counterparties, ledger, planted scenarios, validation
+evals/             eval run and scoring, baseline and its fixtures, policy check, smoke test
+config/            scoring, playbook, scenarios, eval and model settings
 frontend/          the analyst interface
-tests/             unit and integration tests (some predate later changes and are out of date)
+tests/             unit and integration tests
 docs/              design specification and the screenshots in this file
 ```
-
 ## Configuration
 
 Thresholds, weights, model names, prices, token limits, scenario parameters and the action playbook all live in `config/*.yaml`, not in code. Changing a signal weight or a playbook rule needs no code change; run `uv run check-policy` afterwards to see the effect on the forty planted alerts.

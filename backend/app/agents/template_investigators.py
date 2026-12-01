@@ -1,4 +1,4 @@
-"""Template (deterministic) Profiler and Flow Analyst, used in fallback mode and whenever an LLM call fails.
+"""Rule-based Profiler and Flow Analyst, used in fallback mode and when an LLM call fails.
 
 ``TemplateProfiler`` compares the KYC profile with the observed behaviour. It
 returns facts (to become evidence) and a structured finding. Facts cite metric

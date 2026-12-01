@@ -1,4 +1,4 @@
-﻿# PROGRESS
+# PROGRESS
 
 Checklist of build phases. If context is lost, continue from the first unchecked item.
 Source of truth for stack, data model, graph, scoring and UI: `docs/BUILD_PROMPT.md`.
@@ -33,11 +33,12 @@ Scripts: `uv run seed`, `uv run dev`, `uv run check-policy`, `uv run smoke`, `uv
 Frontend (`frontend`, React 19 + Vite 8 + TS 7 + Tailwind 4):
 - `src/types/api.ts`: every API type in one hand-written file, mirroring `services/case_query.py`, the Mongo repositories and the graph node documents.
 - `src/lib/`: fetch client with the error envelope, one TanStack Query hook per resource, `useRunStream` (SSE with reconnect + refetch), formatters (INR Indian grouping, IST, masking), colour/status metadata.
-- `src/features/`: queue, case-workspace (header + decisions, entity strip, score breakdown, evidence, timeline, transactions, report), flow-graph (React Flow + dagre account cards), agents (live stepper), actions, audit (audit log + diagnostics drawer), account drawer, evals.
-- Start: `cd frontend; npm install; npm run dev` and open http://localhost:5173 (API must be on http://127.0.0.1:8000 via `uv run dev`). Override the API URL with `VITE_API_URL` in `frontend/.env.local`.
+- `src/features/`: queue, case-workspace (header + decisions, entity strip, score breakdown, evidence, timeline, transactions, report), flow-graph (React Flow + dagre account cards), agents (live stepper), actions, audit (audit log + diagnostics drawer), account drawer, evaluation (six pages), observability.
+- Start: `cd frontend; npm install; npm run dev` and open http://localhost:5190 (API must be on http://127.0.0.1:8742 via `uv run dev`). Override the API URL with `VITE_API_URL` in `frontend/.env.local`.
 
 ## Decisions
 
+- Layout after the file clean-up: small files were merged within their own layer and folder, never across layers. `repositories/interfaces/` is now `repositories/ports.py`, `agents/tools/` is `agents/flow_tools.py`, the template agents are in `agents/template_investigators.py` and `agents/template_writers.py`, `datagen/cli.py` is `datagen/seed.py`, `evals/cli.py` is `evals/run.py`, `evals/metrics.py` is `evals/summary.py`, and the eval baseline fixtures are in `evals/fixtures/`. Collection names, field names, graph step names and prompt file names did not change. The README has a table of where each part lives.
 - MongoDB is Atlas from the single root `.env` (read-only). No local Docker on this machine.
 - Repo layout flattened: everything that lived in `mulescope/` (backend, frontend, config, datagen, evals, tests, pyproject.toml, uv.lock, docker-compose.yml, .env.example) now sits at the repo root, moved with `git mv`. One `.gitignore`, one `README.md`, one `.env`. Old `.kiro/specs/m0-scaffold` text still says `mulescope/`; it is history and was left alone. `docs/BUILD_PROMPT.md` (the original spec) also keeps its original tree.
 - At flatten time the Atlas cluster in the root `.env` held no MuleScope data: `mulescope` had only empty `checkpoints` / `checkpoint_writes`, and `mulescope_truth` was empty. So `uv run check-policy` and `uv run smoke` ran cleanly but had nothing to evaluate. Seeding was not run (by instruction). `frontend/package.json` had lost its devDependencies in the phase 5 commit; they are restored with the same pinned versions.
@@ -70,7 +71,7 @@ Frontend (`frontend`, React 19 + Vite 8 + TS 7 + Tailwind 4):
 - Cache key = sha256(model, prompt version, system, user); `_id` of `llm_cache` is the key (TTL 30 days). `node_executions.cache_hit` feeds the diagnostics cache hit rate.
 - Prompts: `agents/prompts/<agent>.v1.md`; the version (file stem) is stamped on runs, node executions and cache keys. Run documents now take `prompt_versions` / `models` from the active agent suite.
 - `uv run smoke --mode live` and `uv run evals --mode live --resume` pass the keys through; `LLM_MODE=live` in `.env` switches the API.
-- CORS: `CORS_ORIGINS` (JSON list) already defaulted to `http://localhost:5173` and `http://127.0.0.1:5173`; now documented in `.env.example` with `VITE_API_URL`.
+- CORS: `CORS_ORIGINS` (JSON list) already defaulted to `http://localhost:5173` and `http://127.0.0.1:5173`; now documented in `.env.example` with `VITE_API_URL`. The UI dev server and API now run on 5190 and 8742.
 - Live mode fixes: the narrative runs on Groq `openai/gpt-oss-120b` with fallback model `openai/gpt-oss-20b`. Gemini is unreachable from this machine (3.8-flash and 3.7-flash time out after 20 s, 3.6-flash returns 503). Switch back per agent in `config/llm.yaml` with `provider: gemini`, no code change.
 - LLM limits in `config/llm.yaml`: 20 s per call (`call_timeout_seconds`), 2 attempts (`max_attempts`), 40 s per node (`node_budget_seconds`). A node makes one structured call, so the budget covers all attempts, the fallback model and the repair.
 - No same-model retry after a timeout. A `Retry-After` longer than `backoff_max_seconds` moves to the fallback model instead of waiting.
@@ -124,6 +125,6 @@ uv run seed --preview ACC-123456                 # one account's 14-day story
 uv run check-policy                              # expected vs predicted for the 40 planted alerts
 uv run smoke                                     # mule + seller through the graph, auto-approve
 uv run evals --mode fallback                     # 40 alerts end to end; --resume to continue a run
-uv run dev                                       # API on http://127.0.0.1:8000 (/health, /docs)
-cd frontend; npm install; npm run dev            # UI on http://localhost:5173
+uv run dev                                       # API on http://127.0.0.1:8742 (/health, /docs)
+cd frontend; npm install; npm run dev            # UI on http://localhost:5190
 ```
