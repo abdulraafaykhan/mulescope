@@ -77,13 +77,24 @@ class AppObjects:
 
 
 def build_app_objects(
-    db: AsyncDatabase[Any], checkpointer: Any, *, config_dir: Any, graph_version: str, llm_mode: str, clock: Clock | None = None,
-    groq_key: str | None = None, gemini_key: str | None = None, llm_config: LlmConfig | None = None,
+    db: AsyncDatabase[Any],
+    checkpointer: Any,
+    *,
+    config_dir: Any,
+    graph_version: str,
+    llm_mode: str,
+    clock: Clock | None = None,
+    groq_key: str | None = None,
+    gemini_key: str | None = None,
+    llm_config: LlmConfig | None = None,
+    cache_reads: bool = True,
 ) -> AppObjects:
     """Wire repositories, services, agents and the graph for one database.
 
     In live mode the agents call Groq / Gemini for every provider whose key is
     given; otherwise (and per call on any LLM failure) they use templates.
+    ``cache_reads=False`` makes the agents ignore saved LLM answers (they still
+    save new ones); only the evals ``--fresh`` option turns it off.
     """
     clock = clock or SystemClock()
     scoring = load_scoring_config(config_dir)
@@ -100,29 +111,77 @@ def build_app_objects(
         clock=clock,
         str_sections=list(playbook.str_required_sections),
         tipping_terms=list(playbook.tipping_off_terms),
+        cache_reads=cache_reads,
     )
     tx = MongoTransactionRepository(db)
-    accounts, customers, complaints = MongoAccountRepository(db), MongoCustomerRepository(db), MongoComplaintRepository(db)
+    accounts, customers, complaints = (
+        MongoAccountRepository(db),
+        MongoCustomerRepository(db),
+        MongoComplaintRepository(db),
+    )
     alerts, cases = MongoAlertRepository(db), MongoCaseRepository(db)
     audit = MongoAuditRepository(db)
     runs, node_execs = MongoRunRepository(db), MongoNodeExecutionRepository(db)
     deps = GraphDeps(
-        clock=clock, scoring=scoring, playbook=playbook, metrics=MetricsService(tx, accounts, customers, complaints, scoring), tx=tx,
-        accounts=accounts, customers=customers, complaints=complaints, alerts=alerts, cases=cases, counters=MongoCounterRepository(db),
-        evidence=MongoEvidenceRepository(db), reports=MongoReportRepository(db), actions=MongoActionRepository(db), decisions=MongoDecisionRepository(db),
-        runs=runs, node_execs=node_execs, llm_calls=llm_calls, audit=audit, agents=agents,
+        clock=clock,
+        scoring=scoring,
+        playbook=playbook,
+        metrics=MetricsService(tx, accounts, customers, complaints, scoring),
+        tx=tx,
+        accounts=accounts,
+        customers=customers,
+        complaints=complaints,
+        alerts=alerts,
+        cases=cases,
+        counters=MongoCounterRepository(db),
+        evidence=MongoEvidenceRepository(db),
+        reports=MongoReportRepository(db),
+        actions=MongoActionRepository(db),
+        decisions=MongoDecisionRepository(db),
+        runs=runs,
+        node_execs=node_execs,
+        llm_calls=llm_calls,
+        audit=audit,
+        agents=agents,
     )
     graph = build_graph(checkpointer)
     bus = RunEventBus()
     runner = CaseRunner(graph, deps, bus, graph_version, llm_mode, dataset_seed=None)
-    query = CaseQueryService(cases=cases, alerts=alerts, accounts=accounts, customers=customers, tx=tx, evidence=deps.evidence, reports=deps.reports, actions=deps.actions, decisions=deps.decisions, runs=runs, node_execs=node_execs, complaints=complaints, clock=clock)
+    query = CaseQueryService(
+        cases=cases,
+        alerts=alerts,
+        accounts=accounts,
+        customers=customers,
+        tx=tx,
+        evidence=deps.evidence,
+        reports=deps.reports,
+        actions=deps.actions,
+        decisions=deps.decisions,
+        runs=runs,
+        node_execs=node_execs,
+        complaints=complaints,
+        clock=clock,
+    )
     return AppObjects(
-        deps=deps, graph=graph, runner=runner, query=query, actions=ActionService(deps.actions, audit, clock),
-        detector=PassThroughDetector(tx, alerts, cases, scoring, playbook, clock), bus=bus, audit=audit, evals=MongoEvalRepository(db), evals_config=load_evals_config(config_dir), alerts=alerts,
+        deps=deps,
+        graph=graph,
+        runner=runner,
+        query=query,
+        actions=ActionService(deps.actions, audit, clock),
+        detector=PassThroughDetector(tx, alerts, cases, scoring, playbook, clock),
+        bus=bus,
+        audit=audit,
+        evals=MongoEvalRepository(db),
+        evals_config=load_evals_config(config_dir),
+        alerts=alerts,
         counterparties=MongoCounterpartyRepository(db),
         observability=ObservabilityService(
-            calls=llm_calls, runs=runs, node_execs=node_execs, models=llm_cfg.models,
-            retention=timedelta(seconds=llm_cfg.call_log_ttl_seconds), clock=clock,
+            calls=llm_calls,
+            runs=runs,
+            node_execs=node_execs,
+            models=llm_cfg.models,
+            retention=timedelta(seconds=llm_cfg.call_log_ttl_seconds),
+            clock=clock,
         ),
     )
 
@@ -136,6 +195,12 @@ async def wire(container: Container) -> None:
     """Attach application objects to ``container.extras['app']``."""
     s = container.settings
     container.extras["app"] = build_app_objects(
-        container.db, container.checkpointer, config_dir=s.config_dir, graph_version=s.graph_version, llm_mode=s.llm_mode.value,
-        groq_key=secret(s.groq_api_key), gemini_key=secret(s.gemini_api_key), llm_config=container.llm_config,
+        container.db,
+        container.checkpointer,
+        config_dir=s.config_dir,
+        graph_version=s.graph_version,
+        llm_mode=s.llm_mode.value,
+        groq_key=secret(s.groq_api_key),
+        gemini_key=secret(s.gemini_api_key),
+        llm_config=container.llm_config,
     )
