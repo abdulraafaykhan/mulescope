@@ -28,7 +28,7 @@ from dataclasses import dataclass
 from enum import StrEnum
 from typing import Any, Protocol
 
-from backend.app.agents.critic import claim_lines
+from backend.app.agents.text import claim_lines
 from evals.claim_facts import (
     CITATION,
     ReportContext,

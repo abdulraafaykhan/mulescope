@@ -1,19 +1,34 @@
-"""Narrative Writer: case summary, STR narrative and customer clarification draft.
+"""Template (deterministic) Narrative Writer and Critic, used in fallback mode and whenever an LLM call fails.
 
-It sees only the evidence ledger, the policy result and the proposed actions,
-never raw transactions. Every sentence carries ``EVD-`` citations. The
-template writer is used in fallback mode and when an LLM call fails.
+``TemplateNarrativeWriter`` writes the case summary, STR narrative and customer
+clarification draft. It sees only the evidence ledger, the policy result and the
+proposed actions, never raw transactions. Every sentence carries ``EVD-`` citations.
+
+``TemplateCritic`` runs the code checks on the draft (``code_checks`` is also run
+by the live critic):
+
+* every cited ``EVD-`` id exists in the evidence ledger;
+* every claim sentence carries at least one citation;
+* the disposition stated in the narrative equals the policy disposition;
+* the STR narrative contains every required section;
+* customer-facing text contains no tipping-off terms.
+
+The live LLM versions are in ``live_writers.py``; ``suite.py`` picks one.
 """
 
 from __future__ import annotations
 
+import re
 from typing import Any
 
-from backend.app.agents.text import cite, inr, ist, strip_unknown_ids
+from backend.app.agents.text import cite, claim_lines, evidence_ids, inr, ist, strip_unknown_ids
 
-PROMPT_VERSION = "narrative-template-1"
+NARRATIVE_PROMPT_VERSION = "narrative-template-1"
+CRITIC_PROMPT_VERSION = "critic-template-1"
 DISPOSITION_LABEL = {"close": "CLOSE", "escalate": "ESCALATE", "str_draft": "STR DRAFT"}
-
+_EVD = re.compile(r"EVD-\d{6}")
+_STATED = re.compile(r"Recommended disposition: \*\*(.+?)\*\*")
+LABEL_TO_DISP = {"CLOSE": "close", "ESCALATE": "escalate", "STR DRAFT": "str_draft"}
 
 class TemplateNarrativeWriter:
     """Deterministic narrative built from evidence statements."""
@@ -105,13 +120,45 @@ class TemplateNarrativeWriter:
         summary_md = strip_unknown_ids(summary_md, valid)
         str_md = strip_unknown_ids(str_md, valid) if str_md else None
         customer_md = strip_unknown_ids(customer_md, valid) if customer_md else None
-        citations = sorted({c for text in (summary_md, str_md or "") for c in _ids(text)})
+        citations = sorted({c for text in (summary_md, str_md or "") for c in evidence_ids(text)})
         report = {"summary_md": summary_md, "str_narrative_md": str_md, "customer_query_md": customer_md, "citations": citations, "disposition_stated": disp, "addressed_issues": issues}
-        meta = {"fallback_used": True, "prompt_version": PROMPT_VERSION, "model": "template", "summary": f"{len(citations)} citations, {label}"}
+        meta = {"fallback_used": True, "prompt_version": NARRATIVE_PROMPT_VERSION, "model": "template", "summary": f"{len(citations)} citations, {label}"}
         return report, meta
 
 
-def _ids(text: str) -> list[str]:
-    import re
+def code_checks(report: dict[str, Any], evidence_ids: set[str], policy_disposition: str, tipping_terms: list[str], str_sections: list[str]) -> list[str]:
+    """Return the list of issues found by deterministic checks."""
+    issues: list[str] = []
+    texts = [report.get("summary_md") or "", report.get("str_narrative_md") or ""]
+    cited = {c for t in texts for c in _EVD.findall(t)}
+    unknown = sorted(cited - evidence_ids)
+    if unknown:
+        issues.append(f"cites unknown evidence ids: {', '.join(unknown[:5])}")
+    uncited = [c for t in texts for c in claim_lines(t) if not _EVD.search(c)]
+    if uncited:
+        issues.append(f"{len(uncited)} claim sentence(s) without a citation, e.g. '{uncited[0][:80]}'")
+    stated = _STATED.search(texts[0])
+    if not stated or LABEL_TO_DISP.get(stated.group(1).strip()) != policy_disposition:
+        issues.append("narrative disposition does not match the policy disposition")
+    if policy_disposition == "str_draft":
+        body = texts[1]
+        missing = [s for s in str_sections if f"**{s}:**" not in body]
+        if missing:
+            issues.append(f"STR narrative misses sections: {', '.join(missing)}")
+    customer = (report.get("customer_query_md") or "").lower()
+    hits = [t for t in tipping_terms if re.search(rf"\b{re.escape(t.lower())}\b", customer)]
+    if hits:
+        issues.append(f"customer text contains tipping-off terms: {', '.join(hits)}")
+    return issues
 
-    return re.findall(r"EVD-\d{6}", text)
+
+class TemplateCritic:
+    """Code checks only (fallback mode)."""
+
+    name = "critic"
+
+    async def run(self, report: dict[str, Any], evidence: list[dict[str, Any]], policy: dict[str, Any], tipping_terms: list[str], str_sections: list[str]) -> tuple[dict[str, Any], dict[str, Any]]:
+        issues = code_checks(report, {e["id"] for e in evidence}, policy["disposition"], tipping_terms, str_sections)
+        result = {"verdict": "revise" if issues else "pass", "issues": issues, "checks": "code"}
+        meta = {"fallback_used": True, "prompt_version": CRITIC_PROMPT_VERSION, "model": "template", "summary": f"{result['verdict']}: {len(issues)} issue(s)"}
+        return result, meta

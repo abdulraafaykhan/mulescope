@@ -1,5 +1,5 @@
-"""Text helpers shared by the agents: INR with Indian grouping, IST dates,
-citation tags and untrusted-data handling for transaction remarks.
+"""Text helpers shared by the agents and the evals: INR with Indian grouping, IST
+dates, citation tags, claim lines and untrusted-data handling for transaction remarks.
 """
 
 from __future__ import annotations
@@ -11,6 +11,8 @@ IST = timedelta(hours=5, minutes=30)
 REMARK_MAX = 140
 REASON_MAX = 1500
 REASON_SEPARATOR = "; "
+MIN_CLAIM_CHARS = 40
+_EVD_ID = re.compile(r"EVD-\d{6}")
 _EVD_REF = re.compile(r"\[?(?P<id>EVD-\d{6})\]?")
 _SPACE_RUN = re.compile(r"[ \t]{2,}")
 _TRAILING_SPACE = re.compile(r"[ \t]+$", re.MULTILINE)
@@ -97,3 +99,22 @@ def strip_unknown_ids(text: str | None, valid: set[str] | frozenset[str]) -> str
 
 def looks_like_instruction(text: str | None) -> bool:
     return bool(_INJECTION.search(text or ""))
+
+
+def evidence_ids(text: str) -> list[str]:
+    """Every ``EVD-nnnnnn`` id in ``text``, in order of appearance."""
+    return _EVD_ID.findall(text)
+
+
+def claim_lines(text: str) -> list[str]:
+    """Return the lines of ``text`` that count as claims: not blank, not a heading, long enough.
+
+    Shared with the evals so the Critic and the scoring agree on what a claim is.
+    """
+    out = []
+    for line in text.splitlines():
+        s = line.strip()
+        if not s or s.startswith("#") or len(s) < MIN_CLAIM_CHARS:
+            continue
+        out.append(s)
+    return out

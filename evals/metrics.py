@@ -12,7 +12,7 @@ from __future__ import annotations
 import re
 from typing import Any
 
-from backend.app.agents.critic import claim_lines
+from backend.app.agents.text import claim_lines
 from evals.citation_support import support_summary
 from evals.evidence_recall import evidence_summary
 from evals.outcome_metrics import outcome_summary

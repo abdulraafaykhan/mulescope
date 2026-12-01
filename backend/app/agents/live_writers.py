@@ -14,11 +14,14 @@ from __future__ import annotations
 import re
 from typing import Any
 
-from backend.app.agents.critic import code_checks
-from backend.app.agents.narrative import TemplateNarrativeWriter, _ids
 from backend.app.agents.prompts import load_prompt
 from backend.app.agents.schemas import CriticOutput, NarrativeOutput, Sentence
-from backend.app.agents.text import cite, fallback_reason, ist, strip_unknown_ids
+from backend.app.agents.template_writers import (
+    CRITIC_PROMPT_VERSION,
+    TemplateNarrativeWriter,
+    code_checks,
+)
+from backend.app.agents.text import cite, evidence_ids, fallback_reason, ist, strip_unknown_ids
 from backend.app.core.errors import LLMUnavailable
 from backend.app.core.llm_config import AgentModelConfig
 from backend.app.llm.client import LlmClient
@@ -102,7 +105,7 @@ class LiveNarrativeWriter:
         summary_md = strip_unknown_ids(summary_md, valid)
         str_md = strip_unknown_ids(str_md, valid) if str_md else None
         customer_md = strip_unknown_ids(customer_md, valid) if customer_md else None
-        citations = sorted({c for text in (summary_md, str_md or "") for c in _ids(text)})
+        citations = sorted({c for text in (summary_md, str_md or "") for c in evidence_ids(text)})
         return {**base, "summary_md": summary_md, "str_narrative_md": str_md, "customer_query_md": customer_md, "citations": citations}
 
 
@@ -125,7 +128,7 @@ class LiveCritic:
             out, call = await self._client.structured(self._route, self.prompt_version, self._system, user, CriticOutput)
         except LLMUnavailable as exc:
             result = {"verdict": "revise" if issues else "pass", "issues": issues, "checks": "code"}
-            return result, {"fallback_used": True, "fallback_reason": fallback_reason(exc), "prompt_version": "critic-template-1", "model": "template", "summary": f"fallback ({type(exc).__name__}): {result['verdict']}, {len(issues)} issue(s)"}
+            return result, {"fallback_used": True, "fallback_reason": fallback_reason(exc), "prompt_version": CRITIC_PROMPT_VERSION, "model": "template", "summary": f"fallback ({type(exc).__name__}): {result['verdict']}, {len(issues)} issue(s)"}
         issues += [f"llm: unsupported claim: {c[:120]}" for c in out.unsupported_claims]
         issues += [f"llm: possible tipping-off: {c[:120]}" for c in out.tipping_off]
         if out.followed_untrusted_instruction:

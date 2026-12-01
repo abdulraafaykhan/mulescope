@@ -12,12 +12,11 @@ from __future__ import annotations
 import json
 from typing import Any
 
-from backend.app.agents.flow_analyst import TemplateFlowAnalyst
-from backend.app.agents.profiler import TemplateProfiler
+from backend.app.agents.flow_tools import FlowTools
 from backend.app.agents.prompts import load_prompt
 from backend.app.agents.schemas import FlowOutput, ProfilerOutput
+from backend.app.agents.template_investigators import TemplateFlowAnalyst, TemplateProfiler
 from backend.app.agents.text import fallback_reason, untrusted
-from backend.app.agents.tools.flow_tools import FlowTools
 from backend.app.core.errors import LLMUnavailable
 from backend.app.core.llm_config import AgentModelConfig
 from backend.app.core.logging import get_logger

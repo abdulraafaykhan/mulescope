@@ -14,8 +14,8 @@ from typing import Any
 
 from langchain_core.runnables import RunnableConfig
 
+from backend.app.agents.flow_tools import FlowTools
 from backend.app.agents.text import inr
-from backend.app.agents.tools.flow_tools import FlowTools
 from backend.app.core.errors import NotFound
 from backend.app.domain.enums import CaseStatus
 from backend.app.graph.graph_deps import deps_of

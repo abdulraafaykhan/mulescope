@@ -11,16 +11,14 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Any
 
-from backend.app.agents.critic import PROMPT_VERSION as CRITIC_TEMPLATE
-from backend.app.agents.critic import TemplateCritic
-from backend.app.agents.flow_analyst import PROMPT_VERSION as FLOW_TEMPLATE
-from backend.app.agents.flow_analyst import TemplateFlowAnalyst
 from backend.app.agents.live_investigators import LiveFlowAnalyst, LiveProfiler
 from backend.app.agents.live_writers import LiveCritic, LiveNarrativeWriter
-from backend.app.agents.narrative import PROMPT_VERSION as NARRATIVE_TEMPLATE
-from backend.app.agents.narrative import TemplateNarrativeWriter
-from backend.app.agents.profiler import PROMPT_VERSION as PROFILER_TEMPLATE
-from backend.app.agents.profiler import TemplateProfiler
+from backend.app.agents.template_investigators import FLOW_PROMPT_VERSION as FLOW_TEMPLATE
+from backend.app.agents.template_investigators import PROFILER_PROMPT_VERSION as PROFILER_TEMPLATE
+from backend.app.agents.template_investigators import TemplateFlowAnalyst, TemplateProfiler
+from backend.app.agents.template_writers import CRITIC_PROMPT_VERSION as CRITIC_TEMPLATE
+from backend.app.agents.template_writers import NARRATIVE_PROMPT_VERSION as NARRATIVE_TEMPLATE
+from backend.app.agents.template_writers import TemplateCritic, TemplateNarrativeWriter
 from backend.app.core.llm_config import LlmConfig
 from backend.app.llm.client import LlmClient
 
