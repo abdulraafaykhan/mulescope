@@ -22,22 +22,22 @@ template implementation, so a run never fails because of an LLM.
 from __future__ import annotations
 
 import asyncio
-import hashlib
 import json
 import uuid
 from dataclasses import dataclass, field
 from http import HTTPStatus
-from typing import Any, Protocol, TypeVar
+from typing import Any, TypeVar
 
 from pydantic import BaseModel, ValidationError
 
 from backend.app.core.clock import Clock
-from backend.app.core.config_files import AgentModelConfig, LimitsConfig
 from backend.app.core.errors import LLMUnavailable
+from backend.app.core.llm_config import AgentModelConfig, LimitsConfig
 from backend.app.core.logging import get_logger
 from backend.app.domain.enums import LlmCallOutcome
-from backend.app.llm.provider import LLMProvider, LlmRequest, LlmResponse, ProviderError
-from backend.app.llm.telemetry import AttemptSink, LlmAttempt
+from backend.app.llm.cache import CachePort, cache_key
+from backend.app.llm.call_recorder import AttemptSink, LlmAttempt
+from backend.app.llm.providers import LLMProvider, LlmRequest, LlmResponse, ProviderError
 
 SchemaT = TypeVar("SchemaT", bound=BaseModel)
 _logger = get_logger(__name__)
@@ -45,11 +45,6 @@ _JSON_FENCE = ("```json", "```")
 # Long enough to keep a Groq error code and a failed_generation excerpt.
 ERROR_MAX = 700
 MS_PER_SECOND = 1000
-
-
-class CachePort(Protocol):
-    async def get(self, key: str) -> dict[str, Any] | None: ...
-    async def put(self, key: str, *, model: str, prompt_version: str, response: dict[str, Any], tokens: dict[str, int], now: Any) -> None: ...
 
 
 @dataclass
@@ -74,11 +69,6 @@ class CallMeta:
 
     def as_meta(self) -> dict[str, Any]:
         return {"model": self.model, "prompt_version": self.prompt_version, "tokens_in": self.tokens_in, "tokens_out": self.tokens_out, "retries": self.retries, "cache_hit": self.cache_hit}
-
-
-def cache_key(model: str, prompt_version: str, system: str, user: str) -> str:
-    """Stable key: same model, prompt version and input give the same key."""
-    return hashlib.sha256("\x1f".join((model, prompt_version, system, user)).encode()).hexdigest()
 
 
 def _elapsed_ms(loop: asyncio.AbstractEventLoop, since: float) -> int:

@@ -1,6 +1,6 @@
-"""Write-side repositories for investigation records.
+"""Write-side repositories for investigation records (everything a case run produces).
 
-One small class per collection: ``counters`` (readable id sequences),
+The ``cases`` collection itself is in ``cases_repo.py``. One small class per collection: ``counters`` (readable id sequences),
 ``evidence``, ``reports``, ``actions``, ``decisions``, ``case_runs`` and
 ``node_executions``. Only the methods the graph and routes need.
 """

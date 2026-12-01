@@ -1,6 +1,6 @@
 # MuleScope LLM configuration (build prompt sections 2 and 7).
 #
-# Loaded by backend/app/core/config_files.py into LlmConfig. Model names,
+# Loaded by backend/app/core/config_files.py into LlmConfig (backend/app/core/llm_config.py). Model names,
 # temperatures, token limits, timeouts and retry policy live here, never as
 # literals in code. Keys come from the environment only (GROQ_API_KEY,
 # GEMINI_API_KEY); never put keys in this file.

@@ -8,8 +8,7 @@ from typing import Any
 import pytest
 
 from backend.app.agents.suite import AgentSuite
-from backend.app.llm.cache_modes import WriteOnlyCache
-from backend.app.llm.client import CachePort
+from backend.app.llm.cache import CachePort, WriteOnlyCache
 from backend.app.llm.factory import build_agent_suite
 
 pytestmark = pytest.mark.unit

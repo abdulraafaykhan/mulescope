@@ -14,11 +14,10 @@ import pytest
 
 from backend.app.core.config_files import (
     LLM_CONFIG_FILENAME,
-    LlmConfig,
-    LlmProvider,
     load_llm_config,
 )
 from backend.app.core.errors import DependencyUnavailable
+from backend.app.core.llm_config import LlmConfig, LlmProvider
 from backend.app.core.settings import CONFIG_DIR
 
 pytestmark = pytest.mark.unit

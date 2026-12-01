@@ -14,8 +14,8 @@ from datetime import datetime, timedelta
 from typing import Any, Protocol
 
 from backend.app.core.clock import Clock
-from backend.app.core.config_files import ModelPriceConfig
 from backend.app.core.errors import NotFound
+from backend.app.core.llm_config import ModelPriceConfig
 from backend.app.domain.enums import ObservabilityPeriod
 
 __all__ = ["ObservabilityService"]

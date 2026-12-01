@@ -7,6 +7,18 @@ emitted line is a single JSON object that always carries ``case_id`` and
 set for the duration of a run with ``bind_run_context``, so they propagate
 across ``await`` points and into tasks spawned within the bound context.
 
+It also carries the node scope: the graph node running right now. ``graph/instrument.py``
+binds a :class:`NodeScope` around every node and ``llm/call_recorder.py`` reads it to
+label each LLM call attempt with its case, run, node and agent. A ``ContextVar`` keeps
+the parallel Profiler and Flow Analyst branches apart and avoids threading ids
+through every agent signature.
+
+It also carries the node scope: the graph node running right now.
+``graph/instrument.py`` binds a :class:`NodeScope` around every node and
+``llm/call_recorder.py`` reads it to label each LLM call attempt with its case,
+run, node and agent. A ``ContextVar`` keeps the parallel Profiler and Flow
+Analyst branches apart and avoids threading ids through every agent signature.
+
 This module is named ``logging`` inside the ``backend.app.core`` package; the
 absolute ``import logging`` below resolves to the standard library, not to this
 file.
@@ -20,13 +32,17 @@ import sys
 from collections.abc import Iterator
 from contextlib import contextmanager
 from contextvars import ContextVar
+from dataclasses import dataclass
 from datetime import UTC, datetime
 from typing import Any, Final, TextIO
 
 __all__ = [
     "JsonFormatter",
+    "NodeScope",
+    "bind_node_scope",
     "bind_run_context",
     "configure_logging",
+    "current_node_scope",
     "get_logger",
 ]
 
@@ -136,3 +152,50 @@ def bind_run_context(case_id: str | None, run_id: str | None) -> Iterator[None]:
     finally:
         _run_id_var.reset(run_token)
         _case_id_var.reset(case_token)
+
+
+# --- node scope ----------------------------------------------------------------
+
+
+@dataclass(frozen=True, slots=True)
+class NodeScope:
+    """Identity of one node execution.
+
+    Attributes:
+        case_id: Case being investigated.
+        run_id: Graph run.
+        node: Node name as registered in the graph.
+        agent: Agent key of the node (``code``, ``profiler``, ``flow``, ...).
+        node_exec_id: Id of the ``node_executions`` row of this execution.
+    """
+
+    case_id: str | None
+    run_id: str | None
+    node: str
+    agent: str
+    node_exec_id: str | None
+
+
+_scope_var: ContextVar[NodeScope | None] = ContextVar("node_scope", default=None)
+
+
+@contextmanager
+def bind_node_scope(scope: NodeScope) -> Iterator[None]:
+    """Make ``scope`` the current node scope for the body of the block.
+
+    Args:
+        scope: The node execution that is starting.
+
+    Yields:
+        Nothing; the previous scope is restored on exit.
+    """
+    token = _scope_var.set(scope)
+    try:
+        yield
+    finally:
+        _scope_var.reset(token)
+
+
+def current_node_scope() -> NodeScope | None:
+    """Return the node scope bound by the caller, or ``None`` outside a node."""
+    return _scope_var.get()

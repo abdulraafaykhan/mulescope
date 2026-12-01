@@ -17,14 +17,14 @@ The truth side checks that ``ensure_truth_collections`` creates every
 How ``_id`` rejection is attributed to ``_id``
 ----------------------------------------------
 Probe documents are minimal: ``{"_id": <id>, "created_at": <now UTC>}``. For
-baseline collections that is a complete valid document, but the full M1
+baseline collections that is a complete valid document, but the full data
 validators also require collection-specific fields, so a minimal document is
 rejected there whatever its ``_id``. To prove the rejection is caused by
 ``_id`` the test reads MongoDB's ``errInfo.details`` (DocumentValidationFailure,
 code 121) and asserts ``_id`` is listed under ``propertiesNotSatisfied``. As a
 control, the same minimal document with a correct ``_id`` is either accepted
 (baseline collections) or rejected without ``_id`` among the failing
-properties (M1 collections).
+properties (data collections).
 
 Expected ``_id`` kinds are written out below from the design's collection plan,
 not derived from the validators under test.
@@ -58,7 +58,7 @@ from backend.app.repositories.mongo.index_plan import (
     IndexSpec,
     operational_index_plan,
 )
-from backend.app.repositories.mongo.validators_m1 import M1_VALIDATORS
+from backend.app.repositories.mongo.validators_data import DATA_VALIDATORS
 
 pytestmark = [pytest.mark.integration, pytest.mark.asyncio(loop_scope="module")]
 
@@ -235,7 +235,7 @@ async def test_correct_id_is_not_the_failure(
 ) -> None:
     """Control: with a correct ``_id`` the minimal document never fails on ``_id``."""
     doc = {"_id": _valid_id(collection), "created_at": SystemClock().now()}
-    if collection not in M1_VALIDATORS:
+    if collection not in DATA_VALIDATORS:
         await bootstrapped_db[collection].insert_one(doc)  # baseline: fully valid
         return
     with pytest.raises(WriteError) as caught:

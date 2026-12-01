@@ -1,7 +1,7 @@
 """Building blocks for MongoDB ``$jsonSchema`` validators.
 
 Small typed helpers that keep the per-collection validator modules
-(``validators_m1``, ``validators_baseline``) declarative and consistent with
+(``validators_data`` and the baselines in ``validators``) declarative and consistent with
 the section 5 conventions: readable prefixed string ``_id`` or ``ObjectId``,
 Decimal128 money, UTC ``date`` times, ``created_at`` on every document and
 ``updated_at`` + ``schema_version`` on mutable ones. Used only by the

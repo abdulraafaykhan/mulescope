@@ -21,7 +21,7 @@ from backend.app.agents.narrative import PROMPT_VERSION as NARRATIVE_TEMPLATE
 from backend.app.agents.narrative import TemplateNarrativeWriter
 from backend.app.agents.profiler import PROMPT_VERSION as PROFILER_TEMPLATE
 from backend.app.agents.profiler import TemplateProfiler
-from backend.app.core.config_files import LlmConfig
+from backend.app.core.llm_config import LlmConfig
 from backend.app.llm.client import LlmClient
 
 

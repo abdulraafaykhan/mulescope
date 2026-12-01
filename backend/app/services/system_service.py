@@ -2,7 +2,7 @@
 
 Built by ``core.container`` and called by the ``/health`` and
 ``/api/v1/config/public`` routers. The service depends only on the
-:class:`~backend.app.repositories.interfaces.health_probe.HealthProbe` port and
+:class:`~backend.app.repositories.ports.HealthProbe` port and
 the domain enums. It never sees settings classes or secret values: the
 container hands it a :class:`SystemSettingsView` holding plain, non-secret
 facts (mode, versions and whether each provider key is configured).
@@ -15,7 +15,7 @@ from dataclasses import dataclass
 from types import MappingProxyType
 
 from backend.app.domain.enums import HealthState, LlmMode
-from backend.app.repositories.interfaces.health_probe import HealthProbe
+from backend.app.repositories.ports import HealthProbe
 
 __all__ = [
     "HealthStatus",

@@ -13,8 +13,9 @@ from typing import Any
 import pytest
 
 from backend.app.agents.live_writers import LiveNarrativeWriter
-from backend.app.core.config_files import AgentModelConfig, load_llm_config
+from backend.app.core.config_files import load_llm_config
 from backend.app.core.errors import LLMUnavailable
+from backend.app.core.llm_config import AgentModelConfig
 from backend.app.core.settings import CONFIG_DIR
 
 pytestmark = pytest.mark.unit

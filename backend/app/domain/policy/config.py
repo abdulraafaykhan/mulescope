@@ -78,7 +78,7 @@ class DispositionConfig(_Cfg):
     hard_floor_victim_senders: int
 
 
-class Typology(_Cfg):
+class TypologyRule(_Cfg):
     requires_all: list[str]
     description: str
 
@@ -93,7 +93,7 @@ class ScoringConfig(_Cfg):
     signals: dict[str, SignalRule]
     mitigators: dict[str, SignalRule]
     disposition: DispositionConfig
-    typologies: dict[str, Typology]
+    typologies: dict[str, TypologyRule]
 
 
 class ActionSpec(_Cfg):

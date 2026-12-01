@@ -19,8 +19,8 @@ from backend.app.agents.narrative import TemplateNarrativeWriter, _ids
 from backend.app.agents.prompts import load_prompt
 from backend.app.agents.schemas import CriticOutput, NarrativeOutput, Sentence
 from backend.app.agents.text import cite, fallback_reason, ist, strip_unknown_ids
-from backend.app.core.config_files import AgentModelConfig
 from backend.app.core.errors import LLMUnavailable
+from backend.app.core.llm_config import AgentModelConfig
 from backend.app.llm.client import LlmClient
 
 RISK_SECTION = "\n## Risk score"

@@ -17,7 +17,8 @@ from typing import Any
 from pymongo import AsyncMongoClient, MongoClient
 from pymongo.asynchronous.database import AsyncDatabase
 
-from backend.app.core.config_files import LlmConfig, load_llm_config
+from backend.app.core.config_files import load_llm_config
+from backend.app.core.llm_config import LlmConfig
 from backend.app.core.logging import get_logger
 from backend.app.core.settings import ApiSettings
 from backend.app.graph.checkpoint import build_checkpointer

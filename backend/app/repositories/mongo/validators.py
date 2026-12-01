@@ -1,9 +1,16 @@
 """Public registry of ``$jsonSchema`` validators per collection.
 
-Assembles the full M1 validators (``validators_m1``) and the baseline
-validators (``validators_baseline``) into one read-only mapping per database.
+Assembles the full validators (``validators_data``) and the baseline validators
+defined here into one read-only mapping per database.
 ``bootstrap.ensure_collections`` reads ``OPERATIONAL_VALIDATORS`` and
 ``bootstrap.ensure_truth_collections`` reads ``TRUTH_VALIDATORS``.
+
+Each baseline enforces only the ``_id`` type for its collection and a required
+``date`` ``created_at``. It is tightened into a full validator (in
+``validators_data``) when the collection's document shape is settled. The
+truth-database ``ground_truth`` baseline is defined here too. Mutability flags
+are not applied to baselines: ``updated_at`` / ``schema_version`` become
+required when a full validator lands.
 
 The checkpointer collections (``checkpoints``, ``checkpoint_writes``) are not
 listed: ``MongoDBSaver`` owns them and our bootstrap never touches them.
@@ -12,16 +19,55 @@ listed: ``MongoDBSaver`` owns them and our bootstrap never touches them.
 from collections.abc import Mapping
 from types import MappingProxyType
 
-from backend.app.repositories.mongo.collection_names import (
-    OperationalCollection,
-    TruthCollection,
+from backend.app.domain.enums import IdPrefix
+from backend.app.repositories.mongo.collection_names import OperationalCollection as Col
+from backend.app.repositories.mongo.collection_names import TruthCollection
+from backend.app.repositories.mongo.validators_common import (
+    JsonSchema,
+    document_validator,
+    object_id,
+    prefixed_string_id,
+    string_id,
 )
-from backend.app.repositories.mongo.validators_baseline import (
-    BASELINE_VALIDATORS,
-    TRUTH_BASELINE_VALIDATORS,
+from backend.app.repositories.mongo.validators_data import DATA_VALIDATORS
+
+
+def _baseline(id_schema: JsonSchema) -> JsonSchema:
+    """Build a baseline validator: ``_id`` type plus required ``created_at``.
+
+    Args:
+        id_schema: Schema for ``_id``.
+
+    Returns:
+        A ``{"$jsonSchema": ...}`` validator document.
+    """
+    return document_validator(id_schema, mutable=False)
+
+
+BASELINE_VALIDATORS: Mapping[str, JsonSchema] = MappingProxyType(
+    {
+        Col.USERS: _baseline(prefixed_string_id(IdPrefix.USER)),
+        Col.CASES: _baseline(prefixed_string_id(IdPrefix.CASE)),
+        Col.CASE_RUNS: _baseline(prefixed_string_id(IdPrefix.CASE_RUN)),
+        Col.EVIDENCE: _baseline(prefixed_string_id(IdPrefix.EVIDENCE)),
+        Col.REPORTS: _baseline(prefixed_string_id(IdPrefix.REPORT)),
+        Col.ACTIONS: _baseline(prefixed_string_id(IdPrefix.ACTION)),
+        Col.DECISIONS: _baseline(prefixed_string_id(IdPrefix.DECISION)),
+        Col.NODE_EXECUTIONS: _baseline(object_id()),
+        Col.AUDIT_LOGS: _baseline(object_id()),
+        Col.LLM_CACHE: _baseline(string_id()),
+        Col.LLM_CALLS: _baseline(object_id()),
+        Col.EVAL_RUNS: _baseline(string_id()),
+        Col.EVAL_RESULTS: _baseline(string_id()),
+        Col.COUNTERS: _baseline(string_id()),
+    }
 )
-from backend.app.repositories.mongo.validators_common import JsonSchema
-from backend.app.repositories.mongo.validators_m1 import M1_VALIDATORS
+"""Baseline operational validators keyed by collection name."""
+
+TRUTH_BASELINE_VALIDATORS: Mapping[str, JsonSchema] = MappingProxyType(
+    {TruthCollection.GROUND_TRUTH: _baseline(string_id())}
+)
+"""Baseline truth-database validators keyed by collection name."""
 
 
 def _assemble(
@@ -53,7 +99,7 @@ def _assemble(
 
 
 OPERATIONAL_VALIDATORS: Mapping[str, JsonSchema] = _assemble(
-    frozenset(OperationalCollection), M1_VALIDATORS, BASELINE_VALIDATORS
+    frozenset(Col), DATA_VALIDATORS, BASELINE_VALIDATORS
 )
 """Validator per operational ``mulescope`` collection."""
 

@@ -18,8 +18,8 @@ from backend.app.agents.prompts import load_prompt
 from backend.app.agents.schemas import FlowOutput, ProfilerOutput
 from backend.app.agents.text import fallback_reason, untrusted
 from backend.app.agents.tools.flow_tools import FlowTools
-from backend.app.core.config_files import AgentModelConfig
 from backend.app.core.errors import LLMUnavailable
+from backend.app.core.llm_config import AgentModelConfig
 from backend.app.core.logging import get_logger
 from backend.app.llm.client import LlmClient
 

@@ -18,8 +18,8 @@ from pymongo import AsyncMongoClient
 
 from backend.app.core.errors import DependencyUnavailable
 from backend.app.domain.enums import HealthState, LlmMode
-from backend.app.repositories.interfaces.health_probe import HealthProbe
 from backend.app.repositories.mongo.health_probe import MongoHealthProbe
+from backend.app.repositories.ports import HealthProbe
 from backend.app.services.system_service import (
     HealthStatus,
     ProviderStatus,

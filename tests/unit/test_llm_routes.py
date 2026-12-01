@@ -8,7 +8,8 @@ from __future__ import annotations
 
 import pytest
 
-from backend.app.core.config_files import AgentModelConfig, LlmConfig, load_llm_config
+from backend.app.core.config_files import load_llm_config
+from backend.app.core.llm_config import AgentModelConfig, LlmConfig
 from backend.app.core.settings import CONFIG_DIR
 
 pytestmark = pytest.mark.unit

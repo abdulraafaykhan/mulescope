@@ -9,6 +9,9 @@
    conditions already hold.
 5. Hard floor: victim-linked with ``hard_floor_victim_senders`` or more
    senders is never below ESCALATE.
+
+Also holds the typology labels attached to the result: the signals that fired
+mapped to a plain-language typology (YAML map in ``scoring.yaml``).
 """
 
 from __future__ import annotations
@@ -19,7 +22,19 @@ from backend.app.domain.enums import Disposition
 from backend.app.domain.metrics import FlowMetrics
 from backend.app.domain.policy.config import ScoringConfig
 from backend.app.domain.policy.scoring import ScoreResult
-from backend.app.domain.policy.typology import Typology, typologies
+
+
+class Typology(BaseModel):
+    """A typology label with its plain-language description."""
+
+    label: str
+    description: str
+
+
+def typologies(fired: list[str], cfg: ScoringConfig) -> list[Typology]:
+    """Labels whose required signals all fired, in config order."""
+    present = set(fired)
+    return [Typology(label=name, description=t.description) for name, t in cfg.typologies.items() if set(t.requires_all) <= present]
 
 
 class PolicyResult(BaseModel):

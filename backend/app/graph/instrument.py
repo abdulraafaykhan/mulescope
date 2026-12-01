@@ -19,8 +19,7 @@ from langchain_core.runnables import RunnableConfig
 from langgraph.config import get_stream_writer
 from langgraph.errors import GraphInterrupt
 
-from backend.app.core.logging import bind_run_context, get_logger
-from backend.app.core.node_scope import NodeScope, bind_node_scope
+from backend.app.core.logging import NodeScope, bind_node_scope, bind_run_context, get_logger
 from backend.app.graph.deps import deps_of
 from backend.app.graph.state import CaseState
 

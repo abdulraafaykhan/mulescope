@@ -1,11 +1,10 @@
-"""Full ``$jsonSchema`` validators for the collections M1 writes.
+"""Full ``$jsonSchema`` validators for the data collections the seed script writes.
 
 Covers ``customers``, ``accounts``, ``counterparties``, ``transactions``,
 ``complaints``, ``alerts`` and ``dataset_meta`` with required fields and BSON
 types taken from build prompt section 5. Money is ``decimal`` (Decimal128 INR)
-and times are ``date`` (UTC). Additional properties are allowed so later
-milestones can extend documents. Assembled by ``validators``; not imported
-elsewhere.
+and times are ``date`` (UTC). Additional properties are allowed so documents
+can be extended. Assembled by ``validators``; not imported elsewhere.
 
 Optional fields are deliberately not tightened beyond what section 5 states:
 values whose closed set is not yet defined (statuses, kinds, directions) are
@@ -204,7 +203,7 @@ DATASET_META_VALIDATOR: JsonSchema = document_validator(
     required=["seed", "generator_version", "counts", "generated_at"],
 )
 
-M1_VALIDATORS: Mapping[str, JsonSchema] = MappingProxyType(
+DATA_VALIDATORS: Mapping[str, JsonSchema] = MappingProxyType(
     {
         Col.CUSTOMERS: CUSTOMERS_VALIDATOR,
         Col.ACCOUNTS: ACCOUNTS_VALIDATOR,

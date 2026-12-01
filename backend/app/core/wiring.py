@@ -12,12 +12,12 @@ from typing import TYPE_CHECKING, Any
 
 from backend.app.core.clock import Clock, SystemClock
 from backend.app.core.config_files import (
-    LlmConfig,
     load_llm_config,
     load_playbook_config,
     load_scoring_config,
 )
 from backend.app.core.evals_config import EvalsConfig, load_evals_config
+from backend.app.core.llm_config import LlmConfig
 from backend.app.graph.builder import build_graph
 from backend.app.graph.deps import GraphDeps
 from backend.app.llm.factory import build_agent_suite
@@ -29,7 +29,8 @@ from backend.app.repositories.mongo.accounts_repo import (
 )
 from backend.app.repositories.mongo.alerts_repo import MongoAlertRepository
 from backend.app.repositories.mongo.audit_repo import MongoAuditRepository
-from backend.app.repositories.mongo.case_records_repo import (
+from backend.app.repositories.mongo.cases_repo import MongoCaseRepository
+from backend.app.repositories.mongo.investigation_repos import (
     MongoActionRepository,
     MongoCounterRepository,
     MongoDecisionRepository,
@@ -39,7 +40,6 @@ from backend.app.repositories.mongo.case_records_repo import (
     MongoReportRepository,
     MongoRunRepository,
 )
-from backend.app.repositories.mongo.cases_repo import MongoCaseRepository
 from backend.app.repositories.mongo.llm_cache_repo import MongoLlmCacheRepository
 from backend.app.repositories.mongo.llm_calls_repo import MongoLlmCallRepository
 from backend.app.repositories.mongo.transactions_repo import MongoTransactionRepository
