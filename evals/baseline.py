@@ -1,7 +1,7 @@
 """The saved baseline: the numbers a normal fallback eval scores today.
 
 A baseline is a snapshot of what we accepted, so a later change that moves a
-number is noticed. Two files live in ``tests/fixtures``:
+number is noticed. Two files live in ``evals/fixtures``:
 
 * ``eval_results.json``: the per-case results of the 40 planted cases, trimmed
   to the fields the scoring reads (no timestamps, no run ids);
@@ -27,9 +27,9 @@ from typing import Any, Final
 from pymongo import AsyncMongoClient
 
 from backend.app.core.settings import PROJECT_ROOT, EvalsSettings
-from evals.metrics import METRICS_VERSION, summarise
+from evals.summary import METRICS_VERSION, summarise
 
-FIXTURE_DIR: Final = PROJECT_ROOT / "tests" / "fixtures"
+FIXTURE_DIR: Final = PROJECT_ROOT / "evals" / "fixtures"
 RESULTS_FILE: Final = "eval_results.json"
 BASELINE_FILE: Final = "eval_baseline.json"
 FLOAT_TOLERANCE: Final = 1e-9

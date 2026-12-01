@@ -5,9 +5,9 @@ API can never reach the truth database (build prompt section 5):
 
 * :class:`ApiSettings`: loaded by the API process (``uv run dev``) through the
   app factory and the composition root. It has **no** truth connection field.
-* :class:`DatagenSettings`: loaded by ``uv run seed`` (``datagen/cli.py``). It
+* :class:`DatagenSettings`: loaded by ``uv run seed`` (``datagen/seed.py``). It
   adds the truth connection and is the only process that bootstraps it.
-* :class:`EvalsSettings`: loaded by ``uv run evals`` (``evals/cli.py``). It adds
+* :class:`EvalsSettings`: loaded by ``uv run evals`` (``evals/run.py``). It adds
   the truth connection for read-only scoring.
 
 Sources, lowest to highest precedence:

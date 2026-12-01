@@ -8,7 +8,7 @@ afterwards; your real ``mulescope`` databases are never touched):
    produce different cases and different numbers);
 2. loads it, raises the alerts, and runs every planted case through the full
    investigation in fallback mode, exactly like ``uv run evals --mode fallback``;
-3. scores the run and compares the stable numbers with ``tests/fixtures``.
+3. scores the run and compares the stable numbers with ``evals/fixtures``.
 
 It takes several minutes and writes to MongoDB, so it only runs on request::
 
@@ -33,7 +33,7 @@ from backend.app.core.config_files import load_scenarios_config
 from backend.app.core.settings import ApiSettings, DatagenSettings
 from backend.app.core.wiring import build_app_objects
 from backend.app.graph.checkpoint import build_checkpointer
-from datagen.cli import _load, generate
+from datagen.seed import _load, generate
 from evals.baseline import comparable, differences, load_baseline
 from evals.harness import EvalHarness
 from tests.conftest import TestDbNames

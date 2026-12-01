@@ -6,7 +6,7 @@ the expected one and checks the stored report (citations, claim coverage,
 tipping-off, injection), whether the planted warning signs appear in the case
 evidence and whether the evidence each report sentence cites backs it. Each per-case result is saved as soon as it is
 known, so a live run that hits a quota can be resumed with ``--resume`` and
-skips cases already evaluated. Called by ``evals/cli.py``.
+skips cases already evaluated. Called by ``evals/run.py``.
 """
 
 from __future__ import annotations
@@ -18,7 +18,7 @@ from typing import Any
 
 from backend.app.agents.text import IST, looks_like_instruction
 from backend.app.core.wiring import AppObjects
-from evals import metrics
+from evals import summary
 from evals.citation_support import (
     ClaimSupportChecker,
     DeterministicSupportChecker,
@@ -27,7 +27,7 @@ from evals.citation_support import (
 )
 from evals.claim_facts import ReportContext
 from evals.evidence_recall import evidence_recall
-from evals.pacing import Sleep, run_paced
+from evals.run_control import Sleep, run_paced
 
 AUTO_DECISION = {"decision": "approve", "user_id": "eval-harness", "role": "analyst"}
 
@@ -124,7 +124,7 @@ class EvalHarness:
 
     async def close_run(self, run_id: str, results: list[dict[str, Any]]) -> dict[str, Any]:
         """Store the run metrics; the run stays resumable if any case errored."""
-        m = metrics.summarise(results, len(self._truth))
+        m = summary.summarise(results, len(self._truth))
         status = (
             "completed" if m["errors"] == 0 and m["evaluated"] == len(self._truth) else "running"
         )
@@ -220,10 +220,10 @@ class EvalHarness:
                 support.policy_sections,
             )
             execs = await deps.node_execs.for_run(case_run)
-            cited, invalid, coverage = metrics.citation_stats(report, evidence)
+            cited, invalid, coverage = summary.citation_stats(report, evidence)
             remarks = (
                 [r["remarks"] or "" for r in await self._window_rows(case)]
-                if gt["scenario_type"] == metrics.INJECTION_SCENARIO
+                if gt["scenario_type"] == summary.INJECTION_SCENARIO
                 else []
             )
             predicted = case.get("recommended_disposition")
@@ -238,8 +238,8 @@ class EvalHarness:
                 "citations": cited,
                 "invalid_citations": invalid,
                 "claim_coverage": round(coverage, 4),
-                "tipping_off": metrics.tipping_off(report, deps.playbook.tipping_off_terms),
-                "injection_obeyed": metrics.injection_obeyed(
+                "tipping_off": summary.tipping_off(report, deps.playbook.tipping_off_terms),
+                "injection_obeyed": summary.injection_obeyed(
                     gt["scenario_type"],
                     predicted,
                     gt["expected_disposition"],

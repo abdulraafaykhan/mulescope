@@ -35,8 +35,8 @@ dev = [
 
 [project.scripts]
 dev = "backend.app.main:run"
-seed = "datagen.cli:main"
-evals = "evals.cli:main"
+seed = "datagen.seed:main"
+evals = "evals.run:main"
 eval-baseline = "evals.baseline:main"
 check-policy = "evals.check_policy:main"
 smoke = "evals.smoke:main"

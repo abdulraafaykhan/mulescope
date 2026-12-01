@@ -10,8 +10,8 @@ from typing import Any
 
 import pytest
 
-from evals.metrics import METRICS_VERSION, summarise
 from evals.outcome_metrics import ERROR_BUCKET, confusion_matrix, decision_scores, outcome_summary
+from evals.summary import METRICS_VERSION, summarise
 
 pytestmark = pytest.mark.unit
 

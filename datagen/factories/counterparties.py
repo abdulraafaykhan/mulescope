@@ -3,7 +3,7 @@
 Individuals (P2P, landlords, family, customers of sellers, victims), merchants
 by category, employers, suppliers, clients, platforms, wallets, lenders,
 pension offices, travel agents, vendors and a few bank/government accounts.
-Called once by ``datagen/cli.py`` before any account is generated.
+Called once by ``datagen/seed.py`` before any account is generated.
 """
 
 from __future__ import annotations

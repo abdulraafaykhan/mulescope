@@ -1,6 +1,6 @@
 """Quick baseline test: do the saved per-case results still give the saved numbers?
 
-This guards the scoring formulas. It reads two files from ``tests/fixtures``
+This guards the scoring formulas. It reads two files from ``evals/fixtures``
 (written by ``uv run eval-baseline``) and needs no database. The slow test in
 ``tests/integration/test_eval_pipeline.py`` guards the rules and the pipeline.
 """
@@ -20,7 +20,7 @@ from evals.baseline import (
     load_baseline,
     trim_case,
 )
-from evals.metrics import summarise
+from evals.summary import summarise
 
 pytestmark = pytest.mark.unit
 

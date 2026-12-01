@@ -1,6 +1,6 @@
 """Shared generation state: RNG, names, entity registries and the ledger.
 
-One ``GenContext`` is created per seed run by ``datagen/cli.py`` and passed to
+One ``GenContext`` is created per seed run by ``datagen/seed.py`` and passed to
 the population factory and every scenario. It never touches the database;
 ``writers.py`` turns its contents into documents.
 """

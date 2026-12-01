@@ -4,7 +4,7 @@ The older "citation validity" number only proves an ``EVD-`` id exists. That
 passes a sentence like "18 senders paid in [EVD-000007]" even when EVD-000007
 is about the account's age. This module checks the facts in each sentence
 against the evidence it cites. Called by ``evals/harness.py`` per case and
-``evals/metrics.py`` per run.
+``evals/summary.py`` per run.
 
 Each report sentence gets one verdict:
 

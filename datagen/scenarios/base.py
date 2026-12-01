@@ -27,6 +27,11 @@ from datagen.timebase import DAY_S, HOUR_S, IST_OFFSET_S, MINUTE_S
 
 _REGISTRY: dict[str, type[Scenario]] = {}
 
+# The order the five scenario classes have always been listed in. The seed does
+# not depend on it (``seed.py`` sorts by name), but keeping it explicit means the
+# order no longer depends on which module file happens to be imported first.
+SCENARIO_ORDER = ("mule", "seller", "ambiguous", "dormant", "group")
+
 
 def register_scenario(cls: type[Scenario]) -> type[Scenario]:
     """Class decorator that registers a scenario under ``cls.name``."""
@@ -35,7 +40,10 @@ def register_scenario(cls: type[Scenario]) -> type[Scenario]:
 
 
 def registered_scenarios() -> dict[str, type[Scenario]]:
-    return dict(_REGISTRY)
+    """Registered scenarios: those in ``SCENARIO_ORDER`` first, any newer ones after."""
+    ordered = {name: _REGISTRY[name] for name in SCENARIO_ORDER if name in _REGISTRY}
+    ordered.update({name: cls for name, cls in _REGISTRY.items() if name not in ordered})
+    return ordered
 
 
 @dataclass

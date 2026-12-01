@@ -4,7 +4,7 @@ Each planted case carries the signs its scenario was built to show (for
 example "fast exit" or "many senders"). The scoring turns each fired sign into
 an evidence item keyed ``signal:<name>``. Recall is the share of planted signs
 that really appear in the case's evidence. Pure functions, no I/O. Called by
-``evals/harness.py`` per case and ``evals/metrics.py`` per run.
+``evals/harness.py`` per case and ``evals/summary.py`` per run.
 
 Two rules worth knowing:
 

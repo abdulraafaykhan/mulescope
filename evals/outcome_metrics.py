@@ -3,7 +3,7 @@
 The old summary dropped failed cases from the accuracy denominator, so a run
 that crashed on ten cases could still show 90%. Here every selected case
 counts: a failed case is a wrong answer in the strict numbers and gets its own
-``error`` column in the confusion table. Called by ``evals/metrics.py``.
+``error`` column in the confusion table. Called by ``evals/summary.py``.
 
 Terms (plain words in brackets are what the Evaluation page shows):
 

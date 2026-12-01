@@ -23,7 +23,7 @@ from backend.app.core.wiring import build_app_objects, secret
 from backend.app.domain.enums import LlmMode
 from backend.app.graph.checkpoint import build_checkpointer
 from evals.harness import EvalHarness
-from evals.selection import select_cases
+from evals.run_control import select_cases
 
 
 def _print_result(r: dict[str, Any]) -> None:
