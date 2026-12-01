@@ -5,9 +5,14 @@
 # literals in code. Keys come from the environment only (GROQ_API_KEY,
 # GEMINI_API_KEY); never put keys in this file.
 #
-# Groq runs the Profiler, Flow Analyst and Critic on its small model and the
-# Narrative Writer on its larger model (Gemini is selectable per agent, see
-# narrative_writer below). Any failure falls back to the node's
+# Groq runs all four agents on two models. Groq's free tier gives EACH model its
+# own allowance (8,000 tokens per minute, 200K per day), so the two models are
+# two separate pools. Every agent names one as its first choice and the other as
+# its backup, and the backups are spread so both pools share the load: the
+# Profiler, Flow Analyst and Narrative Writer prefer the 20b, the Critic
+# prefers the 120b. When the first choice answers 429 (out of tokens for the
+# minute) the call goes to the backup instead of waiting. Gemini is selectable
+# per agent (see narrative_writer below). If both models fail the node uses its
 # template implementation, so a run never fails because of an LLM.
 
 version: "1.0.0"
@@ -29,12 +34,14 @@ agents:
   profiler:
     provider: groq
     model: "openai/gpt-oss-20b"
+    fallback_model: "openai/gpt-oss-120b"
     temperature: 0
     reasoning_effort: low
     max_tokens: 1500
   flow_analyst:
     provider: groq
     model: "openai/gpt-oss-20b"
+    fallback_model: "openai/gpt-oss-120b"
     temperature: 0
     reasoning_effort: low
     max_tokens: 1500
@@ -44,9 +51,10 @@ agents:
     # reachable from the dev machine right now: gemini-3.8-flash and 3.7-flash
     # time out after 20 s, 3.6-flash returns 503.
     provider: groq
-    model: "openai/gpt-oss-120b"
-    # Tried when the primary fails or returns invalid output; same provider.
-    fallback_model: "openai/gpt-oss-20b"
+    model: "openai/gpt-oss-20b"
+    # Tried when the primary is rate limited, fails or returns invalid output;
+    # same provider, separate token allowance.
+    fallback_model: "openai/gpt-oss-120b"
     temperature: 0
     # Low effort: the free tier allows about 8k tokens per minute per model, and a
     # medium-effort narrative plus critic round used most of it (HTTP 429).
@@ -55,7 +63,10 @@ agents:
     max_tokens: 6000
   critic:
     provider: groq
-    model: "openai/gpt-oss-20b"
+    # First choice is the 120b so the Critic does not compete with the Profiler and
+    # Flow Analyst for the 20b's per-minute allowance (it fell back 7 of 8 times on the 20b).
+    model: "openai/gpt-oss-120b"
+    fallback_model: "openai/gpt-oss-20b"
     temperature: 0
     # gpt-oss reasons before it writes; at 1200 the reasoning used the whole budget on
     # some drafts and Groq answered 400 json_validate_failed with an empty failed_generation.

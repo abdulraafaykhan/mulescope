@@ -28,7 +28,7 @@ def test_loads_placeholder_llm_yaml() -> None:
     config = load_llm_config(CONFIG_DIR)
     assert isinstance(config, LlmConfig)
     assert config.version
-    assert config.agents.narrative_writer.provider is LlmProvider.GEMINI
+    assert config.agents.narrative_writer.provider is LlmProvider.GROQ
     assert config.agents.profiler.provider is LlmProvider.GROQ
     assert config.cache_ttl_seconds == config.cache.ttl_days * 86400
 
