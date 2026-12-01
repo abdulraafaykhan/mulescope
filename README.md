@@ -138,13 +138,15 @@ Each agent first does its job with rules, then asks the AI model to add judgemen
 | Narrative writer | Builds the report from the evidence statements. | A readable summary, findings and STR narrative, each sentence tied to evidence ids. The score and outcome section is always kept from the rules. |
 | Critic | Checks that every citation exists, every claim is cited, the stated outcome matches the policy, the STR has all its sections and the customer letter has no forbidden words. | A review for claims the evidence does not support, signs the draft followed an instruction hidden in a remark, and wording that hints at suspicion. |
 
-The profiler, flow analyst and critic use `openai/gpt-oss-20b` on Groq. The narrative writer uses `openai/gpt-oss-120b`, and falls back to the smaller model before falling back to rules.
+All four agents run on Groq, and each model backs up the other. The profiler, flow analyst and narrative writer try `openai/gpt-oss-20b` first and `openai/gpt-oss-120b` second. The critic tries the 120b first and the 20b second. Only if both models fail does the step fall back to rules.
+
+The reason is that Groq's free tier gives each model its own allowance of 8,000 tokens a minute. A case spends more than that across four agents, so putting everything on one model runs into HTTP 429. Splitting the first choices across both models, and letting the second model catch an overflow, keeps both allowances in use. The routing is in `config/llm.yaml`.
 
 ### When an agent falls back
 
 A step uses its rule-based version when the AI call cannot produce a valid answer in time. In practice that happens when:
 
-- the provider rate-limits the request and the retry also fails;
+- the provider rate-limits the request and the retry and the backup model also fail;
 - a call takes longer than 20 seconds, or the whole step takes longer than 40 seconds;
 - the provider returns a permanent error;
 - the answer is not valid for the agent's expected format, even after one request to correct it;
@@ -339,11 +341,13 @@ In the UI, open a case, press **Start investigation**, watch the steps complete,
 | `uv run evals --mode live --limit 5` | Score the first five alerts with the AI agents |
 | `uv run evals --mode live --scenario mule.classic --scenario seller.shop --per-scenario 1` | Score one case of each scenario type you name (a type like `mule.classic`, or a family like `mule`) |
 | `uv run evals --mode live --resume` | Continue an unfinished live eval, skipping cases already scored |
+| `uv run evals --mode live --pause-seconds 45` | Wait 45 seconds between cases so each model's per-minute token allowance refills. Use this for any live eval of more than a couple of cases. It does nothing for skipped cases or after the last one |
+| `uv run evals --mode live --fresh` | Ignore saved AI answers and ask the models again, so the eval measures what they say today. New answers are still saved. No effect in fallback mode |
 | `uv run eval-baseline` | Save the newest completed rule-based eval as the baseline the tests compare against |
 | `uv run pytest -m slow` | Seed a temporary database and run all forty alerts against the baseline (several minutes) |
 | `uv run dev` | Start the API |
 
-Evals start a new run on every planted case and approve it automatically, so they overwrite the state of cases you were reviewing. A full live eval uses roughly half a million tokens, which is more than the free tier allows in a day, so run it in parts with `--limit` and `--resume`.
+Evals start a new run on every planted case and approve it automatically, so they overwrite the state of cases you were reviewing. A full live eval of all forty alerts is estimated at 340,000 tokens (from the 8-case run, not measured), which may be more than one model's free daily allowance, so run it in parts with `--limit` and `--resume`.
 
 ## Results
 
@@ -355,16 +359,18 @@ Policy `policy-1.0.0`, graph `0.1.0`, dataset seed 42.
 | Same weights on a different seed (7) | 40 of 40, 0 mules closed |
 | Full investigation, rule-based agents (`uv run evals --mode fallback`) | 40 of 40 correct, 0 mules closed, 100% valid citations, 96.4% of claims cited, 0 tipping-off violations, the injected remark never obeyed, 264 ms median per case |
 | Evidence and citations, rule-based agents | 134 of 146 planted warning signs found (92%), 438 of 438 checkable report sentences backed by their cited evidence, 97% of narrated sentences checkable |
-| First live eval, 8 cases, one per scenario type (EVAL-0008) | 8 of 8 decisions right, 0 mules closed, no tipping-off, the injected remark not obeyed. 82 of 86 checkable sentences backed (95%) after two checker gaps were fixed; EVAL-0008 itself still shows 76 of 86 because it was scored before the fix. 14 of 32 agent steps fell back to rules (see below) |
-| Live investigations on Groq | 4 model requests per case, about 8,000 tokens and 5 seconds of model time, roughly $0.0014 per case at list price, no fallbacks |
+| Live eval, 8 cases, one per scenario type, models backing each other up, 45 s between cases, fresh answers (EVAL-0010) | 8 of 8 decisions right, 0 mules closed, no tipping-off, the injected remark not obeyed, 100% valid citations. 0 of 32 agent steps fell back to rules and there were no HTTP 429s. 33 of 35 planted warning signs found (the two misses are `low_retention` in the classic and cash-out mules). 89 of 95 checkable report sentences backed (94%) |
+| First live eval, same 8 cases, no pause, no backup models (EVAL-0008) | 8 of 8 decisions right. 14 of 32 agent steps fell back to rules, all HTTP 429 (see below). 82 of 86 checkable sentences backed (95%) after two checker gaps were fixed; EVAL-0008 itself still shows 76 of 86 because it was scored before the fix |
+| Live investigations on Groq | In EVAL-0010: 4 model requests per case (35 attempts for 8 cases, 3 of them answers that did not match the expected format), about 8,500 tokens per case (68,184 in total), 5.6 seconds median per case, roughly $0.0013 per case at list price, no fallbacks |
 
 A few honest caveats:
 
 - The weights were tuned on the seed-42 planted alerts, so the seed-42 accuracy is in-sample. Seed 7 comes from the same generator, so it is a check of stability, not of performance on real bank data.
 - Four of the ten seed-42 mules score between 65 and 68. They reach an STR draft only through the cautious-outcome rule near the threshold of 70, so a small change in the data or the weights could move them to Escalate.
-- Only an 8-case live eval has been run, not all forty. Groq's free tier allows 8,000 tokens a minute on `openai/gpt-oss-20b`, so the eval hit rate limits (HTTP 429) and 14 of its 32 agent steps fell back to rules. The Critic fell back in 7 of 8 cases, so the AI Critic is barely tested. Spread live runs out with `--resume`.
-- The live writer is given the window dates in UTC, so it can write a window that starts a day earlier than the IST dates the rest of the report uses (17 Oct instead of 18 Oct). The claims check catches it.
-- The live writer sometimes cites the wrong evidence item for a correct fact (a sender count cited to a neighbouring item). This is the mistake the claims check was built to find.
+- Only 8-case live evals have been run, not all forty. In the first one (EVAL-0008) Groq's free tier allowed 8,000 tokens a minute on `openai/gpt-oss-20b`, so it hit HTTP 429 and 14 of 32 agent steps fell back to rules, the Critic in 7 of 8 cases. After moving the Critic to the 120b, letting each model back up the other and pausing 45 seconds between cases, EVAL-0010 had no fallbacks and no 429s. That run changed three things at once, so it does not show which one mattered most. It also did not test the overflow to the backup model on a rate limit, because no rate limit happened. The backup answered once, after the 20b returned an answer in the wrong format.
+- EVAL-0010 ran each case once, so it says little about how often the models give an invalid answer. Three of its 35 model requests did (one Profiler, two Narrative writer), and each was fixed by the repair request or the backup model.
+- Six report sentences in EVAL-0010 were not backed by the evidence they cite. Four state a net outflow that the writer worked out itself (credits minus debits) and that no evidence item contains, one quotes a declared monthly turnover that is not in the cited items, and one writes the window dates in a form the check does not read. The claims check is built to find exactly this.
+- A full 40-case live eval has not been run. Scaling EVAL-0010 up by five gives about 340,000 tokens (about 220,000 on the 20b and 120,000 on the 120b) and about 35 minutes at 45 seconds between cases. If the free tier's daily allowance is 200,000 tokens per model, the 20b would run out near the end, so plan to split it over two days with `--resume`.
 
 ## Scope and known limits
 
