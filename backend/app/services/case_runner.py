@@ -8,11 +8,18 @@ run_id``, so a run survives an API restart through the Mongo checkpointer.
 
 Idempotency: a case with a run that is still running or awaiting a decision
 reuses that run instead of starting a duplicate.
+
+The in-process event bus is here too: the runner publishes graph events, the SSE
+endpoint replays the history and then follows new events. It is in memory on
+purpose (single API process); history is lost on restart, but run state is not
+(checkpointer).
 """
 
 from __future__ import annotations
 
 import asyncio
+from collections import defaultdict
+from collections.abc import AsyncIterator
 from typing import Any
 
 from langgraph.types import Command
@@ -20,12 +27,45 @@ from langgraph.types import Command
 from backend.app.core.errors import NotFound, PolicyViolation
 from backend.app.core.logging import get_logger
 from backend.app.domain.enums import Disposition
-from backend.app.graph.deps import GraphDeps
-from backend.app.services.event_bus import RunEventBus
+from backend.app.graph.graph_deps import GraphDeps
 
 _logger = get_logger(__name__)
 ACTIVE = {"running", "awaiting_decision"}
 DECISIONS = {"approve", "edit", "override", "request_more", "reject"}
+HISTORY_LIMIT = 500
+
+
+class RunEventBus:
+    """Publish/subscribe per ``run_id`` with replay."""
+
+    def __init__(self) -> None:
+        self._history: dict[str, list[dict[str, Any]]] = defaultdict(list)
+        self._subs: dict[str, list[asyncio.Queue[dict[str, Any]]]] = defaultdict(list)
+
+    def publish(self, run_id: str, event: dict[str, Any]) -> None:
+        history = self._history[run_id]
+        history.append(event)
+        del history[:-HISTORY_LIMIT]
+        for q in list(self._subs[run_id]):
+            q.put_nowait(event)
+
+    async def subscribe(self, run_id: str) -> AsyncIterator[dict[str, Any]]:
+        """Yield past events, then new ones until a terminal event."""
+        q: asyncio.Queue[dict[str, Any]] = asyncio.Queue()
+        self._subs[run_id].append(q)
+        try:
+            for event in list(self._history[run_id]):
+                yield event
+            last = self._history[run_id][-1]["type"] if self._history[run_id] else None
+            if last == "run_completed" or last == "run_failed":
+                return
+            while True:
+                event = await q.get()
+                yield event
+                if event["type"] in ("run_completed", "run_failed"):
+                    return
+        finally:
+            self._subs[run_id].remove(q)
 
 
 class CaseRunner:

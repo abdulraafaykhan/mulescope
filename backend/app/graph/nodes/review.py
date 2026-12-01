@@ -14,7 +14,7 @@ from langgraph.types import interrupt
 
 from backend.app.domain.enums import CaseStatus, Disposition
 from backend.app.domain.policy.disposition import PolicyResult
-from backend.app.graph.deps import deps_of
+from backend.app.graph.graph_deps import deps_of
 from backend.app.graph.instrument import META_KEY, node
 from backend.app.graph.nodes.decide import _jsonable, _persist_actions, with_current_evidence
 from backend.app.graph.state import CaseState

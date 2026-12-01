@@ -10,7 +10,7 @@ from __future__ import annotations
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 
-from backend.app.api.schemas.errors import ErrorBody, ErrorEnvelope
+from backend.app.api.schemas.common import ErrorBody, ErrorEnvelope
 from backend.app.core.errors import (
     DependencyUnavailable,
     DomainError,

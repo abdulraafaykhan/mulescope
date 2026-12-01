@@ -19,7 +19,7 @@ from backend.app.core.config_files import (
 from backend.app.core.evals_config import EvalsConfig, load_evals_config
 from backend.app.core.llm_config import LlmConfig
 from backend.app.graph.builder import build_graph
-from backend.app.graph.deps import GraphDeps
+from backend.app.graph.graph_deps import GraphDeps
 from backend.app.llm.factory import build_agent_suite
 from backend.app.repositories.mongo.accounts_repo import (
     MongoAccountRepository,
@@ -45,9 +45,8 @@ from backend.app.repositories.mongo.llm_calls_repo import MongoLlmCallRepository
 from backend.app.repositories.mongo.transactions_repo import MongoTransactionRepository
 from backend.app.services.action_service import ActionService
 from backend.app.services.case_query import CaseQueryService
-from backend.app.services.case_runner import CaseRunner
+from backend.app.services.case_runner import CaseRunner, RunEventBus
 from backend.app.services.detection import PassThroughDetector
-from backend.app.services.event_bus import RunEventBus
 from backend.app.services.metrics_service import MetricsService
 from backend.app.services.observability_service import ObservabilityService
 

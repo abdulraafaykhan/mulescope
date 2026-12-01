@@ -16,7 +16,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from backend.app.api.error_handlers import register_error_handlers
 from backend.app.api.routers import API_ROUTERS
-from backend.app.api.routers.health import router as health_router
+from backend.app.api.routers.system import health_router
 from backend.app.core.container import Container
 from backend.app.core.logging import configure_logging
 from backend.app.core.settings import ApiSettings

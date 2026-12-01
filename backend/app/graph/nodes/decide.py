@@ -15,7 +15,7 @@ from backend.app.domain.metrics import FlowMetrics
 from backend.app.domain.policy.action_planner import PlanContext, plan
 from backend.app.domain.policy.disposition import PolicyResult, decide
 from backend.app.domain.policy.scoring import score
-from backend.app.graph.deps import GraphDeps, deps_of
+from backend.app.graph.graph_deps import GraphDeps, deps_of
 from backend.app.graph.instrument import META_KEY, node
 from backend.app.graph.state import CaseState
 

@@ -7,7 +7,7 @@ from typing import Any
 from fastapi import APIRouter, Depends, Query
 
 from backend.app.api.deps import get_app
-from backend.app.api.schemas.requests import DecisionRequest
+from backend.app.api.schemas.common import DecisionRequest
 from backend.app.core.errors import NotFound
 from backend.app.core.wiring import AppObjects
 

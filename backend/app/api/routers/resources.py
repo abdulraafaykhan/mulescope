@@ -10,7 +10,7 @@ from fastapi import APIRouter, Depends
 from fastapi.responses import StreamingResponse
 
 from backend.app.api.deps import get_app, get_container
-from backend.app.api.schemas.requests import ActionPatch
+from backend.app.api.schemas.common import ActionPatch
 from backend.app.core.container import Container
 from backend.app.core.errors import NotFound, PolicyViolation
 from backend.app.core.wiring import AppObjects

@@ -20,7 +20,7 @@ from langgraph.config import get_stream_writer
 from langgraph.errors import GraphInterrupt
 
 from backend.app.core.logging import NodeScope, bind_node_scope, bind_run_context, get_logger
-from backend.app.graph.deps import deps_of
+from backend.app.graph.graph_deps import deps_of
 from backend.app.graph.state import CaseState
 
 NodeFn = Callable[[CaseState, RunnableConfig], Awaitable[dict[str, Any]]]

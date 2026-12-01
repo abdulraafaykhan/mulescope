@@ -18,7 +18,7 @@ from backend.app.agents.text import inr
 from backend.app.agents.tools.flow_tools import FlowTools
 from backend.app.core.errors import NotFound
 from backend.app.domain.enums import CaseStatus
-from backend.app.graph.deps import deps_of
+from backend.app.graph.graph_deps import deps_of
 from backend.app.graph.instrument import META_KEY, node
 from backend.app.graph.state import CaseState
 
