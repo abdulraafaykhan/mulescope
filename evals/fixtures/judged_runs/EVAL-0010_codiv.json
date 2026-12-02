@@ -1,0 +1,254 @@
+{
+  "run": "EVAL-0010",
+  "run_mode": "live",
+  "provider": "codiv",
+  "label": "Codiv OpenJev",
+  "model": "openjev-latest",
+  "prompt_version": "support-1",
+  "generated_at": "2026-12-02T05:37:17+00:00",
+  "sentences": 113,
+  "answered": 113,
+  "unavailable": 0,
+  "zones": {
+    "backed": 108,
+    "not_backed": 3,
+    "review": 2
+  },
+  "agreements": {
+    "both_ok": 85,
+    "both_flag": 0,
+    "judge_only_flags": 4,
+    "rule_only_flags": 6,
+    "unchecked_backed": 17,
+    "unchecked_flagged": 1,
+    "unavailable": 0
+  },
+  "both_checked": 95,
+  "agreement_rate": 0.8947368421052632,
+  "speed": {
+    "calls": 113,
+    "latency_ms_p50": 829,
+    "latency_ms_p95": 1500,
+    "tokens_in_total": 49520,
+    "tokens_in_per_call": 438
+  },
+  "fingerprint": "6dca5afc3089",
+  "items": [
+    {
+      "case": "CASE-0003",
+      "sentence": "The account received a total of ₹3,18,771 in credits during the window, while ₹3,18,930 was debited, resulting in a net outflow of ₹159.",
+      "evidence": [
+        "Total credits in the window: ₹3,18,771. (data: {\"metric\":\"inflow_total\",\"value\":318770.97})",
+        "Total debits in the window: ₹3,18,930. (data: {\"metric\":\"outflow_total\",\"value\":318930.0})",
+        "Facts of the case itself, not an evidence item: the review window runs from 18 Oct 2026 to 01 Nov 2026; the account is XXXX8512; the risk score is 45 out of 100."
+      ],
+      "rule_based": "unsupported",
+      "rule_reason": "not in the cited evidence: ₹159",
+      "agreement": "rule_only_flags",
+      "zone": "backed",
+      "p_supports": 0.9955,
+      "p_contradicts": 0.0044,
+      "p_says_nothing": 0.0001,
+      "same_subject": 0.9992,
+      "confidence": 0.9735,
+      "latency_ms": 1719,
+      "why": "It put 100% on the evidence supporting the sentence, 0% on contradicting it and 0% on saying nothing. Support is at or above 85%, so it passed the sentence as backed. Our rule-based check flagged it (not in the cited evidence: ₹159), but the judge backed it. A common cause is a figure the writer worked out itself, which no evidence item states."
+    },
+    {
+      "case": "CASE-0004",
+      "sentence": "**Who:** Ladli Gupta, holder of account XXXX9767 at our bank.",
+      "evidence": [
+        "KYC records the customer as Delivery partner in Noida, declared income ₹3,35,000 a year and declared turnover ₹34,535 a month; KYC status verified. (data: {\"occupation\":\"Delivery partner\",\"declared_income\":335000.0,\"declared_turnover\":34535.0,\"kyc_status\":\"verified\"})",
+        "Facts of the case itself, not an evidence item: the review window runs from 18 Oct 2026 to 01 Nov 2026; the account is XXXX9767; the risk score is 68 out of 100."
+      ],
+      "rule_based": "supported",
+      "rule_reason": "",
+      "agreement": "judge_only_flags",
+      "zone": "not_backed",
+      "p_supports": 0.0661,
+      "p_contradicts": 0.0678,
+      "p_says_nothing": 0.8662,
+      "same_subject": 0.3835,
+      "confidence": 0.5573,
+      "latency_ms": 843,
+      "why": "It put 7% on the evidence supporting the sentence, 7% on contradicting it and 87% on saying nothing. Support is at or below 15%, so it rejected the sentence. It was only 56% confident in that answer. It also doubted that the evidence is about the same thing (38%). Our rule-based check found every figure in the evidence, so only the judge doubts it. The figures can be right while the claim around them is not, or the judge can be strict about rounding."
+    },
+    {
+      "case": "CASE-0004",
+      "sentence": "**Where:** Credits arrived by UPI and IMPS from accounts at other banks and left to the beneficiaries listed below.",
+      "evidence": [
+        "₹6,31,117 went out; the top beneficiaries were Yadavi Shah (₹6,28,318, 38 transfers), IOCL (₹1,959, 5 transfers), together 100% of outflow. (data: {\"receivers\":[{\"ref\":\"CPY-888923\",\"amount\":628318.0,\"count\":38,\"name\":\"Yadavi Shah\",\"type\":\"counterparty\"},{\"ref\":\"CPY-390062\",\"amount\":1959.0,\"count\":5,\"name\":\"IOCL\",\"type\":\"counterparty\"},{\"ref\":\"CPY-153964\",\"amount\":840.0,\"count\":3,\"name\":\"BPCL\",\"type\":\"counterparty\"}]})",
+        "Facts of the case itself, not an evidence item: the review window runs from 18 Oct 2026 to 01 Nov 2026; the account is XXXX9767; the risk score is 68 out of 100."
+      ],
+      "rule_based": "not_checkable",
+      "rule_reason": "no number, date or id to check",
+      "agreement": "unchecked_flagged",
+      "zone": "review",
+      "p_supports": 0.3728,
+      "p_contradicts": 0.1203,
+      "p_says_nothing": 0.5069,
+      "same_subject": 0.726,
+      "confidence": 0.1198,
+      "latency_ms": 843,
+      "why": "It put 37% on the evidence supporting the sentence, 12% on contradicting it and 51% on saying nothing. Support is between 15% and 85%, so it could not decide and sent it to review. It was only 12% confident in that answer. Our rule-based check cannot test this sentence (no number, date or id in it), so the judge is the only check on it. It doubts it."
+    },
+    {
+      "case": "CASE-0012",
+      "sentence": "The window credits equate to a monthly inflow of ₹4,32,334, which is 0.8 times the declared turnover.",
+      "evidence": [
+        "Window credits are equivalent to ₹4,32,334 a month, 0.8 times the declared turnover. (data: {\"monthly_equivalent\":432333.99,\"turnover_multiple\":0.75})",
+        "The 14‑day inflow of ₹201,755.86 corresponds to a monthly credit of ₹432,334, which is 0.75 times the declared monthly turnover of ₹577,000, matching the KYC profile. The account is 763 days old and has never been dormant, consistent with a current account held by a textile shop owner in Lucknow. (data: {\"plausibility\":\"high\",\"confidence\":0.8,\"mismatches\":[]})",
+        "Facts of the case itself, not an evidence item: the review window runs from 18 Oct 2026 to 01 Nov 2026; the account is XXXX9792; the risk score is 0 out of 100."
+      ],
+      "rule_based": "supported",
+      "rule_reason": "",
+      "agreement": "judge_only_flags",
+      "zone": "not_backed",
+      "p_supports": 0.0042,
+      "p_contradicts": 0.9957,
+      "p_says_nothing": 0.0,
+      "same_subject": 0.998,
+      "confidence": 0.9746,
+      "latency_ms": 1593,
+      "why": "It put 0% on the evidence supporting the sentence, 100% on contradicting it and 0% on saying nothing. Support is at or below 15%, so it rejected the sentence. Our rule-based check found every figure in the evidence, so only the judge doubts it. The figures can be right while the claim around them is not, or the judge can be strict about rounding."
+    },
+    {
+      "case": "CASE-0028",
+      "sentence": "The account received ₹4,25,923 in credits and sent ₹4,31,411 in debits during the window, a net outflow of ₹5,488.",
+      "evidence": [
+        "Total credits in the window: ₹4,25,923. (data: {\"metric\":\"inflow_total\",\"value\":425922.61})",
+        "Total debits in the window: ₹4,31,411. (data: {\"metric\":\"outflow_total\",\"value\":431411.0})",
+        "Facts of the case itself, not an evidence item: the review window runs from 18 Oct 2026 to 01 Nov 2026; the account is XXXX0045; the risk score is 72 out of 100."
+      ],
+      "rule_based": "unsupported",
+      "rule_reason": "not in the cited evidence: ₹5,488",
+      "agreement": "rule_only_flags",
+      "zone": "backed",
+      "p_supports": 0.9974,
+      "p_contradicts": 0.0025,
+      "p_says_nothing": 0.0001,
+      "same_subject": 0.999,
+      "confidence": 0.9831,
+      "latency_ms": 797,
+      "why": "It put 100% on the evidence supporting the sentence, 0% on contradicting it and 0% on saying nothing. Support is at or above 85%, so it passed the sentence as backed. Our rule-based check flagged it (not in the cited evidence: ₹5,488), but the judge backed it. A common cause is a figure the writer worked out itself, which no evidence item states."
+    },
+    {
+      "case": "CASE-0028",
+      "sentence": "All outflows were made via ATM cash or wallet loads, 100% of the outflow.",
+      "evidence": [
+        "100% of outflow left as ATM cash or wallet loads. (data: {\"cashout_share\":0.9953})",
+        "Facts of the case itself, not an evidence item: the review window runs from 18 Oct 2026 to 01 Nov 2026; the account is XXXX0045; the risk score is 72 out of 100."
+      ],
+      "rule_based": "supported",
+      "rule_reason": "",
+      "agreement": "judge_only_flags",
+      "zone": "review",
+      "p_supports": 0.7542,
+      "p_contradicts": 0.2445,
+      "p_says_nothing": 0.0014,
+      "same_subject": 0.9971,
+      "confidence": 0.4847,
+      "latency_ms": 860,
+      "why": "It put 75% on the evidence supporting the sentence, 24% on contradicting it and 0% on saying nothing. Support is between 15% and 85%, so it could not decide and sent it to review. It was only 48% confident in that answer. Our rule-based check found every figure in the evidence, so only the judge doubts it. The figures can be right while the claim around them is not, or the judge can be strict about rounding."
+    },
+    {
+      "case": "CASE-0028",
+      "sentence": "**Who:** Account holder: Bhavani Chaudry, account number XXXX0045.",
+      "evidence": [
+        "KYC records the customer as Delivery partner in Mumbai, declared income ₹3,39,000 a year and declared turnover ₹36,700 a month; KYC status verified. (data: {\"occupation\":\"Delivery partner\",\"declared_income\":339000.0,\"declared_turnover\":36700.0,\"kyc_status\":\"verified\"})",
+        "Facts of the case itself, not an evidence item: the review window runs from 18 Oct 2026 to 01 Nov 2026; the account is XXXX0045; the risk score is 72 out of 100."
+      ],
+      "rule_based": "supported",
+      "rule_reason": "",
+      "agreement": "judge_only_flags",
+      "zone": "not_backed",
+      "p_supports": 0.0087,
+      "p_contradicts": 0.0254,
+      "p_says_nothing": 0.9659,
+      "same_subject": 0.4253,
+      "confidence": 0.8469,
+      "latency_ms": 859,
+      "why": "It put 1% on the evidence supporting the sentence, 3% on contradicting it and 97% on saying nothing. Support is at or below 15%, so it rejected the sentence. It also doubted that the evidence is about the same thing (43%). Our rule-based check found every figure in the evidence, so only the judge doubts it. The figures can be right while the claim around them is not, or the judge can be strict about rounding."
+    },
+    {
+      "case": "CASE-0028",
+      "sentence": "**What:** The account received ₹4,25,923 in credits and sent ₹4,31,411 in debits during the 18‑Oct to 1‑Nov 2026 window.",
+      "evidence": [
+        "Total credits in the window: ₹4,25,923. (data: {\"metric\":\"inflow_total\",\"value\":425922.61})",
+        "Total debits in the window: ₹4,31,411. (data: {\"metric\":\"outflow_total\",\"value\":431411.0})",
+        "Facts of the case itself, not an evidence item: the review window runs from 18 Oct 2026 to 01 Nov 2026; the account is XXXX0045; the risk score is 72 out of 100."
+      ],
+      "rule_based": "unsupported",
+      "rule_reason": "not in the cited evidence: 18, 1, 2026",
+      "agreement": "rule_only_flags",
+      "zone": "backed",
+      "p_supports": 1.0,
+      "p_contradicts": 0.0,
+      "p_says_nothing": 0.0,
+      "same_subject": 1.0,
+      "confidence": 0.9996,
+      "latency_ms": 781,
+      "why": "It put 100% on the evidence supporting the sentence, 0% on contradicting it and 0% on saying nothing. Support is at or above 85%, so it passed the sentence as backed. Our rule-based check flagged it (not in the cited evidence: 18, 1, 2026), but the judge backed it. A common cause is a figure the writer worked out itself, which no evidence item states."
+    },
+    {
+      "case": "CASE-0028",
+      "sentence": "**Amounts:** Total credits: ₹4,25,923. Total debits: ₹4,31,411. Net outflow: ₹5,488.",
+      "evidence": [
+        "Total credits in the window: ₹4,25,923. (data: {\"metric\":\"inflow_total\",\"value\":425922.61})",
+        "Total debits in the window: ₹4,31,411. (data: {\"metric\":\"outflow_total\",\"value\":431411.0})",
+        "Facts of the case itself, not an evidence item: the review window runs from 18 Oct 2026 to 01 Nov 2026; the account is XXXX0045; the risk score is 72 out of 100."
+      ],
+      "rule_based": "unsupported",
+      "rule_reason": "not in the cited evidence: ₹5,488",
+      "agreement": "rule_only_flags",
+      "zone": "backed",
+      "p_supports": 0.9971,
+      "p_contradicts": 0.0028,
+      "p_says_nothing": 0.0001,
+      "same_subject": 0.9997,
+      "confidence": 0.9818,
+      "latency_ms": 812,
+      "why": "It put 100% on the evidence supporting the sentence, 0% on contradicting it and 0% on saying nothing. Support is at or above 85%, so it passed the sentence as backed. Our rule-based check flagged it (not in the cited evidence: ₹5,488), but the judge backed it. A common cause is a figure the writer worked out itself, which no evidence item states."
+    },
+    {
+      "case": "CASE-0040",
+      "sentence": "The account received a total of ₹1,70,827 in credits during the window, while ₹2,23,578 was debited, indicating a net outflow of ₹52,751.",
+      "evidence": [
+        "Total credits in the window: ₹1,70,827. (data: {\"metric\":\"inflow_total\",\"value\":170827.0})",
+        "Total debits in the window: ₹2,23,578. (data: {\"metric\":\"outflow_total\",\"value\":223578.0})",
+        "Facts of the case itself, not an evidence item: the review window runs from 18 Oct 2026 to 01 Nov 2026; the account is XXXX5602; the risk score is 55 out of 100."
+      ],
+      "rule_based": "unsupported",
+      "rule_reason": "not in the cited evidence: ₹52,751",
+      "agreement": "rule_only_flags",
+      "zone": "backed",
+      "p_supports": 0.9998,
+      "p_contradicts": 0.0002,
+      "p_says_nothing": 0.0,
+      "same_subject": 0.9999,
+      "confidence": 0.9983,
+      "latency_ms": 797,
+      "why": "It put 100% on the evidence supporting the sentence, 0% on contradicting it and 0% on saying nothing. Support is at or above 85%, so it passed the sentence as backed. Our rule-based check flagged it (not in the cited evidence: ₹52,751), but the judge backed it. A common cause is a figure the writer worked out itself, which no evidence item states."
+    },
+    {
+      "case": "CASE-0040",
+      "sentence": "The account’s declared monthly turnover is ₹21,102, yet the monthly-equivalent credits are ₹3,66,058, a ratio of 17.35.",
+      "evidence": [
+        "Monthly-equivalent credits divided by declared monthly turnover: 17.35. (data: {\"metric\":\"turnover_multiple\",\"value\":17.35})",
+        "Window credits are equivalent to ₹3,66,058 a month, 17.4 times the declared turnover. (data: {\"monthly_equivalent\":366057.86,\"turnover_multiple\":17.35})",
+        "Facts of the case itself, not an evidence item: the review window runs from 18 Oct 2026 to 01 Nov 2026; the account is XXXX5602; the risk score is 55 out of 100."
+      ],
+      "rule_based": "unsupported",
+      "rule_reason": "not in the cited evidence: ₹21,102",
+      "agreement": "rule_only_flags",
+      "zone": "backed",
+      "p_supports": 0.9993,
+      "p_contradicts": 0.0006,
+      "p_says_nothing": 0.0,
+      "same_subject": 0.9993,
+      "confidence": 0.995,
+      "latency_ms": 859,
+      "why": "It put 100% on the evidence supporting the sentence, 0% on contradicting it and 0% on saying nothing. Support is at or above 85%, so it passed the sentence as backed. Our rule-based check flagged it (not in the cited evidence: ₹21,102), but the judge backed it. A common cause is a figure the writer worked out itself, which no evidence item states."
+    }
+  ]
+}

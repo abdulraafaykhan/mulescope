@@ -379,6 +379,7 @@ In the UI, open a case, press **Start investigation**, watch the steps complete,
 | `uv run evals --mode live --fresh` | Ignore saved AI answers and ask the models again, so the eval measures what they say today. New answers are still saved. No effect in fallback mode |
 | `uv run eval-baseline` | Save the newest completed rule-based eval as the baseline the tests compare against |
 | `uv run judge-calibrate --judge typesafe` | Test the optional AI judge on clean and deliberately damaged report sentences. Use `--judge codiv` for the second service (needs `JEV_API_KEY` or `CODIV_API_KEY`) |
+| `uv run judge-run --run EVAL-0010 --judge typesafe --judge codiv` | Ask the AI judge about every report sentence of a finished eval run and set its verdicts beside the rule-based check. No AI agent runs again. Results go to `evals/fixtures/judged_runs` |
 | `uv run pytest -m slow` | Seed a temporary database and run all forty alerts against the baseline (several minutes) |
 | `uv run dev` | Start the API |
 

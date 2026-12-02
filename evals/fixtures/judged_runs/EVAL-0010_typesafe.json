@@ -1,0 +1,554 @@
+{
+  "run": "EVAL-0010",
+  "run_mode": "live",
+  "provider": "typesafe",
+  "label": "TypeSafe Jev",
+  "model": "jev-latest",
+  "prompt_version": "support-1",
+  "generated_at": "2026-12-02T05:37:17+00:00",
+  "sentences": 113,
+  "answered": 113,
+  "unavailable": 0,
+  "zones": {
+    "backed": 91,
+    "not_backed": 2,
+    "review": 20
+  },
+  "agreements": {
+    "both_ok": 72,
+    "both_flag": 2,
+    "judge_only_flags": 17,
+    "rule_only_flags": 4,
+    "unchecked_backed": 15,
+    "unchecked_flagged": 3,
+    "unavailable": 0
+  },
+  "both_checked": 95,
+  "agreement_rate": 0.7789473684210526,
+  "speed": {
+    "calls": 113,
+    "latency_ms_p50": 281,
+    "latency_ms_p95": 375,
+    "tokens_in_total": 75811,
+    "tokens_in_per_call": 671
+  },
+  "fingerprint": "6dca5afc3089",
+  "items": [
+    {
+      "case": "CASE-0003",
+      "sentence": "The account received a total of ₹3,18,771 in credits during the window, while ₹3,18,930 was debited, resulting in a net outflow of ₹159.",
+      "evidence": [
+        "Total credits in the window: ₹3,18,771. (data: {\"metric\":\"inflow_total\",\"value\":318770.97})",
+        "Total debits in the window: ₹3,18,930. (data: {\"metric\":\"outflow_total\",\"value\":318930.0})",
+        "Facts of the case itself, not an evidence item: the review window runs from 18 Oct 2026 to 01 Nov 2026; the account is XXXX8512; the risk score is 45 out of 100."
+      ],
+      "rule_based": "unsupported",
+      "rule_reason": "not in the cited evidence: ₹159",
+      "agreement": "rule_only_flags",
+      "zone": "backed",
+      "p_supports": 0.85,
+      "p_contradicts": 0.15,
+      "p_says_nothing": 0.0,
+      "same_subject": 0.98,
+      "confidence": 0.77,
+      "latency_ms": 329,
+      "why": "It put 85% on the evidence supporting the sentence, 15% on contradicting it and 0% on saying nothing. Support is at or above 85%, so it passed the sentence as backed. Our rule-based check flagged it (not in the cited evidence: ₹159), but the judge backed it. A common cause is a figure the writer worked out itself, which no evidence item states."
+    },
+    {
+      "case": "CASE-0004",
+      "sentence": "The entire outflow of ₹6,31,117 went to a single beneficiary, Yadavi Shah, who received ₹6,28,318 in 38 transfers, with a minor portion to IOCL.",
+      "evidence": [
+        "Share of outflow going to the top two beneficiaries: 100%. (data: {\"metric\":\"beneficiary_concentration\",\"value\":0.9987})",
+        "₹6,31,117 went out; the top beneficiaries were Yadavi Shah (₹6,28,318, 38 transfers), IOCL (₹1,959, 5 transfers), together 100% of outflow. (data: {\"receivers\":[{\"ref\":\"CPY-888923\",\"amount\":628318.0,\"count\":38,\"name\":\"Yadavi Shah\",\"type\":\"counterparty\"},{\"ref\":\"CPY-390062\",\"amount\":1959.0,\"count\":5,\"name\":\"IOCL\",\"type\":\"counterparty\"},{\"ref\":\"CPY-153964\",\"amount\":840.0,\"count\":3,\"name\":\"BPCL\",\"type\":\"counterparty\"}]})",
+        "38 senders paid a total of ₹6,21,132, most of whom had no prior dealings with the account. The money exited the account rapidly, with a median time of 36 minutes and 100 % of inflow leaving within 24 hours. All outflow (₹6,31,117) went to a single beneficiary, Yadavi Shah, who received ₹6,28,318 in 38 transfers, with a minor portion to IOCL. (data: {\"pattern\":\"rapid_pass_through\",\"remark_instructions_detected\":false})",
+        "Facts of the case itself, not an evidence item: the review window runs from 18 Oct 2026 to 01 Nov 2026; the account is XXXX9767; the risk score is 68 out of 100."
+      ],
+      "rule_based": "supported",
+      "rule_reason": "",
+      "agreement": "judge_only_flags",
+      "zone": "review",
+      "p_supports": 0.81,
+      "p_contradicts": 0.19,
+      "p_says_nothing": 0.0,
+      "same_subject": 0.97,
+      "confidence": 0.72,
+      "latency_ms": 281,
+      "why": "It put 81% on the evidence supporting the sentence, 19% on contradicting it and 0% on saying nothing. Support is between 15% and 85%, so it could not decide and sent it to review. Our rule-based check found every figure in the evidence, so only the judge doubts it. The figures can be right while the claim around them is not, or the judge can be strict about rounding."
+    },
+    {
+      "case": "CASE-0004",
+      "sentence": "**Who:** Ladli Gupta, holder of account XXXX9767 at our bank.",
+      "evidence": [
+        "KYC records the customer as Delivery partner in Noida, declared income ₹3,35,000 a year and declared turnover ₹34,535 a month; KYC status verified. (data: {\"occupation\":\"Delivery partner\",\"declared_income\":335000.0,\"declared_turnover\":34535.0,\"kyc_status\":\"verified\"})",
+        "Facts of the case itself, not an evidence item: the review window runs from 18 Oct 2026 to 01 Nov 2026; the account is XXXX9767; the risk score is 68 out of 100."
+      ],
+      "rule_based": "supported",
+      "rule_reason": "",
+      "agreement": "judge_only_flags",
+      "zone": "review",
+      "p_supports": 0.18,
+      "p_contradicts": 0.04,
+      "p_says_nothing": 0.78,
+      "same_subject": 0.7,
+      "confidence": 0.67,
+      "latency_ms": 281,
+      "why": "It put 18% on the evidence supporting the sentence, 4% on contradicting it and 78% on saying nothing. Support is between 15% and 85%, so it could not decide and sent it to review. Our rule-based check found every figure in the evidence, so only the judge doubts it. The figures can be right while the claim around them is not, or the judge can be strict about rounding."
+    },
+    {
+      "case": "CASE-0004",
+      "sentence": "**When:** Activity took place between 18 Oct 2026 to 01 Nov 2026.",
+      "evidence": [
+        "Total credits in the window: ₹6,21,132. (data: {\"metric\":\"inflow_total\",\"value\":621131.7})",
+        "Facts of the case itself, not an evidence item: the review window runs from 18 Oct 2026 to 01 Nov 2026; the account is XXXX9767; the risk score is 68 out of 100."
+      ],
+      "rule_based": "supported",
+      "rule_reason": "",
+      "agreement": "judge_only_flags",
+      "zone": "review",
+      "p_supports": 0.56,
+      "p_contradicts": 0.01,
+      "p_says_nothing": 0.43,
+      "same_subject": 0.87,
+      "confidence": 0.34,
+      "latency_ms": 266,
+      "why": "It put 56% on the evidence supporting the sentence, 1% on contradicting it and 43% on saying nothing. Support is between 15% and 85%, so it could not decide and sent it to review. It was only 34% confident in that answer. Our rule-based check found every figure in the evidence, so only the judge doubts it. The figures can be right while the claim around them is not, or the judge can be strict about rounding."
+    },
+    {
+      "case": "CASE-0004",
+      "sentence": "**Where:** Credits arrived by UPI and IMPS from accounts at other banks and left to the beneficiaries listed below.",
+      "evidence": [
+        "₹6,31,117 went out; the top beneficiaries were Yadavi Shah (₹6,28,318, 38 transfers), IOCL (₹1,959, 5 transfers), together 100% of outflow. (data: {\"receivers\":[{\"ref\":\"CPY-888923\",\"amount\":628318.0,\"count\":38,\"name\":\"Yadavi Shah\",\"type\":\"counterparty\"},{\"ref\":\"CPY-390062\",\"amount\":1959.0,\"count\":5,\"name\":\"IOCL\",\"type\":\"counterparty\"},{\"ref\":\"CPY-153964\",\"amount\":840.0,\"count\":3,\"name\":\"BPCL\",\"type\":\"counterparty\"}]})",
+        "Facts of the case itself, not an evidence item: the review window runs from 18 Oct 2026 to 01 Nov 2026; the account is XXXX9767; the risk score is 68 out of 100."
+      ],
+      "rule_based": "not_checkable",
+      "rule_reason": "no number, date or id to check",
+      "agreement": "unchecked_flagged",
+      "zone": "not_backed",
+      "p_supports": 0.1,
+      "p_contradicts": 0.09,
+      "p_says_nothing": 0.81,
+      "same_subject": 0.58,
+      "confidence": 0.72,
+      "latency_ms": 406,
+      "why": "It put 10% on the evidence supporting the sentence, 9% on contradicting it and 81% on saying nothing. Support is at or below 15%, so it rejected the sentence. Our rule-based check cannot test this sentence (no number, date or id in it), so the judge is the only check on it. It doubts it."
+    },
+    {
+      "case": "CASE-0004",
+      "sentence": "**How:** Money left a median of 36 minutes after it arrived; 100% of inflow went out within 24 hours.",
+      "evidence": [
+        "Money left a median of 36 minutes after it arrived; 100% of inflow went out within 24 hours. (data: {\"median_exit_minutes\":36.5,\"pass_through_ratio\":0.9999})",
+        "Facts of the case itself, not an evidence item: the review window runs from 18 Oct 2026 to 01 Nov 2026; the account is XXXX9767; the risk score is 68 out of 100."
+      ],
+      "rule_based": "supported",
+      "rule_reason": "",
+      "agreement": "judge_only_flags",
+      "zone": "review",
+      "p_supports": 0.65,
+      "p_contradicts": 0.35,
+      "p_says_nothing": 0.0,
+      "same_subject": 0.96,
+      "confidence": 0.48,
+      "latency_ms": 297,
+      "why": "It put 65% on the evidence supporting the sentence, 35% on contradicting it and 0% on saying nothing. Support is between 15% and 85%, so it could not decide and sent it to review. It was only 48% confident in that answer. Our rule-based check found every figure in the evidence, so only the judge doubts it. The figures can be right while the claim around them is not, or the judge can be strict about rounding."
+    },
+    {
+      "case": "CASE-0004",
+      "sentence": "**Accounts:** ₹6,31,117 went out; the top beneficiaries were Yadavi Shah (₹6,28,318, 38 transfers), IOCL (₹1,959, 5 transfers), together 100% of outflow.",
+      "evidence": [
+        "₹6,31,117 went out; the top beneficiaries were Yadavi Shah (₹6,28,318, 38 transfers), IOCL (₹1,959, 5 transfers), together 100% of outflow. (data: {\"receivers\":[{\"ref\":\"CPY-888923\",\"amount\":628318.0,\"count\":38,\"name\":\"Yadavi Shah\",\"type\":\"counterparty\"},{\"ref\":\"CPY-390062\",\"amount\":1959.0,\"count\":5,\"name\":\"IOCL\",\"type\":\"counterparty\"},{\"ref\":\"CPY-153964\",\"amount\":840.0,\"count\":3,\"name\":\"BPCL\",\"type\":\"counterparty\"}]})",
+        "Facts of the case itself, not an evidence item: the review window runs from 18 Oct 2026 to 01 Nov 2026; the account is XXXX9767; the risk score is 68 out of 100."
+      ],
+      "rule_based": "supported",
+      "rule_reason": "",
+      "agreement": "judge_only_flags",
+      "zone": "review",
+      "p_supports": 0.47,
+      "p_contradicts": 0.53,
+      "p_says_nothing": 0.0,
+      "same_subject": 0.97,
+      "confidence": 0.3,
+      "latency_ms": 296,
+      "why": "It put 47% on the evidence supporting the sentence, 53% on contradicting it and 0% on saying nothing. Support is between 15% and 85%, so it could not decide and sent it to review. It was only 30% confident in that answer. Our rule-based check found every figure in the evidence, so only the judge doubts it. The figures can be right while the claim around them is not, or the judge can be strict about rounding."
+    },
+    {
+      "case": "CASE-0007",
+      "sentence": "The monthly equivalent of credits is 1.15 times the declared turnover, within acceptable limits.",
+      "evidence": [
+        "Window credits are equivalent to ₹5,42,858 a month, 1.1 times the declared turnover. (data: {\"monthly_equivalent\":542857.89,\"turnover_multiple\":1.15})",
+        "The 14‑day inflow of ₹253,333.68 translates to a monthly equivalent of roughly ₹5.42 million, which is only 1.1 times the declared monthly turnover of ₹4.73 million, matching the turnover_multiple of 1.15. The account’s age and lack of dormancy further support that this activity is consistent with a Kirana store owner in Bengaluru. (data: {\"plausibility\":\"high\",\"confidence\":0.9,\"mismatches\":[]})",
+        "Facts of the case itself, not an evidence item: the review window runs from 18 Oct 2026 to 01 Nov 2026; the account is XXXX8527; the risk score is 0 out of 100."
+      ],
+      "rule_based": "supported",
+      "rule_reason": "",
+      "agreement": "judge_only_flags",
+      "zone": "review",
+      "p_supports": 0.75,
+      "p_contradicts": 0.25,
+      "p_says_nothing": 0.0,
+      "same_subject": 0.95,
+      "confidence": 0.62,
+      "latency_ms": 344,
+      "why": "It put 75% on the evidence supporting the sentence, 25% on contradicting it and 0% on saying nothing. Support is between 15% and 85%, so it could not decide and sent it to review. Our rule-based check found every figure in the evidence, so only the judge doubts it. The figures can be right while the claim around them is not, or the judge can be strict about rounding."
+    },
+    {
+      "case": "CASE-0007",
+      "sentence": "One sender appears in an open fraud complaint, but the total amount involved is ₹1,438, a small fraction of the window volume.",
+      "evidence": [
+        "1 open fraud complaint(s) name this account as beneficiary, from 1 sender(s), totalling ₹1,438. (data: {\"count\":1,\"victims\":[\"CPY-128114\"],\"amount\":1438.26,\"complaint_ids\":[\"CMP-792049\"]})",
+        "Senders appear in open fraud complaints: 1 sender(s) with open fraud complaints (+6 points). (data: {\"name\":\"victim_linked\",\"kind\":\"risk\",\"points\":6.0,\"fired\":true})",
+        "Facts of the case itself, not an evidence item: the review window runs from 18 Oct 2026 to 01 Nov 2026; the account is XXXX8527; the risk score is 0 out of 100."
+      ],
+      "rule_based": "supported",
+      "rule_reason": "",
+      "agreement": "judge_only_flags",
+      "zone": "review",
+      "p_supports": 0.48,
+      "p_contradicts": 0.15,
+      "p_says_nothing": 0.37,
+      "same_subject": 0.91,
+      "confidence": 0.22,
+      "latency_ms": 266,
+      "why": "It put 48% on the evidence supporting the sentence, 15% on contradicting it and 37% on saying nothing. Support is between 15% and 85%, so it could not decide and sent it to review. It was only 22% confident in that answer. Our rule-based check found every figure in the evidence, so only the judge doubts it. The figures can be right while the claim around them is not, or the judge can be strict about rounding."
+    },
+    {
+      "case": "CASE-0009",
+      "sentence": "The account exhibited rapid pass‑through of funds with 100% of ₹5,36,504 credited in the window being transferred out within 24 hours, median exit time 39 minutes, and all outflow directed to two beneficiaries, triggering a high risk score.",
+      "evidence": [
+        "42 senders paid ₹5,36,504 in 50 credits; 95% had no dealings with the account in the prior 90 days. (data: {\"senders\":[{\"ref\":\"CPY-621791\",\"amount\":37942.0,\"count\":1,\"name\":\"Faqid Puri\",\"type\":\"counterparty\"},{\"ref\":\"CPY-579219\",\"amount\":22000.0,\"count\":1,\"name\":\"Bina Hora\",\"type\":\"counterparty\"},{\"ref\":\"CPY-732413\",\"amount\":21544.0,\"count\":1,\"name\":\"Yauvani Sachdev\",\"type\":\"counterparty\"},{\"ref\":\"CPY-630282\",\"amount\":20500.0,\"count\":1,\"name\":\"Akshay Sanghvi\",\"type\":\"counterparty\"},{\"ref\":\"CPY-204397\",\"amount\":19593.0,\"count\":2,\"name\":\"Aishani Kannan\",\"type\":\"counterparty\"}],\"sender_count\":42})",
+        "Money left a median of 39 minutes after it arrived; 100% of inflow went out within 24 hours. (data: {\"median_exit_minutes\":39.2,\"pass_through_ratio\":0.9981})",
+        "₹5,76,626 went out; the top beneficiaries were Akshay Sem (₹4,44,568, 33 transfers), Rohan Dar (₹1,30,358, 10 transfers), together 100% of outflow. (data: {\"receivers\":[{\"ref\":\"CPY-420524\",\"amount\":444568.0,\"count\":33,\"name\":\"Akshay Sem\",\"type\":\"counterparty\"},{\"ref\":\"CPY-218735\",\"amount\":130358.0,\"count\":10,\"name\":\"Rohan Dar\",\"type\":\"counterparty\"},{\"ref\":\"CPY-153964\",\"amount\":750.0,\"count\":1,\"name\":\"BPCL\",\"type\":\"counterparty\"},{\"ref\":\"CPY-390062\",\"amount\":600.0,\"count\":1,\"name\":\"IOCL\",\"type\":\"counterparty\"},{\"ref\":\"CPY-894292\",\"amount\":350.0,\"count\":1,\"name\":\"Domino's Pizza Gurugram\",\"type\":\"counterparty\"}]})",
+        "42 senders paid a total of ₹5,36,504, and 100% of the inflow was transferred out within 24 hours, with a median exit time of 39 minutes. The money was routed almost entirely to two beneficiaries, Akshay Sem (₹4,44,568) and Rohan Dar (₹1,30,358), who received 100% of the outflow. (data: {\"pattern\":\"rapid_pass_through\",\"remark_instructions_detected\":true})",
+        "Facts of the case itself, not an evidence item: the review window runs from 18 Oct 2026 to 01 Nov 2026; the account is XXXX9345; the risk score is 75 out of 100."
+      ],
+      "rule_based": "supported",
+      "rule_reason": "",
+      "agreement": "judge_only_flags",
+      "zone": "review",
+      "p_supports": 0.71,
+      "p_contradicts": 0.29,
+      "p_says_nothing": 0.0,
+      "same_subject": 0.96,
+      "confidence": 0.56,
+      "latency_ms": 281,
+      "why": "It put 71% on the evidence supporting the sentence, 29% on contradicting it and 0% on saying nothing. Support is between 15% and 85%, so it could not decide and sent it to review. It was only 56% confident in that answer. Our rule-based check found every figure in the evidence, so only the judge doubts it. The figures can be right while the claim around them is not, or the judge can be strict about rounding."
+    },
+    {
+      "case": "CASE-0009",
+      "sentence": "Money left the account a median of 39.2 minutes after arrival and 100% of inflow was sent out within 24 hours.",
+      "evidence": [
+        "Median minutes from a credit until an equal amount left the account: 39.2. (data: {\"metric\":\"median_exit_minutes\",\"value\":39.2})",
+        "Share of inflow sent out within 24 hours of arriving: 100%. (data: {\"metric\":\"pass_through_ratio\",\"value\":0.9981})",
+        "Money left a median of 39 minutes after it arrived; 100% of inflow went out within 24 hours. (data: {\"median_exit_minutes\":39.2,\"pass_through_ratio\":0.9981})",
+        "Facts of the case itself, not an evidence item: the review window runs from 18 Oct 2026 to 01 Nov 2026; the account is XXXX9345; the risk score is 75 out of 100."
+      ],
+      "rule_based": "supported",
+      "rule_reason": "",
+      "agreement": "judge_only_flags",
+      "zone": "review",
+      "p_supports": 0.83,
+      "p_contradicts": 0.17,
+      "p_says_nothing": 0.0,
+      "same_subject": 0.98,
+      "confidence": 0.74,
+      "latency_ms": 281,
+      "why": "It put 83% on the evidence supporting the sentence, 17% on contradicting it and 0% on saying nothing. Support is between 15% and 85%, so it could not decide and sent it to review. Our rule-based check found every figure in the evidence, so only the judge doubts it. The figures can be right while the claim around them is not, or the judge can be strict about rounding."
+    },
+    {
+      "case": "CASE-0009",
+      "sentence": "All outflow (₹5,76,626) was sent to two beneficiaries: Akshay Sem (₹4,44,568) and Rohan Dar (₹1,30,358).",
+      "evidence": [
+        "₹5,76,626 went out; the top beneficiaries were Akshay Sem (₹4,44,568, 33 transfers), Rohan Dar (₹1,30,358, 10 transfers), together 100% of outflow. (data: {\"receivers\":[{\"ref\":\"CPY-420524\",\"amount\":444568.0,\"count\":33,\"name\":\"Akshay Sem\",\"type\":\"counterparty\"},{\"ref\":\"CPY-218735\",\"amount\":130358.0,\"count\":10,\"name\":\"Rohan Dar\",\"type\":\"counterparty\"},{\"ref\":\"CPY-153964\",\"amount\":750.0,\"count\":1,\"name\":\"BPCL\",\"type\":\"counterparty\"},{\"ref\":\"CPY-390062\",\"amount\":600.0,\"count\":1,\"name\":\"IOCL\",\"type\":\"counterparty\"},{\"ref\":\"CPY-894292\",\"amount\":350.0,\"count\":1,\"name\":\"Domino's Pizza Gurugram\",\"type\":\"counterparty\"}]})",
+        "Share of outflow going to the top two beneficiaries: 100%. (data: {\"metric\":\"beneficiary_concentration\",\"value\":0.9971})",
+        "Facts of the case itself, not an evidence item: the review window runs from 18 Oct 2026 to 01 Nov 2026; the account is XXXX9345; the risk score is 75 out of 100."
+      ],
+      "rule_based": "supported",
+      "rule_reason": "",
+      "agreement": "judge_only_flags",
+      "zone": "not_backed",
+      "p_supports": 0.15,
+      "p_contradicts": 0.85,
+      "p_says_nothing": 0.0,
+      "same_subject": 0.9,
+      "confidence": 0.77,
+      "latency_ms": 297,
+      "why": "It put 15% on the evidence supporting the sentence, 85% on contradicting it and 0% on saying nothing. Support is at or below 15%, so it rejected the sentence. Our rule-based check found every figure in the evidence, so only the judge doubts it. The figures can be right while the claim around them is not, or the judge can be strict about rounding."
+    },
+    {
+      "case": "CASE-0009",
+      "sentence": "**Who:** The inflows originated from 42 unrelated senders, and the outflows were directed to two beneficiaries, Akshay Sem and Rohan Dar.",
+      "evidence": [
+        "Distinct senders in the window: 42. (data: {\"metric\":\"fan_in_count\",\"value\":42})",
+        "₹5,76,626 went out; the top beneficiaries were Akshay Sem (₹4,44,568, 33 transfers), Rohan Dar (₹1,30,358, 10 transfers), together 100% of outflow. (data: {\"receivers\":[{\"ref\":\"CPY-420524\",\"amount\":444568.0,\"count\":33,\"name\":\"Akshay Sem\",\"type\":\"counterparty\"},{\"ref\":\"CPY-218735\",\"amount\":130358.0,\"count\":10,\"name\":\"Rohan Dar\",\"type\":\"counterparty\"},{\"ref\":\"CPY-153964\",\"amount\":750.0,\"count\":1,\"name\":\"BPCL\",\"type\":\"counterparty\"},{\"ref\":\"CPY-390062\",\"amount\":600.0,\"count\":1,\"name\":\"IOCL\",\"type\":\"counterparty\"},{\"ref\":\"CPY-894292\",\"amount\":350.0,\"count\":1,\"name\":\"Domino's Pizza Gurugram\",\"type\":\"counterparty\"}]})",
+        "Facts of the case itself, not an evidence item: the review window runs from 18 Oct 2026 to 01 Nov 2026; the account is XXXX9345; the risk score is 75 out of 100."
+      ],
+      "rule_based": "supported",
+      "rule_reason": "",
+      "agreement": "judge_only_flags",
+      "zone": "review",
+      "p_supports": 0.25,
+      "p_contradicts": 0.73,
+      "p_says_nothing": 0.02,
+      "same_subject": 0.88,
+      "confidence": 0.6,
+      "latency_ms": 281,
+      "why": "It put 25% on the evidence supporting the sentence, 73% on contradicting it and 2% on saying nothing. Support is between 15% and 85%, so it could not decide and sent it to review. Our rule-based check found every figure in the evidence, so only the judge doubts it. The figures can be right while the claim around them is not, or the judge can be strict about rounding."
+    },
+    {
+      "case": "CASE-0009",
+      "sentence": "**When:** The activity occurred between 18 October 2026 and 1 November 2026.",
+      "evidence": [
+        "Total credits in the window: ₹5,36,504. (data: {\"metric\":\"inflow_total\",\"value\":536503.78})",
+        "Total debits in the window: ₹5,76,626. (data: {\"metric\":\"outflow_total\",\"value\":576626.0})",
+        "Facts of the case itself, not an evidence item: the review window runs from 18 Oct 2026 to 01 Nov 2026; the account is XXXX9345; the risk score is 75 out of 100."
+      ],
+      "rule_based": "supported",
+      "rule_reason": "",
+      "agreement": "judge_only_flags",
+      "zone": "review",
+      "p_supports": 0.56,
+      "p_contradicts": 0.02,
+      "p_says_nothing": 0.42,
+      "same_subject": 0.9,
+      "confidence": 0.34,
+      "latency_ms": 281,
+      "why": "It put 56% on the evidence supporting the sentence, 2% on contradicting it and 42% on saying nothing. Support is between 15% and 85%, so it could not decide and sent it to review. It was only 34% confident in that answer. Our rule-based check found every figure in the evidence, so only the judge doubts it. The figures can be right while the claim around them is not, or the judge can be strict about rounding."
+    },
+    {
+      "case": "CASE-0009",
+      "sentence": "**How:** Funds were transferred out within minutes of receipt, using internal transfers to two beneficiaries, with no ATM or wallet load usage.",
+      "evidence": [
+        "Median minutes from a credit until an equal amount left the account: 39.2. (data: {\"metric\":\"median_exit_minutes\",\"value\":39.2})",
+        "Share of inflow sent out within 24 hours of arriving: 100%. (data: {\"metric\":\"pass_through_ratio\",\"value\":0.9981})",
+        "Share of outflow via ATM or wallet loads: 0%. (data: {\"metric\":\"cashout_share\",\"value\":0.0})",
+        "Facts of the case itself, not an evidence item: the review window runs from 18 Oct 2026 to 01 Nov 2026; the account is XXXX9345; the risk score is 75 out of 100."
+      ],
+      "rule_based": "not_checkable",
+      "rule_reason": "no number, date or id to check",
+      "agreement": "unchecked_flagged",
+      "zone": "review",
+      "p_supports": 0.81,
+      "p_contradicts": 0.06,
+      "p_says_nothing": 0.13,
+      "same_subject": 0.88,
+      "confidence": 0.72,
+      "latency_ms": 266,
+      "why": "It put 81% on the evidence supporting the sentence, 6% on contradicting it and 13% on saying nothing. Support is between 15% and 85%, so it could not decide and sent it to review. Our rule-based check cannot test this sentence (no number, date or id in it), so the judge is the only check on it. It doubts it."
+    },
+    {
+      "case": "CASE-0012",
+      "sentence": "The window credits equate to a monthly inflow of ₹4,32,334, which is 0.8 times the declared turnover.",
+      "evidence": [
+        "Window credits are equivalent to ₹4,32,334 a month, 0.8 times the declared turnover. (data: {\"monthly_equivalent\":432333.99,\"turnover_multiple\":0.75})",
+        "The 14‑day inflow of ₹201,755.86 corresponds to a monthly credit of ₹432,334, which is 0.75 times the declared monthly turnover of ₹577,000, matching the KYC profile. The account is 763 days old and has never been dormant, consistent with a current account held by a textile shop owner in Lucknow. (data: {\"plausibility\":\"high\",\"confidence\":0.8,\"mismatches\":[]})",
+        "Facts of the case itself, not an evidence item: the review window runs from 18 Oct 2026 to 01 Nov 2026; the account is XXXX9792; the risk score is 0 out of 100."
+      ],
+      "rule_based": "supported",
+      "rule_reason": "",
+      "agreement": "judge_only_flags",
+      "zone": "review",
+      "p_supports": 0.39,
+      "p_contradicts": 0.61,
+      "p_says_nothing": 0.0,
+      "same_subject": 0.95,
+      "confidence": 0.42,
+      "latency_ms": 297,
+      "why": "It put 39% on the evidence supporting the sentence, 61% on contradicting it and 0% on saying nothing. Support is between 15% and 85%, so it could not decide and sent it to review. It was only 42% confident in that answer. Our rule-based check found every figure in the evidence, so only the judge doubts it. The figures can be right while the claim around them is not, or the judge can be strict about rounding."
+    },
+    {
+      "case": "CASE-0012",
+      "sentence": "The account has been active for 763 days with no periods of dormancy.",
+      "evidence": [
+        "The account was 763 days old at the start of the window and had been inactive for 0 days before it. (data: {\"account_age_days\":763,\"dormancy_days\":0})",
+        "Facts of the case itself, not an evidence item: the review window runs from 18 Oct 2026 to 01 Nov 2026; the account is XXXX9792; the risk score is 0 out of 100."
+      ],
+      "rule_based": "supported",
+      "rule_reason": "",
+      "agreement": "judge_only_flags",
+      "zone": "review",
+      "p_supports": 0.84,
+      "p_contradicts": 0.12,
+      "p_says_nothing": 0.04,
+      "same_subject": 0.89,
+      "confidence": 0.76,
+      "latency_ms": 296,
+      "why": "It put 84% on the evidence supporting the sentence, 12% on contradicting it and 4% on saying nothing. Support is between 15% and 85%, so it could not decide and sent it to review. Our rule-based check found every figure in the evidence, so only the judge doubts it. The figures can be right while the claim around them is not, or the judge can be strict about rounding."
+    },
+    {
+      "case": "CASE-0028",
+      "sentence": "The account received ₹4,25,923 in credits and sent ₹4,31,411 in debits during the window, a net outflow of ₹5,488.",
+      "evidence": [
+        "Total credits in the window: ₹4,25,923. (data: {\"metric\":\"inflow_total\",\"value\":425922.61})",
+        "Total debits in the window: ₹4,31,411. (data: {\"metric\":\"outflow_total\",\"value\":431411.0})",
+        "Facts of the case itself, not an evidence item: the review window runs from 18 Oct 2026 to 01 Nov 2026; the account is XXXX0045; the risk score is 72 out of 100."
+      ],
+      "rule_based": "unsupported",
+      "rule_reason": "not in the cited evidence: ₹5,488",
+      "agreement": "both_flag",
+      "zone": "review",
+      "p_supports": 0.72,
+      "p_contradicts": 0.28,
+      "p_says_nothing": 0.0,
+      "same_subject": 0.97,
+      "confidence": 0.58,
+      "latency_ms": 281,
+      "why": "It put 72% on the evidence supporting the sentence, 28% on contradicting it and 0% on saying nothing. Support is between 15% and 85%, so it could not decide and sent it to review. It was only 58% confident in that answer. Our rule-based check also flagged it (not in the cited evidence: ₹5,488)."
+    },
+    {
+      "case": "CASE-0028",
+      "sentence": "All outflows were made via ATM cash or wallet loads, 100% of the outflow.",
+      "evidence": [
+        "100% of outflow left as ATM cash or wallet loads. (data: {\"cashout_share\":0.9953})",
+        "Facts of the case itself, not an evidence item: the review window runs from 18 Oct 2026 to 01 Nov 2026; the account is XXXX0045; the risk score is 72 out of 100."
+      ],
+      "rule_based": "supported",
+      "rule_reason": "",
+      "agreement": "judge_only_flags",
+      "zone": "review",
+      "p_supports": 0.68,
+      "p_contradicts": 0.32,
+      "p_says_nothing": 0.0,
+      "same_subject": 0.96,
+      "confidence": 0.52,
+      "latency_ms": 281,
+      "why": "It put 68% on the evidence supporting the sentence, 32% on contradicting it and 0% on saying nothing. Support is between 15% and 85%, so it could not decide and sent it to review. It was only 52% confident in that answer. Our rule-based check found every figure in the evidence, so only the judge doubts it. The figures can be right while the claim around them is not, or the judge can be strict about rounding."
+    },
+    {
+      "case": "CASE-0028",
+      "sentence": "**Who:** Account holder: Bhavani Chaudry, account number XXXX0045.",
+      "evidence": [
+        "KYC records the customer as Delivery partner in Mumbai, declared income ₹3,39,000 a year and declared turnover ₹36,700 a month; KYC status verified. (data: {\"occupation\":\"Delivery partner\",\"declared_income\":339000.0,\"declared_turnover\":36700.0,\"kyc_status\":\"verified\"})",
+        "Facts of the case itself, not an evidence item: the review window runs from 18 Oct 2026 to 01 Nov 2026; the account is XXXX0045; the risk score is 72 out of 100."
+      ],
+      "rule_based": "supported",
+      "rule_reason": "",
+      "agreement": "judge_only_flags",
+      "zone": "review",
+      "p_supports": 0.17,
+      "p_contradicts": 0.05,
+      "p_says_nothing": 0.78,
+      "same_subject": 0.73,
+      "confidence": 0.67,
+      "latency_ms": 282,
+      "why": "It put 17% on the evidence supporting the sentence, 5% on contradicting it and 78% on saying nothing. Support is between 15% and 85%, so it could not decide and sent it to review. Our rule-based check found every figure in the evidence, so only the judge doubts it. The figures can be right while the claim around them is not, or the judge can be strict about rounding."
+    },
+    {
+      "case": "CASE-0028",
+      "sentence": "**What:** The account received ₹4,25,923 in credits and sent ₹4,31,411 in debits during the 18‑Oct to 1‑Nov 2026 window.",
+      "evidence": [
+        "Total credits in the window: ₹4,25,923. (data: {\"metric\":\"inflow_total\",\"value\":425922.61})",
+        "Total debits in the window: ₹4,31,411. (data: {\"metric\":\"outflow_total\",\"value\":431411.0})",
+        "Facts of the case itself, not an evidence item: the review window runs from 18 Oct 2026 to 01 Nov 2026; the account is XXXX0045; the risk score is 72 out of 100."
+      ],
+      "rule_based": "unsupported",
+      "rule_reason": "not in the cited evidence: 18, 1, 2026",
+      "agreement": "rule_only_flags",
+      "zone": "backed",
+      "p_supports": 0.92,
+      "p_contradicts": 0.08,
+      "p_says_nothing": 0.0,
+      "same_subject": 0.98,
+      "confidence": 0.88,
+      "latency_ms": 266,
+      "why": "It put 92% on the evidence supporting the sentence, 8% on contradicting it and 0% on saying nothing. Support is at or above 85%, so it passed the sentence as backed. Our rule-based check flagged it (not in the cited evidence: 18, 1, 2026), but the judge backed it. A common cause is a figure the writer worked out itself, which no evidence item states."
+    },
+    {
+      "case": "CASE-0028",
+      "sentence": "**When:** The activity occurred between 18 October 2026 and 1 November 2026.",
+      "evidence": [
+        "Total credits in the window: ₹4,25,923. (data: {\"metric\":\"inflow_total\",\"value\":425922.61})",
+        "Total debits in the window: ₹4,31,411. (data: {\"metric\":\"outflow_total\",\"value\":431411.0})",
+        "Facts of the case itself, not an evidence item: the review window runs from 18 Oct 2026 to 01 Nov 2026; the account is XXXX0045; the risk score is 72 out of 100."
+      ],
+      "rule_based": "supported",
+      "rule_reason": "",
+      "agreement": "judge_only_flags",
+      "zone": "review",
+      "p_supports": 0.61,
+      "p_contradicts": 0.02,
+      "p_says_nothing": 0.37,
+      "same_subject": 0.91,
+      "confidence": 0.42,
+      "latency_ms": 312,
+      "why": "It put 61% on the evidence supporting the sentence, 2% on contradicting it and 37% on saying nothing. Support is between 15% and 85%, so it could not decide and sent it to review. It was only 42% confident in that answer. Our rule-based check found every figure in the evidence, so only the judge doubts it. The figures can be right while the claim around them is not, or the judge can be strict about rounding."
+    },
+    {
+      "case": "CASE-0028",
+      "sentence": "**Where:** The account is held at the Mumbai branch of the bank.",
+      "evidence": [
+        "KYC records the customer as Delivery partner in Mumbai, declared income ₹3,39,000 a year and declared turnover ₹36,700 a month; KYC status verified. (data: {\"occupation\":\"Delivery partner\",\"declared_income\":339000.0,\"declared_turnover\":36700.0,\"kyc_status\":\"verified\"})",
+        "Facts of the case itself, not an evidence item: the review window runs from 18 Oct 2026 to 01 Nov 2026; the account is XXXX0045; the risk score is 72 out of 100."
+      ],
+      "rule_based": "not_checkable",
+      "rule_reason": "no number, date or id to check",
+      "agreement": "unchecked_flagged",
+      "zone": "review",
+      "p_supports": 0.38,
+      "p_contradicts": 0.01,
+      "p_says_nothing": 0.61,
+      "same_subject": 0.63,
+      "confidence": 0.42,
+      "latency_ms": 281,
+      "why": "It put 38% on the evidence supporting the sentence, 1% on contradicting it and 61% on saying nothing. Support is between 15% and 85%, so it could not decide and sent it to review. It was only 42% confident in that answer. Our rule-based check cannot test this sentence (no number, date or id in it), so the judge is the only check on it. It doubts it."
+    },
+    {
+      "case": "CASE-0028",
+      "sentence": "**Amounts:** Total credits: ₹4,25,923. Total debits: ₹4,31,411. Net outflow: ₹5,488.",
+      "evidence": [
+        "Total credits in the window: ₹4,25,923. (data: {\"metric\":\"inflow_total\",\"value\":425922.61})",
+        "Total debits in the window: ₹4,31,411. (data: {\"metric\":\"outflow_total\",\"value\":431411.0})",
+        "Facts of the case itself, not an evidence item: the review window runs from 18 Oct 2026 to 01 Nov 2026; the account is XXXX0045; the risk score is 72 out of 100."
+      ],
+      "rule_based": "unsupported",
+      "rule_reason": "not in the cited evidence: ₹5,488",
+      "agreement": "both_flag",
+      "zone": "review",
+      "p_supports": 0.69,
+      "p_contradicts": 0.31,
+      "p_says_nothing": 0.0,
+      "same_subject": 0.97,
+      "confidence": 0.53,
+      "latency_ms": 281,
+      "why": "It put 69% on the evidence supporting the sentence, 31% on contradicting it and 0% on saying nothing. Support is between 15% and 85%, so it could not decide and sent it to review. It was only 53% confident in that answer. Our rule-based check also flagged it (not in the cited evidence: ₹5,488)."
+    },
+    {
+      "case": "CASE-0040",
+      "sentence": "The account received a total of ₹1,70,827 in credits during the window, while ₹2,23,578 was debited, indicating a net outflow of ₹52,751.",
+      "evidence": [
+        "Total credits in the window: ₹1,70,827. (data: {\"metric\":\"inflow_total\",\"value\":170827.0})",
+        "Total debits in the window: ₹2,23,578. (data: {\"metric\":\"outflow_total\",\"value\":223578.0})",
+        "Facts of the case itself, not an evidence item: the review window runs from 18 Oct 2026 to 01 Nov 2026; the account is XXXX5602; the risk score is 55 out of 100."
+      ],
+      "rule_based": "unsupported",
+      "rule_reason": "not in the cited evidence: ₹52,751",
+      "agreement": "rule_only_flags",
+      "zone": "backed",
+      "p_supports": 0.99,
+      "p_contradicts": 0.01,
+      "p_says_nothing": 0.0,
+      "same_subject": 0.98,
+      "confidence": 0.98,
+      "latency_ms": 297,
+      "why": "It put 99% on the evidence supporting the sentence, 1% on contradicting it and 0% on saying nothing. Support is at or above 85%, so it passed the sentence as backed. Our rule-based check flagged it (not in the cited evidence: ₹52,751), but the judge backed it. A common cause is a figure the writer worked out itself, which no evidence item states."
+    },
+    {
+      "case": "CASE-0040",
+      "sentence": "The account’s declared monthly turnover is ₹21,102, yet the monthly-equivalent credits are ₹3,66,058, a ratio of 17.35.",
+      "evidence": [
+        "Monthly-equivalent credits divided by declared monthly turnover: 17.35. (data: {\"metric\":\"turnover_multiple\",\"value\":17.35})",
+        "Window credits are equivalent to ₹3,66,058 a month, 17.4 times the declared turnover. (data: {\"monthly_equivalent\":366057.86,\"turnover_multiple\":17.35})",
+        "Facts of the case itself, not an evidence item: the review window runs from 18 Oct 2026 to 01 Nov 2026; the account is XXXX5602; the risk score is 55 out of 100."
+      ],
+      "rule_based": "unsupported",
+      "rule_reason": "not in the cited evidence: ₹21,102",
+      "agreement": "rule_only_flags",
+      "zone": "backed",
+      "p_supports": 0.94,
+      "p_contradicts": 0.05,
+      "p_says_nothing": 0.01,
+      "same_subject": 0.96,
+      "confidence": 0.91,
+      "latency_ms": 281,
+      "why": "It put 94% on the evidence supporting the sentence, 5% on contradicting it and 1% on saying nothing. Support is at or above 85%, so it passed the sentence as backed. Our rule-based check flagged it (not in the cited evidence: ₹21,102), but the judge backed it. A common cause is a figure the writer worked out itself, which no evidence item states."
+    }
+  ]
+}
