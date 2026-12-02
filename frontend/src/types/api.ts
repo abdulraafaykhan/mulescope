@@ -732,11 +732,28 @@ export interface JudgeCounts {
   both_wrong: number;
 }
 
-export interface JudgeVerdict {
-  zone: JudgeZone;
+/** The five numbers a judge gave for one sentence. All null when it gave none. */
+export interface JudgeScores {
   p_supports: number | null;
+  p_contradicts: number | null;
+  p_says_nothing: number | null;
+  same_subject: number | null;
+  confidence: number | null;
+}
+
+export interface JudgeVerdict extends JudgeScores {
+  zone: JudgeZone;
   right: boolean | null;
   why: string | null;
+}
+
+/** One question every judge is asked about every sentence, as sent to the service. */
+export interface JudgeQuestion {
+  key: string;
+  type: "choice" | "noul";
+  instructions: string;
+  /** The answers of a choice, each with what it means. Empty for a yes/no. */
+  options: { key: string; meaning: string }[];
 }
 
 /** One calibration sentence with the evidence given, what we did to it and each judge's verdict by provider. */
@@ -756,6 +773,7 @@ export interface JudgeSentence {
 
 export interface JudgeCalibration {
   targets: { catch_rate_min: number; false_alarm_max: number };
+  questions: JudgeQuestion[];
   providers: JudgeSummary[];
   comparison: {
     names: string[];
@@ -765,6 +783,20 @@ export interface JudgeCalibration {
     differ: JudgeSentence[];
     both_wrong: JudgeSentence[];
   } | null;
+  note: string | null;
+}
+
+/** Every calibration sentence with both judges' scores; empty rows come with a note saying why. */
+export interface JudgeSentences {
+  names: string[];
+  rows: JudgeSentence[];
+  note: string | null;
+}
+
+/** Every calibration sentence with both judges' scores; empty rows come with a note saying why. */
+export interface JudgeSentences {
+  names: string[];
+  rows: JudgeSentence[];
   note: string | null;
 }
 
@@ -788,9 +820,8 @@ export interface JudgeRunSummary {
   fingerprint: string;
 }
 
-export interface JudgeRunVerdict {
+export interface JudgeRunVerdict extends JudgeScores {
   zone: JudgeZone;
-  p_supports: number | null;
   agreement: string | null;
   why: string | null;
   /** False when the judge's file holds nothing for this sentence, which means it backed it. */

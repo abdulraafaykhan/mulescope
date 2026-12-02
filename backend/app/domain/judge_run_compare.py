@@ -10,7 +10,7 @@ from __future__ import annotations
 from collections.abc import Mapping, Sequence
 from typing import Any, Final
 
-from backend.app.domain.judge_compare import ZONE_BACKED
+from backend.app.domain.judge_compare import ZONE_BACKED, scores_of
 
 Record = Mapping[str, Any]
 
@@ -71,10 +71,10 @@ def overlap(first: Sequence[Record], second: Sequence[Record], sentences: int) -
 
 def _verdict(item: Record | None) -> dict[str, Any]:
     if item is None:
-        return {"zone": ZONE_BACKED, "p_supports": None, "agreement": None, "why": None, "recorded": False}
+        return {"zone": ZONE_BACKED, **scores_of(None), "agreement": None, "why": None, "recorded": False}
     return {
         "zone": item["zone"],
-        "p_supports": item["p_supports"],
+        **scores_of(item),
         "agreement": item["agreement"],
         "why": item["why"],
         "recorded": True,

@@ -1,7 +1,8 @@
 """Build the request the judge sees for one sentence. Pure, no network.
 
 The state is the evidence and the claim; the questions are narrow and each asks one
-thing. Two questions are asked in one request:
+thing. They are defined in ``backend/app/domain/judge_questions.py``, so the Judge page can show
+the same words that are sent. Two questions are asked in one request:
 
 * ``relation`` (a choice): does the evidence support the claim, contradict it, or say
   nothing about it?
@@ -18,33 +19,8 @@ import json
 from collections.abc import Mapping, Sequence
 from typing import Any
 
+from backend.app.domain.judge_questions import QUESTIONS
 from evals.claim_facts import CITATION
-
-RELATION = "relation"
-SAME_SUBJECT = "same_subject"
-SUPPORTS = "supports"
-CONTRADICTS = "contradicts"
-SAYS_NOTHING = "says_nothing"
-
-RELATION_QUESTION: dict[str, Any] = {
-    "type": "choice",
-    "instructions": "How does the evidence relate to the claim?",
-    "criteria": {
-        SUPPORTS: (
-            "The evidence states the claim, or clearly implies it, including by simple "
-            "arithmetic on figures it gives."
-        ),
-        CONTRADICTS: (
-            "The evidence states something that conflicts with the claim, "
-            "such as a different figure."
-        ),
-        SAYS_NOTHING: "The evidence does not address the claim.",
-    },
-}
-SAME_SUBJECT_QUESTION: dict[str, Any] = {
-    "type": "noul",
-    "instructions": "The evidence is about the same thing the claim is about.",
-}
 
 
 def strip_citations(sentence: str) -> str:
@@ -93,5 +69,5 @@ def build_request(
     return {
         "state": build_state(claim, evidence, evidence_chars, data_chars),
         "model": model,
-        "questions": {RELATION: RELATION_QUESTION, SAME_SUBJECT: SAME_SUBJECT_QUESTION},
+        "questions": QUESTIONS,
     }

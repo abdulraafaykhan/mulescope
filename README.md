@@ -269,9 +269,11 @@ That second test is `uv run judge-run --run EVAL-0010 --judge typesafe --judge c
 
 A judge returns probabilities, not reasons. The explanation shown for each verdict is written by my own code from those numbers and from what I did to the sentence, and the page says so.
 
-The **AI judge** page in Evaluation shows all of this. It explains how the judges were tested, shows each judge against its marks, compares them measure by measure, lists the sentences where they differ with the evidence and each judge's explanation, and then shows the real run. It reads the saved files, so opening it costs no AI quota and the API never holds a judge key.
+Both judges are asked the same two questions about every sentence, word for word. The first asks how the evidence relates to the sentence: it supports it, contradicts it, or says nothing about it. The second asks whether the evidence is about the same thing as the sentence. I wrote no scoring rubric of my own, and the judge never sees my label for the sentence. Each judge returns five numbers per sentence: the chance of supports, contradicts and says nothing, the chance of the same subject, and its own confidence. Only the chance of supports decides the verdict.
 
-![AI judge page with the test explained, each judge against its marks and the measure by measure comparison](docs/images/evaluation-judge.png)
+The **AI judge** page in Evaluation shows all of this. It explains how the judges were tested, prints the two questions from the same definition the request is built from, shows each judge against its marks, compares them measure by measure, and lists the sentences where they differ with the evidence, all five scores and each judge's explanation. A button loads every one of the 100 tested sentences, which can be filtered by kind or to the ones a judge got wrong. The page then shows the real run. It reads the saved files, so opening it costs no AI quota and the API never holds a judge key.
+
+![AI judge page with the test explained, the two questions, each judge against its marks and the measure by measure comparison](docs/images/evaluation-judge.png)
 
 The judge is optional. `JEV_API_KEY` in `.env` is the TypeSafe key, and `CODIV_API_KEY` is the optional second one used for the comparison. Without a key, nothing else changes. Only synthetic case text is sent.
 

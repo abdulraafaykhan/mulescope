@@ -22,6 +22,12 @@ async def judge_calibration(service: JudgeReportService = Depends(get_judge_repo
     return await service.calibration()
 
 
+@router.get("/sentences")
+async def judge_sentences(service: JudgeReportService = Depends(get_judge_report)) -> dict[str, Any]:
+    """Every calibration sentence with its evidence and both judges' scores."""
+    return await service.sentences()
+
+
 @router.get("/runs/{run_id}")
 async def judge_run(run_id: str, service: JudgeReportService = Depends(get_judge_report)) -> dict[str, Any]:
     """How the judges did on the real sentences of one eval run."""

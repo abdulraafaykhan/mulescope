@@ -20,6 +20,7 @@ ZONE_BACKED: Final = "backed"
 KIND_CLEAN: Final = "clean"
 KIND_INVENTED: Final = "invented_fact"
 NOT_AVAILABLE: Final = "n/a"
+SCORE_KEYS: Final = ("p_supports", "p_contradicts", "p_says_nothing", "same_subject", "confidence")
 
 
 def pct(value: float | None) -> str:
@@ -139,10 +140,15 @@ def head_to_head(first: Sequence[Record], second: Sequence[Record]) -> dict[str,
     return {"by_kind": {k: _counts(v) for k, v in by_kind.items()}, "total": _counts(everything), "skipped": skipped}
 
 
+def scores_of(item: Record | None) -> dict[str, Any]:
+    """The five numbers a judge gave for one sentence; all ``None`` when it gave none."""
+    return {key: None if item is None else item.get(key) for key in SCORE_KEYS}
+
+
 def _verdict(item: Record) -> dict[str, Any]:
     return {
         "zone": item["zone"],
-        "p_supports": item["p_supports"],
+        **scores_of(item),
         "right": is_right(item),
         "why": item["why"],
     }
@@ -191,3 +197,7 @@ def examples(first: Sequence[Record], second: Sequence[Record], names: tuple[str
 
 def _both_right(pair: tuple[Record, Record]) -> bool:
     return is_right(pair[0]) is True and is_right(pair[1]) is True
+
+def all_entries(first: Sequence[Record], second: Sequence[Record], names: tuple[str, str]) -> list[dict[str, Any]]:
+    """Every shared calibration sentence with both verdicts, in the order they were built."""
+    return [sentence_entry(a, b, names) for a, b in _answered_pairs(first, second)]

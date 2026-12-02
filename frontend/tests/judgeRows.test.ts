@@ -4,8 +4,8 @@
  */
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { headToHeadRows, kindRows, labelOf, leaderText } from "../src/features/evaluation/judgeRows.ts";
-import type { JudgeCounts, JudgeReading, JudgeSummary } from "../src/types/api.ts";
+import { filterSentences, headToHeadRows, kindRows, labelOf, leaderText } from "../src/features/evaluation/judgeRows.ts";
+import type { JudgeCounts, JudgeReading, JudgeSentence, JudgeSummary } from "../src/types/api.ts";
 
 const counts = (both_right: number): JudgeCounts => ({ both_right, only_first: 0, only_second: 0, both_wrong: 0 });
 const names = [
@@ -36,6 +36,17 @@ test("a measure that cannot rank the judges says so instead of calling it a tie"
 
 test("an unknown provider falls back to its key", () => {
   assert.equal(labelOf("gamma", names), "gamma");
+});
+
+const sentence = (item: string, kind: JudgeSentence["kind"], right: boolean[]): JudgeSentence =>
+  ({ item, kind, verdicts: Object.fromEntries(right.map((r, i) => [`j${i}`, { right: r }])) }) as unknown as JudgeSentence;
+
+test("the sentence filter narrows by kind and by a judge being wrong", () => {
+  const rows = [sentence("a", "clean", [true, true]), sentence("b", "clean", [true, false]), sentence("c", "number_changed", [false, false])];
+  assert.deepEqual(filterSentences(rows, "all", false).map((r) => r.item), ["a", "b", "c"]);
+  assert.deepEqual(filterSentences(rows, "clean", false).map((r) => r.item), ["a", "b"]);
+  assert.deepEqual(filterSentences(rows, "all", true).map((r) => r.item), ["b", "c"]);
+  assert.deepEqual(filterSentences(rows, "clean", true).map((r) => r.item), ["b"]);
 });
 
 test("kind rows keep one tally per judge in the order of the judges", () => {

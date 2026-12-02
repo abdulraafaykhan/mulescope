@@ -63,7 +63,7 @@ function SentenceRow({ sentence, providers }: { sentence: JudgeRunSentence; prov
       <EvidenceList title="Evidence the judge was given" items={sentence.evidence} />
       <div className="grid gap-2 md:grid-cols-2">
         {Object.entries(sentence.verdicts).map(([provider, v]) => (
-          <VerdictBox key={provider} label={labelOf(provider, providers)} zone={v.zone} support={v.p_supports} why={v.why} noWhy={BACKED_NOTE} />
+          <VerdictBox key={provider} label={labelOf(provider, providers)} zone={v.zone} scores={v} why={v.why} noWhy={BACKED_NOTE} />
         ))}
       </div>
     </li>

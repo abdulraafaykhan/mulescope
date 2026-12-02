@@ -26,11 +26,12 @@ export function EvidenceList({ title, items }: { title: string; items: string[] 
 
 const NO_WHY = "No explanation was saved for this sentence.";
 
-function SentenceCard({ sentence, summaries }: { sentence: JudgeSentence; summaries: JudgeSummary[] }) {
+/** Everything about one calibration sentence: what we did to it, its evidence, the right answer and each verdict. */
+export function SentenceBody({ sentence, summaries }: { sentence: JudgeSentence; summaries: JudgeSummary[] }) {
   const changed = sentence.original_claim !== sentence.claim;
   const swapped = sentence.evidence.join("\n") !== sentence.original_evidence.join("\n");
   return (
-    <li className="space-y-2.5 px-3 py-3">
+    <div className="space-y-2.5">
       <div className="flex flex-wrap items-center gap-2 text-xs">
         <Chip color="var(--c-accent)">{KIND_META[sentence.kind].label}</Chip>
         <Link to={`/cases/${sentence.case}`} className="num text-accent hover:underline">{sentence.case}</Link>
@@ -46,9 +47,17 @@ function SentenceCard({ sentence, summaries }: { sentence: JudgeSentence; summar
       </div>
       <div className="grid gap-2 md:grid-cols-2">
         {Object.entries(sentence.verdicts).map(([provider, v]) => (
-          <VerdictBox key={provider} label={labelOf(provider, summaries)} zone={v.zone} support={v.p_supports} right={v.right} why={v.why} noWhy={NO_WHY} />
+          <VerdictBox key={provider} label={labelOf(provider, summaries)} zone={v.zone} scores={v} right={v.right} why={v.why} noWhy={NO_WHY} />
         ))}
       </div>
+    </div>
+  );
+}
+
+function SentenceCard({ sentence, summaries }: { sentence: JudgeSentence; summaries: JudgeSummary[] }) {
+  return (
+    <li className="px-3 py-3">
+      <SentenceBody sentence={sentence} summaries={summaries} />
     </li>
   );
 }

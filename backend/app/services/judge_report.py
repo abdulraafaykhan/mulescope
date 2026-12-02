@@ -18,6 +18,7 @@ from typing import Any, Final
 from backend.app.core.errors import NotFound
 from backend.app.domain import judge_compare as cal
 from backend.app.domain import judge_run_compare as real
+from backend.app.domain.judge_questions import describe_questions
 from backend.app.domain.judge_readings import ReadingMarks, calibration_readings, run_readings
 
 CALIBRATION_FILE: Final = "judge_calibration_{provider}.json"
@@ -54,14 +55,20 @@ class JudgeReportService:
         """The calibration results of every judge that has a file, and their comparison.
 
         Returns:
-            ``targets`` (the trust marks), ``providers`` (numbers of each judge),
-            ``comparison`` (``None`` unless exactly two judges share the same sentences) and
+            ``targets`` (the trust marks), ``questions`` (what every judge was asked),
+            ``providers`` (numbers of each judge), ``comparison`` (``None`` unless exactly two judges share the same sentences) and
             ``note`` (why there is no comparison, or ``None``).
         """
         files = await self._read_all(CALIBRATION_FILE)
         marks = {"catch_rate_min": self._marks.catch_rate_min, "false_alarm_max": self._marks.false_alarm_max}
         summaries = [cal.summarise(f, marks) for f in files]
-        result: dict[str, Any] = {"targets": marks, "providers": summaries, "comparison": None, "note": None}
+        result: dict[str, Any] = {
+            "targets": marks,
+            "questions": describe_questions(),
+            "providers": summaries,
+            "comparison": None,
+            "note": None,
+        }
         match files:
             case [first, second] if first["fingerprint"] == second["fingerprint"]:
                 names = (first["provider"], second["provider"])
@@ -77,6 +84,27 @@ class JudgeReportService:
             case _:
                 result["note"] = ONLY_CALIBRATED
         return result
+
+    async def sentences(self) -> dict[str, Any]:
+        """Every calibration sentence with the evidence and both judges' scores.
+
+        Kept apart from ``calibration`` because it is the biggest payload and only read on
+        request.
+
+        Returns:
+            ``names`` (the two judges) and ``rows`` (empty with a ``note`` unless exactly two
+            judges were marked on the same sentences).
+        """
+        files = await self._read_all(CALIBRATION_FILE)
+        match files:
+            case [first, second] if first["fingerprint"] == second["fingerprint"]:
+                names = (first["provider"], second["provider"])
+                rows = cal.all_entries(first["items"], second["items"], names)
+                return {"names": list(names), "rows": rows, "note": None}
+            case [_, _]:
+                return {"names": [], "rows": [], "note": NOT_SAME_SET}
+            case _:
+                return {"names": [], "rows": [], "note": ONLY_CALIBRATED}
 
     async def run(self, run_id: str) -> dict[str, Any]:
         """The judges' results on the real sentences of one eval run.

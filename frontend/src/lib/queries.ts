@@ -17,6 +17,7 @@ import type {
   EvalRunDetail,
   JudgeCalibration,
   JudgeRunReport,
+  JudgeSentences,
   Evidence,
   Flow,
   ObservabilityPeriod,
@@ -48,6 +49,7 @@ export const keys = {
   evalRuns: ["evals"] as const,
   evalRun: (id: string) => ["evals", id] as const,
   judge: ["evals", "judge"] as const,
+  judgeSentences: ["evals", "judge", "sentences"] as const,
   judgeRun: (id: string) => ["evals", "judge", id] as const,
   obsSummary: (period: ObservabilityPeriod) => ["observability", "summary", period] as const,
   obsRuns: (period: ObservabilityPeriod) => ["observability", "runs", period] as const,
@@ -158,6 +160,11 @@ const JUDGE_STALE_MS = 60_000;
 
 export function useJudgeCalibration() {
   return useQuery({ queryKey: keys.judge, queryFn: () => api.get<JudgeCalibration>("/evals/judge"), staleTime: JUDGE_STALE_MS });
+}
+
+/** Loaded only when `enabled`: it is the biggest judge payload (every tested sentence). */
+export function useJudgeSentences(enabled: boolean) {
+  return useQuery({ queryKey: keys.judgeSentences, queryFn: () => api.get<JudgeSentences>("/evals/judge/sentences"), staleTime: JUDGE_STALE_MS, enabled });
 }
 
 export function useJudgeRun(runId: string) {

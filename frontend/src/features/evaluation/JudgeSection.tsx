@@ -8,8 +8,10 @@
 import { Empty, ErrorState, Panel, SkeletonRows } from "../../components/ui/primitives";
 import { useJudgeCalibration } from "../../lib/queries";
 import type { JudgeCalibration } from "../../types/api";
+import { JudgeAllSentences } from "./JudgeAllSentences";
 import { JudgeCompare } from "./JudgeCompare";
 import { JudgeIntro } from "./JudgeIntro";
+import { JudgeQuestions } from "./JudgeQuestions";
 import { JudgeRealRun } from "./JudgeRealRun";
 import { JudgeResults } from "./JudgeResults";
 import { SentenceList } from "./JudgeSentences";
@@ -20,6 +22,7 @@ function Body({ data }: { data: JudgeCalibration }) {
   return (
     <>
       <JudgeIntro data={data} />
+      <JudgeQuestions questions={data.questions} />
       <h2 className="text-base font-semibold">Results per judge</h2>
       <JudgeResults data={data} />
       <h2 className="text-base font-semibold">Which did better</h2>
@@ -50,6 +53,7 @@ function Body({ data }: { data: JudgeCalibration }) {
           />
         </>
       )}
+      <JudgeAllSentences summaries={data.providers} />
     </>
   );
 }

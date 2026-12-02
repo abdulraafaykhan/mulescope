@@ -20,15 +20,15 @@ from typing import Any
 import httpx
 
 from backend.app.core.evals_config import JudgeConfig
-from evals.judge_port import JudgeUnavailable, SupportJudgement, zone_of
-from evals.judge_questions import (
+from backend.app.domain.judge_questions import (
     CONTRADICTS,
     RELATION,
     SAME_SUBJECT,
     SAYS_NOTHING,
     SUPPORTS,
-    build_request,
 )
+from evals.judge_port import JudgeUnavailable, SupportJudgement, zone_of
+from evals.judge_questions import build_request
 
 SECONDS_PER_MINUTE = 60.0
 MS_PER_SECOND = 1000

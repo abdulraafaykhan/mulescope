@@ -9,8 +9,10 @@ from typing import Any
 import pytest
 
 from backend.app.core.errors import NotFound
+from backend.app.domain.judge_questions import describe_questions
 from backend.app.domain.judge_readings import ReadingMarks
 from backend.app.services.judge_report import JudgeReportService
+from evals.judge_questions import build_request
 
 pytestmark = pytest.mark.unit
 
@@ -27,7 +29,8 @@ def _item(item_id: str, kind: str, zone: str) -> dict[str, Any]:
     return {
         "item": item_id, "case": "CASE-0001", "kind": kind, "expected_backed": kind == "clean",
         "claim": f"claim {item_id}", "evidence": ["e"], "what_we_did": "w", "original_claim": "o",
-        "original_evidence": ["oe"], "rule_based": "supported", "zone": zone, "p_supports": 0.5, "why": f"why {zone}",
+        "original_evidence": ["oe"], "rule_based": "supported", "zone": zone, "p_supports": 0.5, "p_contradicts": 0.3,
+        "p_says_nothing": 0.2, "same_subject": 0.9, "confidence": 0.7, "why": f"why {zone}",
     }
 
 
@@ -135,3 +138,36 @@ async def test_run_overlap_and_differences(tmp_path: Path) -> None:
 async def test_run_id_cannot_leave_the_folder(tmp_path: Path, run_id: str) -> None:
     with pytest.raises(NotFound):
         await _service(tmp_path).run(run_id)
+
+
+async def test_every_verdict_carries_all_five_scores(tmp_path: Path) -> None:
+    _write(tmp_path, "judge_calibration_alpha.json", _calibration("alpha", ["backed", "review", "review"], SPEED_FAST))
+    _write(tmp_path, "judge_calibration_beta.json", _calibration("beta", ["backed", "review", "review"], SPEED_FAST))
+    entry = (await _service(tmp_path).sentences())["rows"][0]
+    for verdict in entry["verdicts"].values():
+        assert (verdict["p_supports"], verdict["p_contradicts"], verdict["p_says_nothing"]) == (0.5, 0.3, 0.2)
+        assert (verdict["same_subject"], verdict["confidence"]) == (0.9, 0.7)
+
+
+async def test_sentences_lists_every_shared_sentence(tmp_path: Path) -> None:
+    _write(tmp_path, "judge_calibration_alpha.json", _calibration("alpha", ["backed", "review", "review"], SPEED_FAST))
+    _write(tmp_path, "judge_calibration_beta.json", _calibration("beta", ["backed", "review", "review"], SPEED_FAST))
+    result = await _service(tmp_path).sentences()
+    assert [r["item"] for r in result["rows"]] == [i for i, _, _ in SENTENCES]
+    assert result["names"] == PROVIDERS
+
+
+async def test_sentences_are_withheld_when_the_sets_differ(tmp_path: Path) -> None:
+    _write(tmp_path, "judge_calibration_alpha.json", _calibration("alpha", ["backed", "review", "review"], SPEED_FAST, "one"))
+    _write(tmp_path, "judge_calibration_beta.json", _calibration("beta", ["backed", "review", "review"], SPEED_FAST, "two"))
+    result = await _service(tmp_path).sentences()
+    assert result["rows"] == [] and result["note"]
+
+
+def test_questions_shown_are_the_questions_sent() -> None:
+    sent = build_request("claim", [], "model", 100, 100)["questions"]
+    shown = {q["key"]: q for q in describe_questions()}
+    assert set(shown) == set(sent)
+    for key, question in sent.items():
+        assert shown[key]["instructions"] == question["instructions"]
+        assert {o["key"]: o["meaning"] for o in shown[key]["options"]} == question.get("criteria", {})
