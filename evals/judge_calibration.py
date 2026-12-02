@@ -1,14 +1,14 @@
 """Can the judge be trusted? Test it on sentences whose right answer we know.
 
-``uv run judge-calibrate`` (or ``python -m evals.judge_calibration``) takes real reports
-from a finished eval run (read-only), builds the clean and damaged set in
-``evals/judge_damage.py``, asks the judge about every sentence, and scores it:
+``uv run judge-calibrate --judge typesafe`` (or ``codiv``) takes real reports from a finished
+eval run (read-only), builds the clean and damaged set in ``evals/judge_damage.py``, asks the
+judge about every sentence, marks it in ``evals/judge_scoring.py`` and saves the result as
+``evals/fixtures/judge_calibration_<judge>.json``.
 
-* catch rate: of the damaged sentences, how many it flagged (not backed or review);
-* false alarm rate: of the clean sentences, how many it flagged;
-* the same two numbers for the rule-based check, for comparison.
+Both judges are marked on the same sentences (same source run, same seed), so their results
+can be compared side by side; the ``fingerprint`` in each file proves it.
 
-The judge is only used for measuring after it passes these marks (``judge.targets`` in
+The judge is only used for measuring after it passes the marks (``judge.targets`` in
 ``config/evals.yaml``). Nothing here writes to the database.
 """
 
@@ -18,14 +18,13 @@ import argparse
 import asyncio
 import json
 import sys
-from collections.abc import Sequence
-from dataclasses import dataclass
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
 from pymongo import AsyncMongoClient
 
-from backend.app.core.evals_config import JudgeConfig, load_evals_config
+from backend.app.core.evals_config import load_evals_config
 from backend.app.core.logging import configure_logging
 from backend.app.core.settings import PROJECT_ROOT, EvalsSettings
 from backend.app.repositories.mongo.investigation_repos import (
@@ -33,115 +32,13 @@ from backend.app.repositories.mongo.investigation_repos import (
     MongoEvidenceRepository,
     MongoReportRepository,
 )
-from evals.judge_damage import (
-    CalibrationItem,
-    CaseMaterial,
-    Kind,
-    build_items,
-    rule_based_supported,
-)
+from evals.judge_damage import CaseMaterial, Kind, build_items
 from evals.judge_jev import JevSupportJudge
-from evals.judge_port import JudgeUnavailable, SupportJudge, SupportJudgement, Zone
+from evals.judge_scoring import judge_items, score_judge
 
-RESULT_FILE = PROJECT_ROOT / "evals" / "fixtures" / "judge_calibration.json"
-EXAMPLES_MAX = 5
-CLAIM_PREVIEW_CHARS = 160
-DAMAGED_KINDS = (Kind.NUMBER_CHANGED, Kind.WRONG_EVIDENCE, Kind.INVENTED_FACT)
-
-
-@dataclass(frozen=True)
-class Outcome:
-    """One item with what the judge said (``None`` when it was unavailable)."""
-
-    item: CalibrationItem
-    judgement: SupportJudgement | None
-
-
-async def judge_items(judge: SupportJudge, items: Sequence[CalibrationItem]) -> list[Outcome]:
-    """Ask the judge about every item. An unavailable judge gives ``None``, not an error."""
-
-    async def one(item: CalibrationItem) -> Outcome:
-        try:
-            return Outcome(item, await judge.judge(item.claim, item.evidence))
-        except JudgeUnavailable:
-            return Outcome(item, None)
-
-    return list(await asyncio.gather(*(one(i) for i in items)))
-
-
-def _share(part: int, whole: int) -> float | None:
-    return part / whole if whole else None
-
-
-def _flagged(o: Outcome) -> bool:
-    return o.judgement is not None and o.judgement.zone is not Zone.BACKED
-
-
-def _tally(outcomes: Sequence[Outcome]) -> dict[str, Any]:
-    answered = [o for o in outcomes if o.judgement is not None]
-    flagged = sum(1 for o in answered if _flagged(o))
-    hard = sum(1 for o in answered if o.judgement and o.judgement.zone is Zone.NOT_BACKED)
-    return {
-        "items": len(outcomes),
-        "answered": len(answered),
-        "unavailable": len(outcomes) - len(answered),
-        "flagged": flagged,
-        "not_backed": hard,
-        "review": flagged - hard,
-        "flag_rate": _share(flagged, len(answered)),
-    }
-
-
-def _example(o: Outcome) -> dict[str, Any]:
-    j = o.judgement
-    return {
-        "item": o.item.item_id,
-        "kind": o.item.kind.value,
-        "claim": o.item.claim[:CLAIM_PREVIEW_CHARS],
-        "p_supports": None if j is None else round(j.p_supports, 4),
-        "zone": None if j is None else j.zone.value,
-    }
-
-
-def score_judge(
-    outcomes: Sequence[Outcome], judge_cfg: JudgeConfig, epsilon: float
-) -> dict[str, Any]:
-    """Score the judge and compare it with the rule-based check.
-
-    Args:
-        outcomes: Every calibration item with the judge's answer.
-        judge_cfg: Supplies the trust marks.
-        epsilon: Number slack of the rule-based check.
-
-    Returns:
-        Per-kind tallies, the headline ``catch_rate`` and ``false_alarm_rate``, whether each
-        passes its mark, the rule-based catch rate per kind, and a few example misses.
-    """
-    clean = [o for o in outcomes if o.item.kind is Kind.CLEAN]
-    damaged = [o for o in outcomes if o.item.kind is not Kind.CLEAN]
-    per_kind = {k.value: _tally([o for o in outcomes if o.item.kind is k]) for k in Kind}
-    damaged_tally, clean_tally = _tally(damaged), _tally(clean)
-    rule_catch: dict[str, float | None] = {}
-    for kind in DAMAGED_KINDS:
-        group = [o for o in damaged if o.item.kind is kind]
-        caught = sum(
-            1
-            for o in group
-            if rule_based_supported(o.item.claim, o.item.evidence, epsilon) is False
-        )
-        rule_catch[kind.value] = _share(caught, len(group))
-    catch, false_alarm = damaged_tally["flag_rate"], clean_tally["flag_rate"]
-    marks = judge_cfg.targets
-    return {
-        "per_kind": per_kind,
-        "catch_rate": catch,
-        "false_alarm_rate": false_alarm,
-        "catch_passes": catch is not None and catch >= marks.catch_rate_min,
-        "false_alarm_passes": false_alarm is not None and false_alarm <= marks.false_alarm_max,
-        "rule_based_catch_rate": rule_catch,
-        "missed": [_example(o) for o in damaged if o.judgement and not _flagged(o)][:EXAMPLES_MAX],
-        "false_alarms": [_example(o) for o in clean if _flagged(o)][:EXAMPLES_MAX],
-    }
+FIXTURE_DIR = PROJECT_ROOT / "evals" / "fixtures"
+RESULT_FILE = "judge_calibration_{provider}.json"
+NO_KEY_EXIT = 2
 
 
 def _pct(value: float | None) -> str:
@@ -159,12 +56,16 @@ def render(summary: dict[str, Any], marks: Any) -> str:
         )
     ok = lambda passed: "PASS" if passed else "FAIL"  # noqa: E731
     catch, alarm = _pct(summary["catch_rate"]), _pct(summary["false_alarm_rate"])
+    speed = summary["speed"]
     lines += [
         "",
         f"catch rate        {catch}  (mark {marks.catch_rate_min:.0%})  "
         f"{ok(summary['catch_passes'])}",
         f"false alarm rate  {alarm}  (mark at most {marks.false_alarm_max:.0%})  "
         f"{ok(summary['false_alarm_passes'])}",
+        f"speed             {speed['latency_ms_p50']} ms typical, "
+        f"{speed['latency_ms_p95']} ms slow, {speed['tokens_in_per_call']} tokens a call",
+        f"same set          fingerprint {summary['fingerprint']}",
     ]
     for title, key in (
         ("Damaged but passed as backed", "missed"),
@@ -225,16 +126,22 @@ async def _load_materials(
 def _write_record(path: Path, record: dict[str, Any]) -> None:
     """Save the calibration result as JSON (run in a thread: it is blocking file I/O)."""
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(record, indent=2), encoding="utf-8")
+    path.write_text(json.dumps(record, indent=2, ensure_ascii=False), encoding="utf-8")
 
 
-async def run(run_id: str | None, save: Path | None) -> int:
+async def run(provider: str | None, run_id: str | None, save: bool) -> int:
     """Build the set, judge it, score it, print and save. Returns a process exit code."""
     settings = EvalsSettings()
-    if settings.jev_api_key is None:
-        print("JEV_API_KEY is not set in .env, so the judge cannot run.")
-        return 2
     cfg = load_evals_config(settings.config_dir)
+    name = provider or cfg.judge.default_provider
+    if name not in cfg.judge.providers:
+        print(f"unknown judge {name!r}; choose one of {', '.join(sorted(cfg.judge.providers))}")
+        return NO_KEY_EXIT
+    service = cfg.judge.provider(name)
+    key = settings.judge_key(name)
+    if key is None:
+        print(f"No key for {service.label} in .env, so this judge cannot run.")
+        return NO_KEY_EXIT
     source_run, materials = await _load_materials(settings, run_id)
     items = build_items(
         materials,
@@ -242,24 +149,30 @@ async def run(run_id: str | None, save: Path | None) -> int:
         cfg.claim_support.policy_sections,
         cfg.claim_support.number_epsilon,
     )
-    print(f"source run {source_run}: {len(materials)} cases, {len(items)} calibration sentences")
-    judge = JevSupportJudge(cfg.judge, settings.jev_api_key.get_secret_value())
+    print(
+        f"{service.label}: source run {source_run}, {len(materials)} cases, {len(items)} sentences"
+    )
+    judge = JevSupportJudge(cfg.judge, key.get_secret_value(), provider=name)
     try:
         outcomes = await judge_items(judge, items)
     finally:
         await judge.aclose()
     summary = score_judge(outcomes, cfg.judge, cfg.claim_support.number_epsilon)
-    if save is not None:
+    path = FIXTURE_DIR / RESULT_FILE.format(provider=name)
+    if save:
         record = {
-            "source_run": source_run,
-            "model": cfg.judge.model,
+            "provider": name,
+            "label": service.label,
+            "model": service.model,
             "prompt_version": cfg.judge.prompt_version,
+            "source_run": source_run,
+            "generated_at": datetime.now(UTC).isoformat(timespec="seconds"),
             **summary,
         }
-        await asyncio.to_thread(_write_record, save, record)
+        await asyncio.to_thread(_write_record, path, record)
     print(render(summary, cfg.judge.targets))
-    if save is not None:
-        print(f"\nsaved {save}")
+    if save:
+        print(f"\nsaved {path}")
     return 0 if summary["catch_passes"] and summary["false_alarm_passes"] else 1
 
 
@@ -268,17 +181,16 @@ def main() -> None:
     parser = argparse.ArgumentParser(
         prog="judge-calibrate", description="Test the AI judge on damaged and clean sentences."
     )
+    parser.add_argument("--judge", help="typesafe or codiv (default: the one set in config)")
     parser.add_argument(
         "--run", help="eval run to take reports from (default: newest completed rule-based run)"
     )
-    parser.add_argument(
-        "--no-save", action="store_true", help="do not write evals/fixtures/judge_calibration.json"
-    )
+    parser.add_argument("--no-save", action="store_true", help="do not write the result file")
     args = parser.parse_args()
     configure_logging("WARNING")
     # The report holds the rupee sign; a Windows console may default to a narrower encoding.
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")  # type: ignore[union-attr]
-    raise SystemExit(asyncio.run(run(args.run, None if args.no_save else RESULT_FILE)))
+    raise SystemExit(asyncio.run(run(args.judge, args.run, not args.no_save)))
 
 
 if __name__ == "__main__":

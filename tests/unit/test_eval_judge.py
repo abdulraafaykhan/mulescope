@@ -11,7 +11,6 @@ import pytest
 
 from backend.app.core.evals_config import JudgeConfig, load_evals_config
 from backend.app.core.settings import CONFIG_DIR
-from evals.judge_calibration import judge_items, score_judge
 from evals.judge_damage import (
     CalibrationItem,
     CaseMaterial,
@@ -22,6 +21,7 @@ from evals.judge_damage import (
 from evals.judge_jev import JevSupportJudge
 from evals.judge_port import JudgeUnavailable, SupportJudgement, Zone, zone_of
 from evals.judge_questions import build_request, build_state, strip_citations
+from evals.judge_scoring import fingerprint, judge_items, score_judge
 
 pytestmark = pytest.mark.unit
 
@@ -270,4 +270,44 @@ async def test_an_unavailable_judge_is_counted_not_hidden() -> None:
 
 def test_judge_config_matches_the_yaml() -> None:
     assert isinstance(CFG.judge, JudgeConfig)
-    assert CFG.judge.model == "jev-latest"
+    assert CFG.judge.provider().model == "jev-latest"
+
+
+# --- two services, one set -----------------------------------------------------
+
+
+def test_both_services_are_configured() -> None:
+    assert set(CFG.judge.providers) == {"typesafe", "codiv"}
+    assert CFG.judge.provider("codiv").model == "openjev-latest"
+    assert CFG.judge.provider("typesafe").base_url != CFG.judge.provider("codiv").base_url
+
+
+async def test_the_adapter_asks_the_service_it_was_given() -> None:
+    seen: dict[str, str] = {}
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        seen["host"] = request.url.host
+        seen["model"] = request.read().decode()
+        return httpx.Response(200, json=_reply())
+
+    judge = JevSupportJudge(FAST, "k", transport=httpx.MockTransport(handler), provider="codiv")
+    await judge.judge("claim", [{"statement": "s"}])
+    await judge.aclose()
+    assert seen["host"] == "api.codiv.ai"
+    assert '"model":"openjev-latest"' in seen["model"].replace(" ", "")
+
+
+def test_the_fingerprint_names_the_set_and_changes_with_it() -> None:
+    items = _items()
+    assert fingerprint(items) == fingerprint(list(items))
+    assert fingerprint(items) != fingerprint(items[:-1])
+
+
+async def test_each_sentence_is_kept_as_a_record_without_evidence_ids() -> None:
+    items = _items()
+    scored = score_judge(await judge_items(_FakeJudge(set()), items), CFG.judge, 1e-6)
+    assert len(scored["items"]) == len(items)
+    first = scored["items"][0]
+    assert first["evidence"] and "EVD-" not in first["claim"]
+    assert {"kind", "expected_backed", "rule_based", "zone", "p_supports"} <= set(first)
+    assert scored["fingerprint"] == fingerprint(items)

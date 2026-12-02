@@ -263,9 +263,9 @@ The rule-based claims check cannot read a sentence that has no number in it, and
 
 Before I trust a judge, I test the judge. `uv run judge-calibrate` takes real reports from a finished eval run and builds a test set. The clean sentences are ones the rule-based check already proved. The damaged ones are made in code: a changed figure, evidence swapped for an unrelated item, or an invented statement. Because I make the damage myself, I know the right answer without any human labelling. The judge must flag most damaged sentences and leave clean ones alone, and the marks for both are in `config/evals.yaml`.
 
-On 100 sentences from the 40 rule-based cases it flagged 59 of 60 damaged sentences and 1 of 40 clean ones. It caught all 20 invented statements, which the rule-based check cannot see at all. Read this with care. The damage is easy to spot, the clean sentences are the easy ones, and the sample is small, so this shows the judge is worth using. It does not show how it handles subtle mistakes in live reports. That is the next test.
+I ran two judges on the same 100 sentences from the 40 rule-based cases, so they can be compared. TypeSafe's Jev flagged all 60 damaged sentences and sent 5 of the 40 clean ones to review, with none rejected outright. Codiv's OpenJev, an independent open model, flagged 59 of 60 damaged sentences and 1 of 40 clean ones. Both caught all 20 invented statements, which the rule-based check cannot see at all. TypeSafe answered in about 0.3 seconds and used about 520 input tokens a call. Read this with care. The damage is easy to spot, the clean sentences are the easy ones, and the sample is small, so this shows a judge is worth using. It does not show how it handles subtle mistakes in live reports. That is the next test.
 
-The judge is Codiv's free OpenJev model, an independent open model and a public experiment, so it could change or go away. It needs `JEV_API_KEY` in `.env`; without it, nothing else changes. Only synthetic case text is sent.
+The judge is optional. `JEV_API_KEY` in `.env` is the TypeSafe key, and `CODIV_API_KEY` is the optional second one used for the comparison. Without a key, nothing else changes. Only synthetic case text is sent.
 
 ### Baseline tests
 
@@ -378,7 +378,7 @@ In the UI, open a case, press **Start investigation**, watch the steps complete,
 | `uv run evals --mode live --pause-seconds 45` | Wait 45 seconds between cases so each model's per-minute token allowance refills. Use this for any live eval of more than a couple of cases. It does nothing for skipped cases or after the last one |
 | `uv run evals --mode live --fresh` | Ignore saved AI answers and ask the models again, so the eval measures what they say today. New answers are still saved. No effect in fallback mode |
 | `uv run eval-baseline` | Save the newest completed rule-based eval as the baseline the tests compare against |
-| `uv run judge-calibrate` | Test the optional AI judge on clean and deliberately damaged report sentences (needs `JEV_API_KEY`) |
+| `uv run judge-calibrate --judge typesafe` | Test the optional AI judge on clean and deliberately damaged report sentences. Use `--judge codiv` for the second service (needs `JEV_API_KEY` or `CODIV_API_KEY`) |
 | `uv run pytest -m slow` | Seed a temporary database and run all forty alerts against the baseline (several minutes) |
 | `uv run dev` | Start the API |
 

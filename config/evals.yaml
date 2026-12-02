@@ -48,11 +48,22 @@ claim_support:
   risk_score_scale: 100
 
 # The optional AI judge (uv run judge-calibrate, later uv run evals --judge jev). It only
-# measures; it never decides a disposition. The key is JEV_API_KEY in .env, never here.
+# measures; it never decides a disposition. Keys are in .env, never here: JEV_API_KEY for
+# TypeSafe and CODIV_API_KEY for Codiv. Both run on the same calibration sentences so
+# they can be compared.
 judge:
-  base_url: "https://api.typesafe.ai"
-  path: "/v1/systemone"
-  model: "jev-latest"
+  default_provider: typesafe
+  providers:
+    typesafe:
+      label: "TypeSafe Jev"
+      base_url: "https://api.typesafe.ai"
+      path: "/v1/systemone"
+      model: "jev-latest"
+    codiv:
+      label: "Codiv OpenJev"
+      base_url: "https://api.codiv.ai"
+      path: "/v1/systemone"
+      model: "openjev-latest"
   prompt_version: "support-1"
   timeout_seconds: 30
   max_attempts: 3

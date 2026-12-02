@@ -96,13 +96,28 @@ class CalibrationConfig(_Frozen):
     invented_claims: list[str] = Field(min_length=1)
 
 
-class JudgeConfig(_Frozen):
-    """Settings of the optional AI judge. The key is never here (``JEV_API_KEY``).
+class JudgeProvider(_Frozen):
+    """One judge service. The key is never here (it comes from ``.env``).
 
     Attributes:
+        label: Name shown to people, for example "TypeSafe Jev".
         base_url: Service address.
         path: Path of the System One endpoint.
         model: Model id asked.
+    """
+
+    label: str = Field(min_length=1)
+    base_url: str = Field(min_length=1)
+    path: str = Field(min_length=1)
+    model: str = Field(min_length=1)
+
+
+class JudgeConfig(_Frozen):
+    """Settings of the optional AI judge.
+
+    Attributes:
+        default_provider: Service used when none is named.
+        providers: The services we can ask, by short name (``typesafe``, ``codiv``).
         prompt_version: Version of the questions, part of any cache key.
         timeout_seconds: Wall-clock limit for one request.
         max_attempts: Tries per request on a rate limit or server error.
@@ -117,9 +132,8 @@ class JudgeConfig(_Frozen):
         calibration: The calibration set settings.
     """
 
-    base_url: str = Field(min_length=1)
-    path: str = Field(min_length=1)
-    model: str = Field(min_length=1)
+    default_provider: str = Field(min_length=1)
+    providers: dict[str, JudgeProvider] = Field(min_length=1)
     prompt_version: str = Field(min_length=1)
     timeout_seconds: float = Field(gt=0)
     max_attempts: int = Field(gt=0)
@@ -132,6 +146,14 @@ class JudgeConfig(_Frozen):
     not_backed_at: float = Field(gt=0.5, le=1)
     targets: JudgeTargets
     calibration: CalibrationConfig
+
+    def provider(self, name: str | None = None) -> JudgeProvider:
+        """The named judge service, or the default one.
+
+        Raises:
+            KeyError: If ``name`` is not in ``providers``.
+        """
+        return self.providers[name or self.default_provider]
 
 
 class EvalsConfig(_Frozen):

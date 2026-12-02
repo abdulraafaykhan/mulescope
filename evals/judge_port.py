@@ -48,6 +48,8 @@ class SupportJudgement:
         same_subject: Probability the evidence is about what the claim is about.
         confidence: The service's own confidence in its top answer.
         zone: The verdict after applying the thresholds.
+        latency_ms: Time the successful request took, for the speed numbers.
+        tokens_in: Input tokens the service reports it used, for the cost numbers.
     """
 
     p_supports: float
@@ -56,6 +58,8 @@ class SupportJudgement:
     same_subject: float
     confidence: float
     zone: Zone
+    latency_ms: int = 0
+    tokens_in: int = 0
 
 
 def zone_of(p_supports: float, backed_at: float, not_backed_at: float) -> Zone:

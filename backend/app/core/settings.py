@@ -179,16 +179,27 @@ class EvalsSettings(_TruthSettingsMixin):
     key of the optional AI judge, which the API process never needs.
 
     Attributes:
-        jev_api_key: Key of the Jev-compatible judge service (env ``JEV_API_KEY``).
-            Unset means the judge is not available and ``--judge`` is refused.
+        jev_api_key: Key of the TypeSafe Jev judge (env ``JEV_API_KEY``). Unset means
+            that judge is not available.
+        codiv_api_key: Key of the Codiv OpenJev judge (env ``CODIV_API_KEY``), used for the
+            side-by-side comparison. Optional.
     """
 
     jev_api_key: SecretStr | None = None
+    codiv_api_key: SecretStr | None = None
 
-    @field_validator("jev_api_key", mode="before")
+    @field_validator("jev_api_key", "codiv_api_key", mode="before")
     @classmethod
     def _empty_judge_key_is_unset(cls, value: object) -> object:
-        """Treat an empty ``JEV_API_KEY=`` line in ``.env`` as no key."""
+        """Treat an empty ``JEV_API_KEY=`` or ``CODIV_API_KEY=`` line in ``.env`` as no key."""
         if isinstance(value, str) and not value.strip():
             return None
         return value
+
+    def judge_key(self, provider: str) -> SecretStr | None:
+        """The key of a judge service by its short name (``typesafe`` or ``codiv``).
+
+        Returns:
+            The key, or ``None`` when that service has no key or the name is unknown.
+        """
+        return {"typesafe": self.jev_api_key, "codiv": self.codiv_api_key}.get(provider)
