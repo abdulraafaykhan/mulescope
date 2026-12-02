@@ -128,6 +128,9 @@ class JudgeConfig(_Frozen):
         data_chars: Cap of the stored data shown per evidence item.
         backed_at: P(supports) at or above this makes a sentence backed.
         not_backed_at: P(supports) at or below ``1 - not_backed_at`` makes it not backed.
+        low_confidence: Below this the "why" line says the judge was not very sure.
+        other_subject_below: Below this the "why" line says the judge doubted the evidence
+            is about the same thing as the sentence.
         targets: Trust marks for the judge.
         calibration: The calibration set settings.
     """
@@ -144,6 +147,8 @@ class JudgeConfig(_Frozen):
     data_chars: int = Field(gt=0)
     backed_at: float = Field(gt=0.5, le=1)
     not_backed_at: float = Field(gt=0.5, le=1)
+    low_confidence: float = Field(ge=0, le=1)
+    other_subject_below: float = Field(ge=0, le=1)
     targets: JudgeTargets
     calibration: CalibrationConfig
 

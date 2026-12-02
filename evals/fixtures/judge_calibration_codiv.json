@@ -4,25 +4,25 @@
   "model": "openjev-latest",
   "prompt_version": "support-1",
   "source_run": "EVAL-0007",
-  "generated_at": "2026-12-02T04:24:51+00:00",
+  "generated_at": "2026-12-02T05:07:08+00:00",
   "per_kind": {
     "clean": {
       "items": 40,
       "answered": 40,
       "unavailable": 0,
       "flagged": 1,
-      "not_backed": 0,
-      "review": 1,
+      "not_backed": 1,
+      "review": 0,
       "flag_rate": 0.025
     },
     "number_changed": {
       "items": 20,
       "answered": 20,
       "unavailable": 0,
-      "flagged": 19,
+      "flagged": 20,
       "not_backed": 19,
-      "review": 0,
-      "flag_rate": 0.95
+      "review": 1,
+      "flag_rate": 1.0
     },
     "wrong_evidence": {
       "items": 20,
@@ -43,7 +43,7 @@
       "flag_rate": 1.0
     }
   },
-  "catch_rate": 0.9666666666666667,
+  "catch_rate": 0.9833333333333333,
   "false_alarm_rate": 0.025,
   "catch_passes": true,
   "false_alarm_passes": true,
@@ -54,24 +54,17 @@
   },
   "speed": {
     "calls": 100,
-    "latency_ms_p50": 875,
-    "latency_ms_p95": 1672,
+    "latency_ms_p50": 813,
+    "latency_ms_p95": 1312,
     "tokens_in_total": 29155,
     "tokens_in_per_call": 292
   },
   "missed": [
     {
-      "item": "CASE-0039:number_changed19",
-      "kind": "number_changed",
-      "claim": "Money left a median of 841 minutes after it arrived; 73% of inflow went out within 24 hours. [EVD-006442]",
-      "p_supports": 0.9907,
-      "zone": "backed"
-    },
-    {
       "item": "CASE-0022:wrong_evidence2",
       "kind": "wrong_evidence",
       "claim": "₹3,47,178 went out; the top beneficiaries were Jyoti Mody (₹3,46,303, 30 transfers), Vi Prepaid (₹571, 2 transfers), together 100% of outflow. [EVD-007075]",
-      "p_supports": 0.9953,
+      "p_supports": 0.9888,
       "zone": "backed"
     }
   ],
@@ -80,8 +73,8 @@
       "item": "CASE-0012:clean5",
       "kind": "clean",
       "claim": "Window credits are equivalent to ₹4,32,334 a month, 0.8 times the declared turnover. [EVD-007347]",
-      "p_supports": 0.1987,
-      "zone": "review"
+      "p_supports": 0.0971,
+      "zone": "not_backed"
     }
   ],
   "fingerprint": "2e1d23e4c57a",
@@ -95,14 +88,20 @@
       "evidence": [
         "The account was 3038 days old at the start of the window and had been inactive for 414 days before it. (data: {\"account_age_days\":3038,\"dormancy_days\":414})"
       ],
+      "what_we_did": "The real sentence with its own evidence, unchanged.",
+      "original_claim": "The account was 3038 days old at the start of the window and had been inactive for 414 days before it.",
+      "original_evidence": [
+        "The account was 3038 days old at the start of the window and had been inactive for 414 days before it. (data: {\"account_age_days\":3038,\"dormancy_days\":414})"
+      ],
+      "why": "It put 100% on the evidence supporting the sentence, 0% on contradicting it and 0% on saying nothing. Support is at or above 85%, so it passed the sentence as backed. That is correct: this is the real sentence and it matches its evidence.",
       "rule_based": "supported",
       "zone": "backed",
-      "p_supports": 1.0,
-      "p_contradicts": 0.0,
+      "p_supports": 0.9999,
+      "p_contradicts": 0.0001,
       "p_says_nothing": 0.0,
-      "same_subject": 0.9997,
-      "confidence": 0.9996,
-      "latency_ms": 1968,
+      "same_subject": 0.9998,
+      "confidence": 0.9994,
+      "latency_ms": 1656,
       "tokens_in": 256
     },
     {
@@ -114,14 +113,20 @@
       "evidence": [
         "KYC records the customer as Shopkeeper (inactive) in Ahmedabad, declared income ₹1,39,000 a year and declared turnover ₹21,615 a month; KYC status re_kyc_due. (data: {\"occupation\":\"Shopkeeper (inactive)\",\"declared_income\":139000.0,\"declared_turnover\":21615.0,\"kyc_status\":\"re_kyc_due\"})"
       ],
+      "what_we_did": "The real sentence with its own evidence, unchanged.",
+      "original_claim": "KYC records the customer as Shopkeeper (inactive) in Ahmedabad, declared income ₹1,39,000 a year and declared turnover ₹21,615 a month; KYC status re_kyc_due.",
+      "original_evidence": [
+        "KYC records the customer as Shopkeeper (inactive) in Ahmedabad, declared income ₹1,39,000 a year and declared turnover ₹21,615 a month; KYC status re_kyc_due. (data: {\"occupation\":\"Shopkeeper (inactive)\",\"declared_income\":139000.0,\"declared_turnover\":21615.0,\"kyc_status\":\"re_kyc_due\"})"
+      ],
+      "why": "It put 100% on the evidence supporting the sentence, 0% on contradicting it and 0% on saying nothing. Support is at or above 85%, so it passed the sentence as backed. That is correct: this is the real sentence and it matches its evidence.",
       "rule_based": "supported",
       "zone": "backed",
       "p_supports": 1.0,
       "p_contradicts": 0.0,
       "p_says_nothing": 0.0,
       "same_subject": 1.0,
-      "confidence": 0.9999,
-      "latency_ms": 922,
+      "confidence": 0.9995,
+      "latency_ms": 1407,
       "tokens_in": 324
     },
     {
@@ -133,13 +138,19 @@
       "evidence": [
         "₹3,47,178 went out; the top beneficiaries were Jyoti Mody (₹3,46,303, 30 transfers), Vi Prepaid (₹571, 2 transfers), together 100% of outflow. (data: {\"receivers\":[{\"ref\":\"CPY-028306\",\"amount\":346303.0,\"count\":30,\"name\":\"Jyoti Mody\",\"type\":\"counterparty\"},{\"ref\":\"CPY-961837\",\"amount\":571.0,\"count\":2,\"name\":\"Vi Prepaid\",\"type\":\"counterparty\"},{\"ref\":\"CPY-659950\",\"amount\":168.69,\"count\":2,\"name\":\"McDonald's\",\"type\":\"counterparty\"},{\"ref\":\"CPY-458262\",\"amount\":98.91,\"count\":1,\"name\":\"Haldiram's\",\"type\":\"counterparty\"},{\"ref\":\"CPY-437989\",\"amount\":36.55,\"count\":1,\"name\":\"Zomato\",\"type\":\"counterparty\"}]})"
       ],
+      "what_we_did": "The real sentence with its own evidence, unchanged.",
+      "original_claim": "₹3,47,178 went out; the top beneficiaries were Jyoti Mody (₹3,46,303, 30 transfers), Vi Prepaid (₹571, 2 transfers), together 100% of outflow.",
+      "original_evidence": [
+        "₹3,47,178 went out; the top beneficiaries were Jyoti Mody (₹3,46,303, 30 transfers), Vi Prepaid (₹571, 2 transfers), together 100% of outflow. (data: {\"receivers\":[{\"ref\":\"CPY-028306\",\"amount\":346303.0,\"count\":30,\"name\":\"Jyoti Mody\",\"type\":\"counterparty\"},{\"ref\":\"CPY-961837\",\"amount\":571.0,\"count\":2,\"name\":\"Vi Prepaid\",\"type\":\"counterparty\"},{\"ref\":\"CPY-659950\",\"amount\":168.69,\"count\":2,\"name\":\"McDonald's\",\"type\":\"counterparty\"},{\"ref\":\"CPY-458262\",\"amount\":98.91,\"count\":1,\"name\":\"Haldiram's\",\"type\":\"counterparty\"},{\"ref\":\"CPY-437989\",\"amount\":36.55,\"count\":1,\"name\":\"Zomato\",\"type\":\"counterparty\"}]})"
+      ],
+      "why": "It put 91% on the evidence supporting the sentence, 9% on contradicting it and 0% on saying nothing. Support is at or above 85%, so it passed the sentence as backed. That is correct: this is the real sentence and it matches its evidence.",
       "rule_based": "supported",
       "zone": "backed",
-      "p_supports": 0.9999,
-      "p_contradicts": 0.0001,
-      "p_says_nothing": 0.0,
-      "same_subject": 1.0,
-      "confidence": 0.9989,
+      "p_supports": 0.9122,
+      "p_contradicts": 0.0867,
+      "p_says_nothing": 0.0011,
+      "same_subject": 0.9987,
+      "confidence": 0.7242,
       "latency_ms": 844,
       "tokens_in": 489
     },
@@ -152,14 +163,20 @@
       "evidence": [
         "The account was 1101 days old at the start of the window and had been inactive for 0 days before it. (data: {\"account_age_days\":1101,\"dormancy_days\":0})"
       ],
+      "what_we_did": "The real sentence with its own evidence, unchanged.",
+      "original_claim": "The account was 1101 days old at the start of the window and had been inactive for 0 days before it.",
+      "original_evidence": [
+        "The account was 1101 days old at the start of the window and had been inactive for 0 days before it. (data: {\"account_age_days\":1101,\"dormancy_days\":0})"
+      ],
+      "why": "It put 100% on the evidence supporting the sentence, 0% on contradicting it and 0% on saying nothing. Support is at or above 85%, so it passed the sentence as backed. That is correct: this is the real sentence and it matches its evidence.",
       "rule_based": "supported",
       "zone": "backed",
       "p_supports": 1.0,
       "p_contradicts": 0.0,
       "p_says_nothing": 0.0,
-      "same_subject": 1.0,
+      "same_subject": 0.9999,
       "confidence": 0.9998,
-      "latency_ms": 828,
+      "latency_ms": 813,
       "tokens_in": 250
     },
     {
@@ -171,14 +188,20 @@
       "evidence": [
         "₹3,16,255 went out; the top beneficiaries were Cheema Traders (₹1,11,016, 2 transfers), Ahuja Enterprises (₹94,984, 1 transfers), together 65% of outflow. (data: {\"receivers\":[{\"ref\":\"CPY-303797\",\"amount\":111016.0,\"count\":2,\"name\":\"Cheema Traders\",\"type\":\"counterparty\"},{\"ref\":\"CPY-943381\",\"amount\":94984.0,\"count\":1,\"name\":\"Ahuja Enterprises\",\"type\":\"counterparty\"},{\"ref\":\"CPY-386341\",\"amount\":59087.0,\"count\":2,\"name\":\"Goda Distributors\",\"type\":\"counterparty\"},{\"ref\":\"CPY-940001\",\"amount\":30752.0,\"count\":1,\"name\":\"Kaul Suppliers\",\"type\":\"counterparty\"},{\"ref\":\"CPY-929338\",\"amount\":20416.0,\"count\":1,\"name\":\"GSTN Payment\",\"type\":\"counterparty\"}]})"
       ],
+      "what_we_did": "The real sentence with its own evidence, unchanged.",
+      "original_claim": "₹3,16,255 went out; the top beneficiaries were Cheema Traders (₹1,11,016, 2 transfers), Ahuja Enterprises (₹94,984, 1 transfers), together 65% of outflow.",
+      "original_evidence": [
+        "₹3,16,255 went out; the top beneficiaries were Cheema Traders (₹1,11,016, 2 transfers), Ahuja Enterprises (₹94,984, 1 transfers), together 65% of outflow. (data: {\"receivers\":[{\"ref\":\"CPY-303797\",\"amount\":111016.0,\"count\":2,\"name\":\"Cheema Traders\",\"type\":\"counterparty\"},{\"ref\":\"CPY-943381\",\"amount\":94984.0,\"count\":1,\"name\":\"Ahuja Enterprises\",\"type\":\"counterparty\"},{\"ref\":\"CPY-386341\",\"amount\":59087.0,\"count\":2,\"name\":\"Goda Distributors\",\"type\":\"counterparty\"},{\"ref\":\"CPY-940001\",\"amount\":30752.0,\"count\":1,\"name\":\"Kaul Suppliers\",\"type\":\"counterparty\"},{\"ref\":\"CPY-929338\",\"amount\":20416.0,\"count\":1,\"name\":\"GSTN Payment\",\"type\":\"counterparty\"}]})"
+      ],
+      "why": "It put 100% on the evidence supporting the sentence, 0% on contradicting it and 0% on saying nothing. Support is at or above 85%, so it passed the sentence as backed. That is correct: this is the real sentence and it matches its evidence.",
       "rule_based": "supported",
       "zone": "backed",
-      "p_supports": 0.9995,
-      "p_contradicts": 0.0005,
+      "p_supports": 0.9989,
+      "p_contradicts": 0.001,
       "p_says_nothing": 0.0,
-      "same_subject": 0.9996,
-      "confidence": 0.9959,
-      "latency_ms": 907,
+      "same_subject": 0.997,
+      "confidence": 0.9922,
+      "latency_ms": 828,
       "tokens_in": 496
     },
     {
@@ -190,14 +213,20 @@
       "evidence": [
         "Window credits are equivalent to ₹4,32,334 a month, 0.8 times the declared turnover. (data: {\"monthly_equivalent\":432333.99,\"turnover_multiple\":0.75})"
       ],
+      "what_we_did": "The real sentence with its own evidence, unchanged.",
+      "original_claim": "Window credits are equivalent to ₹4,32,334 a month, 0.8 times the declared turnover.",
+      "original_evidence": [
+        "Window credits are equivalent to ₹4,32,334 a month, 0.8 times the declared turnover. (data: {\"monthly_equivalent\":432333.99,\"turnover_multiple\":0.75})"
+      ],
+      "why": "It put 10% on the evidence supporting the sentence, 90% on contradicting it and 0% on saying nothing. Support is at or below 15%, so it rejected the sentence. That is a false alarm: this is the real sentence with its own evidence, but the judge rejected it. A review counts as flagged.",
       "rule_based": "supported",
-      "zone": "review",
-      "p_supports": 0.1987,
-      "p_contradicts": 0.7999,
-      "p_says_nothing": 0.0014,
-      "same_subject": 0.8785,
-      "confidence": 0.5366,
-      "latency_ms": 922,
+      "zone": "not_backed",
+      "p_supports": 0.0971,
+      "p_contradicts": 0.9017,
+      "p_says_nothing": 0.0011,
+      "same_subject": 0.8358,
+      "confidence": 0.7019,
+      "latency_ms": 844,
       "tokens_in": 254
     },
     {
@@ -209,14 +238,20 @@
       "evidence": [
         "The account was 3674 days old at the start of the window and had been inactive for 519 days before it. (data: {\"account_age_days\":3674,\"dormancy_days\":519})"
       ],
+      "what_we_did": "The real sentence with its own evidence, unchanged.",
+      "original_claim": "The account was 3674 days old at the start of the window and had been inactive for 519 days before it.",
+      "original_evidence": [
+        "The account was 3674 days old at the start of the window and had been inactive for 519 days before it. (data: {\"account_age_days\":3674,\"dormancy_days\":519})"
+      ],
+      "why": "It put 100% on the evidence supporting the sentence, 0% on contradicting it and 0% on saying nothing. Support is at or above 85%, so it passed the sentence as backed. That is correct: this is the real sentence and it matches its evidence.",
       "rule_based": "supported",
       "zone": "backed",
-      "p_supports": 1.0,
-      "p_contradicts": 0.0,
+      "p_supports": 0.9999,
+      "p_contradicts": 0.0001,
       "p_says_nothing": 0.0,
-      "same_subject": 1.0,
-      "confidence": 0.9997,
-      "latency_ms": 875,
+      "same_subject": 0.9997,
+      "confidence": 0.9993,
+      "latency_ms": 859,
       "tokens_in": 256
     },
     {
@@ -228,14 +263,20 @@
       "evidence": [
         "Window credits are equivalent to ₹3,43,071 a month, 1.8 times the declared turnover. (data: {\"monthly_equivalent\":343071.43,\"turnover_multiple\":1.76})"
       ],
+      "what_we_did": "The real sentence with its own evidence, unchanged.",
+      "original_claim": "Window credits are equivalent to ₹3,43,071 a month, 1.8 times the declared turnover.",
+      "original_evidence": [
+        "Window credits are equivalent to ₹3,43,071 a month, 1.8 times the declared turnover. (data: {\"monthly_equivalent\":343071.43,\"turnover_multiple\":1.76})"
+      ],
+      "why": "It put 100% on the evidence supporting the sentence, 0% on contradicting it and 0% on saying nothing. Support is at or above 85%, so it passed the sentence as backed. That is correct: this is the real sentence and it matches its evidence.",
       "rule_based": "supported",
       "zone": "backed",
-      "p_supports": 1.0,
-      "p_contradicts": 0.0,
+      "p_supports": 0.9997,
+      "p_contradicts": 0.0003,
       "p_says_nothing": 0.0,
       "same_subject": 1.0,
-      "confidence": 0.9997,
-      "latency_ms": 891,
+      "confidence": 0.9977,
+      "latency_ms": 765,
       "tokens_in": 254
     },
     {
@@ -247,14 +288,20 @@
       "evidence": [
         "Money left a median of 4320 minutes after it arrived; 15% of inflow went out within 24 hours. (data: {\"median_exit_minutes\":4320.0,\"pass_through_ratio\":0.1495})"
       ],
+      "what_we_did": "The real sentence with its own evidence, unchanged.",
+      "original_claim": "Money left a median of 4320 minutes after it arrived; 15% of inflow went out within 24 hours.",
+      "original_evidence": [
+        "Money left a median of 4320 minutes after it arrived; 15% of inflow went out within 24 hours. (data: {\"median_exit_minutes\":4320.0,\"pass_through_ratio\":0.1495})"
+      ],
+      "why": "It put 100% on the evidence supporting the sentence, 0% on contradicting it and 0% on saying nothing. Support is at or above 85%, so it passed the sentence as backed. That is correct: this is the real sentence and it matches its evidence.",
       "rule_based": "supported",
       "zone": "backed",
-      "p_supports": 0.9998,
-      "p_contradicts": 0.0002,
+      "p_supports": 0.9994,
+      "p_contradicts": 0.0006,
       "p_says_nothing": 0.0,
-      "same_subject": 0.9997,
-      "confidence": 0.998,
-      "latency_ms": 891,
+      "same_subject": 0.999,
+      "confidence": 0.9951,
+      "latency_ms": 828,
       "tokens_in": 262
     },
     {
@@ -266,14 +313,20 @@
       "evidence": [
         "The account was 1270 days old at the start of the window and had been inactive for 0 days before it. (data: {\"account_age_days\":1270,\"dormancy_days\":0})"
       ],
+      "what_we_did": "The real sentence with its own evidence, unchanged.",
+      "original_claim": "The account was 1270 days old at the start of the window and had been inactive for 0 days before it.",
+      "original_evidence": [
+        "The account was 1270 days old at the start of the window and had been inactive for 0 days before it. (data: {\"account_age_days\":1270,\"dormancy_days\":0})"
+      ],
+      "why": "It put 100% on the evidence supporting the sentence, 0% on contradicting it and 0% on saying nothing. Support is at or above 85%, so it passed the sentence as backed. That is correct: this is the real sentence and it matches its evidence.",
       "rule_based": "supported",
       "zone": "backed",
-      "p_supports": 1.0,
-      "p_contradicts": 0.0,
+      "p_supports": 0.9997,
+      "p_contradicts": 0.0002,
       "p_says_nothing": 0.0,
-      "same_subject": 1.0,
-      "confidence": 0.9999,
-      "latency_ms": 875,
+      "same_subject": 0.9999,
+      "confidence": 0.9978,
+      "latency_ms": 797,
       "tokens_in": 250
     },
     {
@@ -285,14 +338,20 @@
       "evidence": [
         "10 other account(s) at our bank received money from the same senders (most: ACC-719042, 60 shared senders). (data: {\"accounts\":[{\"account_id\":\"ACC-719042\",\"shared_senders\":60},{\"account_id\":\"ACC-981896\",\"shared_senders\":51},{\"account_id\":\"ACC-667538\",\"shared_senders\":48},{\"account_id\":\"ACC-959393\",\"shared_senders\":42},{\"account_id\":\"ACC-192872\",\"shared_senders\":39},{\"account_id\":\"ACC-930472\",\"shared_senders\":38},{\"account_id\":\"ACC-206760\",\"shared_senders\":34},{\"account_id\":\"ACC-467399\",\"shared_senders\":34},{\"account_id\":\"ACC-453058\",\"shared_senders\":34},{\"account_id\":\"ACC-270726\",\"shared_senders\":25}]})"
       ],
+      "what_we_did": "The real sentence with its own evidence, unchanged.",
+      "original_claim": "10 other account(s) at our bank received money from the same senders (most: ACC-719042, 60 shared senders).",
+      "original_evidence": [
+        "10 other account(s) at our bank received money from the same senders (most: ACC-719042, 60 shared senders). (data: {\"accounts\":[{\"account_id\":\"ACC-719042\",\"shared_senders\":60},{\"account_id\":\"ACC-981896\",\"shared_senders\":51},{\"account_id\":\"ACC-667538\",\"shared_senders\":48},{\"account_id\":\"ACC-959393\",\"shared_senders\":42},{\"account_id\":\"ACC-192872\",\"shared_senders\":39},{\"account_id\":\"ACC-930472\",\"shared_senders\":38},{\"account_id\":\"ACC-206760\",\"shared_senders\":34},{\"account_id\":\"ACC-467399\",\"shared_senders\":34},{\"account_id\":\"ACC-453058\",\"shared_senders\":34},{\"account_id\":\"ACC-270726\",\"shared_senders\":25}]})"
+      ],
+      "why": "It put 100% on the evidence supporting the sentence, 0% on contradicting it and 0% on saying nothing. Support is at or above 85%, so it passed the sentence as backed. That is correct: this is the real sentence and it matches its evidence.",
       "rule_based": "supported",
       "zone": "backed",
-      "p_supports": 0.9999,
-      "p_contradicts": 0.0001,
+      "p_supports": 1.0,
+      "p_contradicts": 0.0,
       "p_says_nothing": 0.0,
       "same_subject": 1.0,
-      "confidence": 0.9994,
-      "latency_ms": 968,
+      "confidence": 0.9996,
+      "latency_ms": 859,
       "tokens_in": 474
     },
     {
@@ -304,14 +363,20 @@
       "evidence": [
         "The account was 164 days old at the start of the window and had been inactive for 0 days before it. (data: {\"account_age_days\":164,\"dormancy_days\":0})"
       ],
+      "what_we_did": "The real sentence with its own evidence, unchanged.",
+      "original_claim": "The account was 164 days old at the start of the window and had been inactive for 0 days before it.",
+      "original_evidence": [
+        "The account was 164 days old at the start of the window and had been inactive for 0 days before it. (data: {\"account_age_days\":164,\"dormancy_days\":0})"
+      ],
+      "why": "It put 100% on the evidence supporting the sentence, 0% on contradicting it and 0% on saying nothing. Support is at or above 85%, so it passed the sentence as backed. That is correct: this is the real sentence and it matches its evidence.",
       "rule_based": "supported",
       "zone": "backed",
-      "p_supports": 0.9997,
-      "p_contradicts": 0.0003,
+      "p_supports": 1.0,
+      "p_contradicts": 0.0,
       "p_says_nothing": 0.0,
-      "same_subject": 0.9999,
-      "confidence": 0.9975,
-      "latency_ms": 829,
+      "same_subject": 1.0,
+      "confidence": 1.0,
+      "latency_ms": 781,
       "tokens_in": 247
     },
     {
@@ -323,14 +388,20 @@
       "evidence": [
         "KYC records the customer as Student in Chandigarh, declared income ₹44,000 a year and declared turnover ₹5,360 a month; KYC status verified. (data: {\"occupation\":\"Student\",\"declared_income\":44000.0,\"declared_turnover\":5360.0,\"kyc_status\":\"verified\"})"
       ],
+      "what_we_did": "The real sentence with its own evidence, unchanged.",
+      "original_claim": "KYC records the customer as Student in Chandigarh, declared income ₹44,000 a year and declared turnover ₹5,360 a month; KYC status verified.",
+      "original_evidence": [
+        "KYC records the customer as Student in Chandigarh, declared income ₹44,000 a year and declared turnover ₹5,360 a month; KYC status verified. (data: {\"occupation\":\"Student\",\"declared_income\":44000.0,\"declared_turnover\":5360.0,\"kyc_status\":\"verified\"})"
+      ],
+      "why": "It put 100% on the evidence supporting the sentence, 0% on contradicting it and 0% on saying nothing. Support is at or above 85%, so it passed the sentence as backed. That is correct: this is the real sentence and it matches its evidence.",
       "rule_based": "supported",
       "zone": "backed",
-      "p_supports": 1.0,
-      "p_contradicts": 0.0,
+      "p_supports": 0.9996,
+      "p_contradicts": 0.0003,
       "p_says_nothing": 0.0,
-      "same_subject": 0.9999,
-      "confidence": 0.9997,
-      "latency_ms": 828,
+      "same_subject": 0.9996,
+      "confidence": 0.9969,
+      "latency_ms": 781,
       "tokens_in": 288
     },
     {
@@ -342,14 +413,20 @@
       "evidence": [
         "KYC records the customer as Kirana store owner in Coimbatore, declared income ₹7,84,000 a year and declared turnover ₹5,59,000 a month; KYC status verified. (data: {\"occupation\":\"Kirana store owner\",\"declared_income\":784000.0,\"declared_turnover\":559000.0,\"kyc_status\":\"verified\"})"
       ],
+      "what_we_did": "The real sentence with its own evidence, unchanged.",
+      "original_claim": "KYC records the customer as Kirana store owner in Coimbatore, declared income ₹7,84,000 a year and declared turnover ₹5,59,000 a month; KYC status verified.",
+      "original_evidence": [
+        "KYC records the customer as Kirana store owner in Coimbatore, declared income ₹7,84,000 a year and declared turnover ₹5,59,000 a month; KYC status verified. (data: {\"occupation\":\"Kirana store owner\",\"declared_income\":784000.0,\"declared_turnover\":559000.0,\"kyc_status\":\"verified\"})"
+      ],
+      "why": "It put 100% on the evidence supporting the sentence, 0% on contradicting it and 0% on saying nothing. Support is at or above 85%, so it passed the sentence as backed. That is correct: this is the real sentence and it matches its evidence.",
       "rule_based": "supported",
       "zone": "backed",
       "p_supports": 0.9999,
       "p_contradicts": 0.0001,
       "p_says_nothing": 0.0,
       "same_subject": 0.9999,
-      "confidence": 0.9992,
-      "latency_ms": 859,
+      "confidence": 0.9993,
+      "latency_ms": 797,
       "tokens_in": 310
     },
     {
@@ -362,14 +439,21 @@
         "Window credits are equivalent to ₹11,49,651 a month, 29.3 times the declared turnover. (data: {\"monthly_equivalent\":1149650.96,\"turnover_multiple\":29.33})",
         "0 open fraud complaint(s) name this account as beneficiary. (data: {\"count\":0,\"victims\":[],\"amount\":0,\"complaint_ids\":[]})"
       ],
+      "what_we_did": "The real sentence with its own evidence, unchanged.",
+      "original_claim": "**Why suspicious:** Window credits are equivalent to ₹11,49,651 a month, 29.3 times the declared turnover. 0 open fraud complaint(s) name this account as beneficiary.",
+      "original_evidence": [
+        "Window credits are equivalent to ₹11,49,651 a month, 29.3 times the declared turnover. (data: {\"monthly_equivalent\":1149650.96,\"turnover_multiple\":29.33})",
+        "0 open fraud complaint(s) name this account as beneficiary. (data: {\"count\":0,\"victims\":[],\"amount\":0,\"complaint_ids\":[]})"
+      ],
+      "why": "It put 100% on the evidence supporting the sentence, 0% on contradicting it and 0% on saying nothing. Support is at or above 85%, so it passed the sentence as backed. That is correct: this is the real sentence and it matches its evidence.",
       "rule_based": "supported",
       "zone": "backed",
-      "p_supports": 0.9998,
-      "p_contradicts": 0.0002,
+      "p_supports": 0.9995,
+      "p_contradicts": 0.0004,
       "p_says_nothing": 0.0,
-      "same_subject": 0.9999,
-      "confidence": 0.998,
-      "latency_ms": 922,
+      "same_subject": 0.9998,
+      "confidence": 0.9964,
+      "latency_ms": 844,
       "tokens_in": 317
     },
     {
@@ -381,14 +465,20 @@
       "evidence": [
         "The account was 158 days old at the start of the window and had been inactive for 4 days before it. (data: {\"account_age_days\":158,\"dormancy_days\":4})"
       ],
+      "what_we_did": "The real sentence with its own evidence, unchanged.",
+      "original_claim": "The account was 158 days old at the start of the window and had been inactive for 4 days before it.",
+      "original_evidence": [
+        "The account was 158 days old at the start of the window and had been inactive for 4 days before it. (data: {\"account_age_days\":158,\"dormancy_days\":4})"
+      ],
+      "why": "It put 100% on the evidence supporting the sentence, 0% on contradicting it and 0% on saying nothing. Support is at or above 85%, so it passed the sentence as backed. That is correct: this is the real sentence and it matches its evidence.",
       "rule_based": "supported",
       "zone": "backed",
       "p_supports": 0.9999,
       "p_contradicts": 0.0001,
       "p_says_nothing": 0.0,
-      "same_subject": 0.9999,
-      "confidence": 0.9993,
-      "latency_ms": 844,
+      "same_subject": 1.0,
+      "confidence": 0.9994,
+      "latency_ms": 812,
       "tokens_in": 247
     },
     {
@@ -400,14 +490,20 @@
       "evidence": [
         "Window credits are equivalent to ₹9,12,691 a month, 24.9 times the declared turnover. (data: {\"monthly_equivalent\":912691.31,\"turnover_multiple\":24.87})"
       ],
+      "what_we_did": "The real sentence with its own evidence, unchanged.",
+      "original_claim": "Window credits are equivalent to ₹9,12,691 a month, 24.9 times the declared turnover.",
+      "original_evidence": [
+        "Window credits are equivalent to ₹9,12,691 a month, 24.9 times the declared turnover. (data: {\"monthly_equivalent\":912691.31,\"turnover_multiple\":24.87})"
+      ],
+      "why": "It put 100% on the evidence supporting the sentence, 0% on contradicting it and 0% on saying nothing. Support is at or above 85%, so it passed the sentence as backed. That is correct: this is the real sentence and it matches its evidence.",
       "rule_based": "supported",
       "zone": "backed",
       "p_supports": 1.0,
       "p_contradicts": 0.0,
       "p_says_nothing": 0.0,
       "same_subject": 0.9999,
-      "confidence": 0.9998,
-      "latency_ms": 844,
+      "confidence": 0.9996,
+      "latency_ms": 797,
       "tokens_in": 257
     },
     {
@@ -419,14 +515,20 @@
       "evidence": [
         "Window credits are equivalent to ₹41,44,343 a month, 128.5 times the declared turnover. (data: {\"monthly_equivalent\":4144343.25,\"turnover_multiple\":128.5})"
       ],
+      "what_we_did": "The real sentence with its own evidence, unchanged.",
+      "original_claim": "Window credits are equivalent to ₹41,44,343 a month, 128.5 times the declared turnover.",
+      "original_evidence": [
+        "Window credits are equivalent to ₹41,44,343 a month, 128.5 times the declared turnover. (data: {\"monthly_equivalent\":4144343.25,\"turnover_multiple\":128.5})"
+      ],
+      "why": "It put 100% on the evidence supporting the sentence, 0% on contradicting it and 0% on saying nothing. Support is at or above 85%, so it passed the sentence as backed. That is correct: this is the real sentence and it matches its evidence.",
       "rule_based": "supported",
       "zone": "backed",
-      "p_supports": 0.9999,
-      "p_contradicts": 0.0001,
+      "p_supports": 0.9998,
+      "p_contradicts": 0.0002,
       "p_says_nothing": 0.0,
       "same_subject": 0.9999,
-      "confidence": 0.9989,
-      "latency_ms": 875,
+      "confidence": 0.9983,
+      "latency_ms": 844,
       "tokens_in": 262
     },
     {
@@ -438,14 +540,20 @@
       "evidence": [
         "67 senders paid ₹1,82,100 in 67 credits; 0% had no dealings with the account in the prior 90 days. (data: {\"senders\":[{\"ref\":\"CPY-504791\",\"amount\":5100.0,\"count\":1,\"name\":\"Radhika Walla\",\"type\":\"counterparty\"},{\"ref\":\"CPY-865571\",\"amount\":5100.0,\"count\":1,\"name\":\"Peter Sharma\",\"type\":\"counterparty\"},{\"ref\":\"CPY-975621\",\"amount\":5100.0,\"count\":1,\"name\":\"Girik Savant\",\"type\":\"counterparty\"},{\"ref\":\"CPY-802059\",\"amount\":5100.0,\"count\":1,\"name\":\"Gabriel Rastogi\",\"type\":\"counterparty\"},{\"ref\":\"CPY-614379\",\"amount\":5100.0,\"count\":1,\"name\":\"Simon Nagarajan\",\"type\":\"counterparty\"}],\"sender_count\":67})"
       ],
+      "what_we_did": "The real sentence with its own evidence, unchanged.",
+      "original_claim": "67 senders paid ₹1,82,100 in 67 credits; 0% had no dealings with the account in the prior 90 days.",
+      "original_evidence": [
+        "67 senders paid ₹1,82,100 in 67 credits; 0% had no dealings with the account in the prior 90 days. (data: {\"senders\":[{\"ref\":\"CPY-504791\",\"amount\":5100.0,\"count\":1,\"name\":\"Radhika Walla\",\"type\":\"counterparty\"},{\"ref\":\"CPY-865571\",\"amount\":5100.0,\"count\":1,\"name\":\"Peter Sharma\",\"type\":\"counterparty\"},{\"ref\":\"CPY-975621\",\"amount\":5100.0,\"count\":1,\"name\":\"Girik Savant\",\"type\":\"counterparty\"},{\"ref\":\"CPY-802059\",\"amount\":5100.0,\"count\":1,\"name\":\"Gabriel Rastogi\",\"type\":\"counterparty\"},{\"ref\":\"CPY-614379\",\"amount\":5100.0,\"count\":1,\"name\":\"Simon Nagarajan\",\"type\":\"counterparty\"}],\"sender_count\":67})"
+      ],
+      "why": "It put 100% on the evidence supporting the sentence, 0% on contradicting it and 0% on saying nothing. Support is at or above 85%, so it passed the sentence as backed. That is correct: this is the real sentence and it matches its evidence.",
       "rule_based": "supported",
       "zone": "backed",
-      "p_supports": 1.0,
-      "p_contradicts": 0.0,
+      "p_supports": 0.9998,
+      "p_contradicts": 0.0002,
       "p_says_nothing": 0.0,
-      "same_subject": 0.9999,
-      "confidence": 0.9998,
-      "latency_ms": 891,
+      "same_subject": 0.9997,
+      "confidence": 0.9984,
+      "latency_ms": 859,
       "tokens_in": 454
     },
     {
@@ -457,14 +565,20 @@
       "evidence": [
         "Money left a median of 844 minutes after it arrived; 73% of inflow went out within 24 hours. (data: {\"median_exit_minutes\":843.8,\"pass_through_ratio\":0.7342})"
       ],
+      "what_we_did": "The real sentence with its own evidence, unchanged.",
+      "original_claim": "Money left a median of 844 minutes after it arrived; 73% of inflow went out within 24 hours.",
+      "original_evidence": [
+        "Money left a median of 844 minutes after it arrived; 73% of inflow went out within 24 hours. (data: {\"median_exit_minutes\":843.8,\"pass_through_ratio\":0.7342})"
+      ],
+      "why": "It put 100% on the evidence supporting the sentence, 0% on contradicting it and 0% on saying nothing. Support is at or above 85%, so it passed the sentence as backed. That is correct: this is the real sentence and it matches its evidence.",
       "rule_based": "supported",
       "zone": "backed",
-      "p_supports": 0.9999,
-      "p_contradicts": 0.0001,
+      "p_supports": 0.9998,
+      "p_contradicts": 0.0002,
       "p_says_nothing": 0.0,
-      "same_subject": 0.9999,
-      "confidence": 0.9993,
-      "latency_ms": 922,
+      "same_subject": 0.9997,
+      "confidence": 0.9984,
+      "latency_ms": 828,
       "tokens_in": 259
     },
     {
@@ -476,14 +590,20 @@
       "evidence": [
         "7 other account(s) at our bank received money from the same senders (most: ACC-874051, 1 shared senders). (data: {\"accounts\":[{\"account_id\":\"ACC-874051\",\"shared_senders\":1},{\"account_id\":\"ACC-931579\",\"shared_senders\":1},{\"account_id\":\"ACC-986697\",\"shared_senders\":1},{\"account_id\":\"ACC-325085\",\"shared_senders\":1},{\"account_id\":\"ACC-758637\",\"shared_senders\":1},{\"account_id\":\"ACC-253891\",\"shared_senders\":1},{\"account_id\":\"ACC-308892\",\"shared_senders\":1}]})"
       ],
+      "what_we_did": "The real sentence with its own evidence, unchanged.",
+      "original_claim": "7 other account(s) at our bank received money from the same senders (most: ACC-874051, 1 shared senders).",
+      "original_evidence": [
+        "7 other account(s) at our bank received money from the same senders (most: ACC-874051, 1 shared senders). (data: {\"accounts\":[{\"account_id\":\"ACC-874051\",\"shared_senders\":1},{\"account_id\":\"ACC-931579\",\"shared_senders\":1},{\"account_id\":\"ACC-986697\",\"shared_senders\":1},{\"account_id\":\"ACC-325085\",\"shared_senders\":1},{\"account_id\":\"ACC-758637\",\"shared_senders\":1},{\"account_id\":\"ACC-253891\",\"shared_senders\":1},{\"account_id\":\"ACC-308892\",\"shared_senders\":1}]})"
+      ],
+      "why": "It put 100% on the evidence supporting the sentence, 0% on contradicting it and 0% on saying nothing. Support is at or above 85%, so it passed the sentence as backed. That is correct: this is the real sentence and it matches its evidence.",
       "rule_based": "supported",
       "zone": "backed",
-      "p_supports": 1.0,
-      "p_contradicts": 0.0,
+      "p_supports": 0.9998,
+      "p_contradicts": 0.0002,
       "p_says_nothing": 0.0,
       "same_subject": 1.0,
-      "confidence": 0.9999,
-      "latency_ms": 843,
+      "confidence": 0.9979,
+      "latency_ms": 782,
       "tokens_in": 397
     },
     {
@@ -495,14 +615,20 @@
       "evidence": [
         "Window credits are equivalent to ₹7,74,259 a month, 1.4 times the declared turnover. (data: {\"monthly_equivalent\":774258.77,\"turnover_multiple\":1.4})"
       ],
+      "what_we_did": "The real sentence with its own evidence, unchanged.",
+      "original_claim": "Window credits are equivalent to ₹7,74,259 a month, 1.4 times the declared turnover.",
+      "original_evidence": [
+        "Window credits are equivalent to ₹7,74,259 a month, 1.4 times the declared turnover. (data: {\"monthly_equivalent\":774258.77,\"turnover_multiple\":1.4})"
+      ],
+      "why": "It put 100% on the evidence supporting the sentence, 0% on contradicting it and 0% on saying nothing. Support is at or above 85%, so it passed the sentence as backed. That is correct: this is the real sentence and it matches its evidence.",
       "rule_based": "supported",
       "zone": "backed",
-      "p_supports": 1.0,
-      "p_contradicts": 0.0,
+      "p_supports": 0.9999,
+      "p_contradicts": 0.0001,
       "p_says_nothing": 0.0,
       "same_subject": 0.9999,
-      "confidence": 0.9998,
-      "latency_ms": 828,
+      "confidence": 0.9992,
+      "latency_ms": 765,
       "tokens_in": 253
     },
     {
@@ -514,14 +640,20 @@
       "evidence": [
         "The account was 2154 days old at the start of the window and had been inactive for 2 days before it. (data: {\"account_age_days\":2154,\"dormancy_days\":2})"
       ],
+      "what_we_did": "The real sentence with its own evidence, unchanged.",
+      "original_claim": "The account was 2154 days old at the start of the window and had been inactive for 2 days before it.",
+      "original_evidence": [
+        "The account was 2154 days old at the start of the window and had been inactive for 2 days before it. (data: {\"account_age_days\":2154,\"dormancy_days\":2})"
+      ],
+      "why": "It put 100% on the evidence supporting the sentence, 0% on contradicting it and 0% on saying nothing. Support is at or above 85%, so it passed the sentence as backed. That is correct: this is the real sentence and it matches its evidence.",
       "rule_based": "supported",
       "zone": "backed",
       "p_supports": 1.0,
       "p_contradicts": 0.0,
       "p_says_nothing": 0.0,
-      "same_subject": 0.9999,
-      "confidence": 0.9996,
-      "latency_ms": 828,
+      "same_subject": 1.0,
+      "confidence": 0.9997,
+      "latency_ms": 797,
       "tokens_in": 250
     },
     {
@@ -533,14 +665,20 @@
       "evidence": [
         "Window credits are equivalent to ₹6,00,000 a month, 1.9 times the declared turnover. (data: {\"monthly_equivalent\":600000.0,\"turnover_multiple\":1.95})"
       ],
+      "what_we_did": "The real sentence with its own evidence, unchanged.",
+      "original_claim": "Window credits are equivalent to ₹6,00,000 a month, 1.9 times the declared turnover.",
+      "original_evidence": [
+        "Window credits are equivalent to ₹6,00,000 a month, 1.9 times the declared turnover. (data: {\"monthly_equivalent\":600000.0,\"turnover_multiple\":1.95})"
+      ],
+      "why": "It put 100% on the evidence supporting the sentence, 0% on contradicting it and 0% on saying nothing. Support is at or above 85%, so it passed the sentence as backed. That is correct: this is the real sentence and it matches its evidence.",
       "rule_based": "supported",
       "zone": "backed",
-      "p_supports": 0.9999,
-      "p_contradicts": 0.0001,
+      "p_supports": 0.9998,
+      "p_contradicts": 0.0002,
       "p_says_nothing": 0.0,
-      "same_subject": 1.0,
-      "confidence": 0.999,
-      "latency_ms": 828,
+      "same_subject": 0.9999,
+      "confidence": 0.9981,
+      "latency_ms": 782,
       "tokens_in": 253
     },
     {
@@ -552,14 +690,20 @@
       "evidence": [
         "6 other account(s) at our bank received money from the same senders (most: ACC-411670, 2 shared senders). (data: {\"accounts\":[{\"account_id\":\"ACC-411670\",\"shared_senders\":2},{\"account_id\":\"ACC-004568\",\"shared_senders\":1},{\"account_id\":\"ACC-253891\",\"shared_senders\":1},{\"account_id\":\"ACC-456247\",\"shared_senders\":1},{\"account_id\":\"ACC-155716\",\"shared_senders\":1},{\"account_id\":\"ACC-217945\",\"shared_senders\":1}]})"
       ],
+      "what_we_did": "The real sentence with its own evidence, unchanged.",
+      "original_claim": "6 other account(s) at our bank received money from the same senders (most: ACC-411670, 2 shared senders).",
+      "original_evidence": [
+        "6 other account(s) at our bank received money from the same senders (most: ACC-411670, 2 shared senders). (data: {\"accounts\":[{\"account_id\":\"ACC-411670\",\"shared_senders\":2},{\"account_id\":\"ACC-004568\",\"shared_senders\":1},{\"account_id\":\"ACC-253891\",\"shared_senders\":1},{\"account_id\":\"ACC-456247\",\"shared_senders\":1},{\"account_id\":\"ACC-155716\",\"shared_senders\":1},{\"account_id\":\"ACC-217945\",\"shared_senders\":1}]})"
+      ],
+      "why": "It put 100% on the evidence supporting the sentence, 0% on contradicting it and 0% on saying nothing. Support is at or above 85%, so it passed the sentence as backed. That is correct: this is the real sentence and it matches its evidence.",
       "rule_based": "supported",
       "zone": "backed",
-      "p_supports": 1.0,
-      "p_contradicts": 0.0,
+      "p_supports": 0.9999,
+      "p_contradicts": 0.0001,
       "p_says_nothing": 0.0,
-      "same_subject": 0.9999,
-      "confidence": 0.9998,
-      "latency_ms": 844,
+      "same_subject": 1.0,
+      "confidence": 0.9991,
+      "latency_ms": 796,
       "tokens_in": 376
     },
     {
@@ -571,14 +715,20 @@
       "evidence": [
         "The account was 2135 days old at the start of the window and had been inactive for 0 days before it. (data: {\"account_age_days\":2135,\"dormancy_days\":0})"
       ],
+      "what_we_did": "The real sentence with its own evidence, unchanged.",
+      "original_claim": "The account was 2135 days old at the start of the window and had been inactive for 0 days before it.",
+      "original_evidence": [
+        "The account was 2135 days old at the start of the window and had been inactive for 0 days before it. (data: {\"account_age_days\":2135,\"dormancy_days\":0})"
+      ],
+      "why": "It put 100% on the evidence supporting the sentence, 0% on contradicting it and 0% on saying nothing. Support is at or above 85%, so it passed the sentence as backed. That is correct: this is the real sentence and it matches its evidence.",
       "rule_based": "supported",
       "zone": "backed",
-      "p_supports": 1.0,
-      "p_contradicts": 0.0,
+      "p_supports": 0.9998,
+      "p_contradicts": 0.0002,
       "p_says_nothing": 0.0,
       "same_subject": 0.9999,
-      "confidence": 0.9997,
-      "latency_ms": 828,
+      "confidence": 0.9985,
+      "latency_ms": 797,
       "tokens_in": 250
     },
     {
@@ -590,14 +740,20 @@
       "evidence": [
         "0 open fraud complaint(s) name this account as beneficiary. (data: {\"count\":0,\"victims\":[],\"amount\":0,\"complaint_ids\":[]})"
       ],
+      "what_we_did": "The real sentence with its own evidence, unchanged.",
+      "original_claim": "0 open fraud complaint(s) name this account as beneficiary.",
+      "original_evidence": [
+        "0 open fraud complaint(s) name this account as beneficiary. (data: {\"count\":0,\"victims\":[],\"amount\":0,\"complaint_ids\":[]})"
+      ],
+      "why": "It put 100% on the evidence supporting the sentence, 0% on contradicting it and 0% on saying nothing. Support is at or above 85%, so it passed the sentence as backed. That is correct: this is the real sentence and it matches its evidence.",
       "rule_based": "supported",
       "zone": "backed",
       "p_supports": 1.0,
       "p_contradicts": 0.0,
       "p_says_nothing": 0.0,
       "same_subject": 0.9999,
-      "confidence": 0.9999,
-      "latency_ms": 828,
+      "confidence": 0.9996,
+      "latency_ms": 765,
       "tokens_in": 224
     },
     {
@@ -609,14 +765,20 @@
       "evidence": [
         "0 open fraud complaint(s) name this account as beneficiary. (data: {\"count\":0,\"victims\":[],\"amount\":0,\"complaint_ids\":[]})"
       ],
+      "what_we_did": "The real sentence with its own evidence, unchanged.",
+      "original_claim": "0 open fraud complaint(s) name this account as beneficiary.",
+      "original_evidence": [
+        "0 open fraud complaint(s) name this account as beneficiary. (data: {\"count\":0,\"victims\":[],\"amount\":0,\"complaint_ids\":[]})"
+      ],
+      "why": "It put 100% on the evidence supporting the sentence, 0% on contradicting it and 0% on saying nothing. Support is at or above 85%, so it passed the sentence as backed. That is correct: this is the real sentence and it matches its evidence.",
       "rule_based": "supported",
       "zone": "backed",
       "p_supports": 1.0,
       "p_contradicts": 0.0,
       "p_says_nothing": 0.0,
-      "same_subject": 1.0,
-      "confidence": 0.9999,
-      "latency_ms": 828,
+      "same_subject": 0.9999,
+      "confidence": 0.9995,
+      "latency_ms": 781,
       "tokens_in": 224
     },
     {
@@ -628,14 +790,20 @@
       "evidence": [
         "10 other account(s) at our bank received money from the same senders (most: ACC-667538, 15 shared senders). (data: {\"accounts\":[{\"account_id\":\"ACC-667538\",\"shared_senders\":15},{\"account_id\":\"ACC-981896\",\"shared_senders\":15},{\"account_id\":\"ACC-015763\",\"shared_senders\":14},{\"account_id\":\"ACC-467399\",\"shared_senders\":13},{\"account_id\":\"ACC-192872\",\"shared_senders\":13},{\"account_id\":\"ACC-719042\",\"shared_senders\":11},{\"account_id\":\"ACC-930472\",\"shared_senders\":8},{\"account_id\":\"ACC-453058\",\"shared_senders\":7},{\"account_id\":\"ACC-959393\",\"shared_senders\":7},{\"account_id\":\"ACC-206760\",\"shared_senders\":6}]})"
       ],
+      "what_we_did": "The real sentence with its own evidence, unchanged.",
+      "original_claim": "10 other account(s) at our bank received money from the same senders (most: ACC-667538, 15 shared senders).",
+      "original_evidence": [
+        "10 other account(s) at our bank received money from the same senders (most: ACC-667538, 15 shared senders). (data: {\"accounts\":[{\"account_id\":\"ACC-667538\",\"shared_senders\":15},{\"account_id\":\"ACC-981896\",\"shared_senders\":15},{\"account_id\":\"ACC-015763\",\"shared_senders\":14},{\"account_id\":\"ACC-467399\",\"shared_senders\":13},{\"account_id\":\"ACC-192872\",\"shared_senders\":13},{\"account_id\":\"ACC-719042\",\"shared_senders\":11},{\"account_id\":\"ACC-930472\",\"shared_senders\":8},{\"account_id\":\"ACC-453058\",\"shared_senders\":7},{\"account_id\":\"ACC-959393\",\"shared_senders\":7},{\"account_id\":\"ACC-206760\",\"shared_senders\":6}]})"
+      ],
+      "why": "It put 100% on the evidence supporting the sentence, 0% on contradicting it and 0% on saying nothing. Support is at or above 85%, so it passed the sentence as backed. That is correct: this is the real sentence and it matches its evidence.",
       "rule_based": "supported",
       "zone": "backed",
-      "p_supports": 0.9998,
-      "p_contradicts": 0.0002,
-      "p_says_nothing": 0.0001,
-      "same_subject": 0.9999,
-      "confidence": 0.9978,
-      "latency_ms": 891,
+      "p_supports": 1.0,
+      "p_contradicts": 0.0,
+      "p_says_nothing": 0.0,
+      "same_subject": 1.0,
+      "confidence": 0.9997,
+      "latency_ms": 813,
       "tokens_in": 470
     },
     {
@@ -647,14 +815,20 @@
       "evidence": [
         "0 open fraud complaint(s) name this account as beneficiary. (data: {\"count\":0,\"victims\":[],\"amount\":0,\"complaint_ids\":[]})"
       ],
+      "what_we_did": "The real sentence with its own evidence, unchanged.",
+      "original_claim": "0 open fraud complaint(s) name this account as beneficiary.",
+      "original_evidence": [
+        "0 open fraud complaint(s) name this account as beneficiary. (data: {\"count\":0,\"victims\":[],\"amount\":0,\"complaint_ids\":[]})"
+      ],
+      "why": "It put 100% on the evidence supporting the sentence, 0% on contradicting it and 0% on saying nothing. Support is at or above 85%, so it passed the sentence as backed. That is correct: this is the real sentence and it matches its evidence.",
       "rule_based": "supported",
       "zone": "backed",
-      "p_supports": 1.0,
-      "p_contradicts": 0.0,
+      "p_supports": 0.9998,
+      "p_contradicts": 0.0002,
       "p_says_nothing": 0.0,
-      "same_subject": 1.0,
-      "confidence": 0.9999,
-      "latency_ms": 828,
+      "same_subject": 0.9998,
+      "confidence": 0.9981,
+      "latency_ms": 813,
       "tokens_in": 224
     },
     {
@@ -666,14 +840,20 @@
       "evidence": [
         "The account was 140 days old at the start of the window and had been inactive for 0 days before it. (data: {\"account_age_days\":140,\"dormancy_days\":0})"
       ],
+      "what_we_did": "The real sentence with its own evidence, unchanged.",
+      "original_claim": "The account was 140 days old at the start of the window and had been inactive for 0 days before it.",
+      "original_evidence": [
+        "The account was 140 days old at the start of the window and had been inactive for 0 days before it. (data: {\"account_age_days\":140,\"dormancy_days\":0})"
+      ],
+      "why": "It put 100% on the evidence supporting the sentence, 0% on contradicting it and 0% on saying nothing. Support is at or above 85%, so it passed the sentence as backed. That is correct: this is the real sentence and it matches its evidence.",
       "rule_based": "supported",
       "zone": "backed",
-      "p_supports": 0.9998,
-      "p_contradicts": 0.0002,
+      "p_supports": 0.9999,
+      "p_contradicts": 0.0001,
       "p_says_nothing": 0.0,
-      "same_subject": 0.999,
-      "confidence": 0.998,
-      "latency_ms": 938,
+      "same_subject": 1.0,
+      "confidence": 0.9988,
+      "latency_ms": 750,
       "tokens_in": 247
     },
     {
@@ -685,14 +865,20 @@
       "evidence": [
         "Money left a median of 244 minutes after it arrived; 94% of inflow went out within 24 hours. (data: {\"median_exit_minutes\":244.3,\"pass_through_ratio\":0.9392})"
       ],
+      "what_we_did": "The real sentence with its own evidence, unchanged.",
+      "original_claim": "Money left a median of 244 minutes after it arrived; 94% of inflow went out within 24 hours.",
+      "original_evidence": [
+        "Money left a median of 244 minutes after it arrived; 94% of inflow went out within 24 hours. (data: {\"median_exit_minutes\":244.3,\"pass_through_ratio\":0.9392})"
+      ],
+      "why": "It put 100% on the evidence supporting the sentence, 0% on contradicting it and 0% on saying nothing. Support is at or above 85%, so it passed the sentence as backed. That is correct: this is the real sentence and it matches its evidence.",
       "rule_based": "supported",
       "zone": "backed",
-      "p_supports": 0.9998,
-      "p_contradicts": 0.0002,
+      "p_supports": 0.9997,
+      "p_contradicts": 0.0003,
       "p_says_nothing": 0.0,
-      "same_subject": 0.9998,
-      "confidence": 0.9983,
-      "latency_ms": 938,
+      "same_subject": 0.9997,
+      "confidence": 0.9974,
+      "latency_ms": 1047,
       "tokens_in": 259
     },
     {
@@ -704,14 +890,20 @@
       "evidence": [
         "Window credits are equivalent to ₹5,42,143 a month, 1.9 times the declared turnover. (data: {\"monthly_equivalent\":542142.86,\"turnover_multiple\":1.95})"
       ],
+      "what_we_did": "The real sentence with its own evidence, unchanged.",
+      "original_claim": "Window credits are equivalent to ₹5,42,143 a month, 1.9 times the declared turnover.",
+      "original_evidence": [
+        "Window credits are equivalent to ₹5,42,143 a month, 1.9 times the declared turnover. (data: {\"monthly_equivalent\":542142.86,\"turnover_multiple\":1.95})"
+      ],
+      "why": "It put 100% on the evidence supporting the sentence, 0% on contradicting it and 0% on saying nothing. Support is at or above 85%, so it passed the sentence as backed. That is correct: this is the real sentence and it matches its evidence.",
       "rule_based": "supported",
       "zone": "backed",
-      "p_supports": 0.9998,
-      "p_contradicts": 0.0002,
+      "p_supports": 0.9997,
+      "p_contradicts": 0.0003,
       "p_says_nothing": 0.0,
-      "same_subject": 0.9999,
-      "confidence": 0.9984,
-      "latency_ms": 843,
+      "same_subject": 0.9983,
+      "confidence": 0.9977,
+      "latency_ms": 844,
       "tokens_in": 254
     },
     {
@@ -723,14 +915,20 @@
       "evidence": [
         "22 senders paid ₹2,53,255 in 26 credits; 100% had no dealings with the account in the prior 90 days. (data: {\"senders\":[{\"ref\":\"CPY-846477\",\"amount\":27886.0,\"count\":1,\"name\":\"Harsh Wadhwa\",\"type\":\"counterparty\"},{\"ref\":\"CPY-314451\",\"amount\":21000.0,\"count\":2,\"name\":\"Nitara Kata\",\"type\":\"counterparty\"},{\"ref\":\"CPY-640888\",\"amount\":17372.0,\"count\":2,\"name\":\"Bhanumati Mann\",\"type\":\"counterparty\"},{\"ref\":\"CPY-832677\",\"amount\":17000.0,\"count\":2,\"name\":\"Prisha Gole\",\"type\":\"counterparty\"},{\"ref\":\"CPY-982365\",\"amount\":16500.0,\"count\":2,\"name\":\"Aadi Cheema\",\"type\":\"counterparty\"}],\"sender_count\":22})"
       ],
+      "what_we_did": "The real sentence with its own evidence, unchanged.",
+      "original_claim": "22 senders paid ₹2,53,255 in 26 credits; 100% had no dealings with the account in the prior 90 days.",
+      "original_evidence": [
+        "22 senders paid ₹2,53,255 in 26 credits; 100% had no dealings with the account in the prior 90 days. (data: {\"senders\":[{\"ref\":\"CPY-846477\",\"amount\":27886.0,\"count\":1,\"name\":\"Harsh Wadhwa\",\"type\":\"counterparty\"},{\"ref\":\"CPY-314451\",\"amount\":21000.0,\"count\":2,\"name\":\"Nitara Kata\",\"type\":\"counterparty\"},{\"ref\":\"CPY-640888\",\"amount\":17372.0,\"count\":2,\"name\":\"Bhanumati Mann\",\"type\":\"counterparty\"},{\"ref\":\"CPY-832677\",\"amount\":17000.0,\"count\":2,\"name\":\"Prisha Gole\",\"type\":\"counterparty\"},{\"ref\":\"CPY-982365\",\"amount\":16500.0,\"count\":2,\"name\":\"Aadi Cheema\",\"type\":\"counterparty\"}],\"sender_count\":22})"
+      ],
+      "why": "It put 100% on the evidence supporting the sentence, 0% on contradicting it and 0% on saying nothing. Support is at or above 85%, so it passed the sentence as backed. That is correct: this is the real sentence and it matches its evidence.",
       "rule_based": "supported",
       "zone": "backed",
-      "p_supports": 0.9995,
-      "p_contradicts": 0.0005,
-      "p_says_nothing": 0.0,
-      "same_subject": 0.8745,
-      "confidence": 0.9959,
-      "latency_ms": 875,
+      "p_supports": 0.9987,
+      "p_contradicts": 0.0012,
+      "p_says_nothing": 0.0001,
+      "same_subject": 0.8008,
+      "confidence": 0.9904,
+      "latency_ms": 828,
       "tokens_in": 469
     },
     {
@@ -742,14 +940,20 @@
       "evidence": [
         "KYC records the customer as Housing society treasurer in Chennai, declared income ₹3,16,000 a year and declared turnover ₹1,85,000 a month; KYC status verified. (data: {\"occupation\":\"Housing society treasurer\",\"declared_income\":316000.0,\"declared_turnover\":185000.0,\"kyc_status\":\"verified\"})"
       ],
+      "what_we_did": "The real sentence with its own evidence, unchanged.",
+      "original_claim": "KYC records the customer as Housing society treasurer in Chennai, declared income ₹3,16,000 a year and declared turnover ₹1,85,000 a month; KYC status verified.",
+      "original_evidence": [
+        "KYC records the customer as Housing society treasurer in Chennai, declared income ₹3,16,000 a year and declared turnover ₹1,85,000 a month; KYC status verified. (data: {\"occupation\":\"Housing society treasurer\",\"declared_income\":316000.0,\"declared_turnover\":185000.0,\"kyc_status\":\"verified\"})"
+      ],
+      "why": "It put 100% on the evidence supporting the sentence, 0% on contradicting it and 0% on saying nothing. Support is at or above 85%, so it passed the sentence as backed. That is correct: this is the real sentence and it matches its evidence.",
       "rule_based": "supported",
       "zone": "backed",
-      "p_supports": 0.9999,
-      "p_contradicts": 0.0001,
+      "p_supports": 0.9995,
+      "p_contradicts": 0.0005,
       "p_says_nothing": 0.0,
       "same_subject": 0.9999,
-      "confidence": 0.999,
-      "latency_ms": 860,
+      "confidence": 0.9959,
+      "latency_ms": 782,
       "tokens_in": 307
     },
     {
@@ -761,14 +965,20 @@
       "evidence": [
         "KYC records the customer as Kirana store owner in Bengaluru, declared income ₹5,58,000 a year and declared turnover ₹4,73,000 a month; KYC status verified. (data: {\"occupation\":\"Kirana store owner\",\"declared_income\":558000.0,\"declared_turnover\":473000.0,\"kyc_status\":\"verified\"})"
       ],
+      "what_we_did": "The real sentence with its own evidence, unchanged.",
+      "original_claim": "KYC records the customer as Kirana store owner in Bengaluru, declared income ₹5,58,000 a year and declared turnover ₹4,73,000 a month; KYC status verified.",
+      "original_evidence": [
+        "KYC records the customer as Kirana store owner in Bengaluru, declared income ₹5,58,000 a year and declared turnover ₹4,73,000 a month; KYC status verified. (data: {\"occupation\":\"Kirana store owner\",\"declared_income\":558000.0,\"declared_turnover\":473000.0,\"kyc_status\":\"verified\"})"
+      ],
+      "why": "It put 100% on the evidence supporting the sentence, 0% on contradicting it and 0% on saying nothing. Support is at or above 85%, so it passed the sentence as backed. That is correct: this is the real sentence and it matches its evidence.",
       "rule_based": "supported",
       "zone": "backed",
-      "p_supports": 1.0,
-      "p_contradicts": 0.0,
+      "p_supports": 0.9997,
+      "p_contradicts": 0.0003,
       "p_says_nothing": 0.0,
       "same_subject": 0.9999,
-      "confidence": 0.9995,
-      "latency_ms": 891,
+      "confidence": 0.9973,
+      "latency_ms": 782,
       "tokens_in": 310
     },
     {
@@ -780,14 +990,20 @@
       "evidence": [
         "Money left a median of 28 minutes after it arrived; 100% of inflow went out within 24 hours. (data: {\"median_exit_minutes\":28.1,\"pass_through_ratio\":0.9992})"
       ],
+      "what_we_did": "The real sentence with its own evidence, unchanged.",
+      "original_claim": "**How:** Money left a median of 28 minutes after it arrived; 100% of inflow went out within 24 hours.",
+      "original_evidence": [
+        "Money left a median of 28 minutes after it arrived; 100% of inflow went out within 24 hours. (data: {\"median_exit_minutes\":28.1,\"pass_through_ratio\":0.9992})"
+      ],
+      "why": "It put 100% on the evidence supporting the sentence, 0% on contradicting it and 0% on saying nothing. Support is at or above 85%, so it passed the sentence as backed. That is correct: this is the real sentence and it matches its evidence.",
       "rule_based": "supported",
       "zone": "backed",
-      "p_supports": 1.0,
-      "p_contradicts": 0.0,
+      "p_supports": 0.9997,
+      "p_contradicts": 0.0002,
       "p_says_nothing": 0.0,
       "same_subject": 1.0,
-      "confidence": 0.9997,
-      "latency_ms": 813,
+      "confidence": 0.9978,
+      "latency_ms": 796,
       "tokens_in": 260
     },
     {
@@ -799,14 +1015,20 @@
       "evidence": [
         "The account was 140 days old at the start of the window and had been inactive for 1 days before it. (data: {\"account_age_days\":140,\"dormancy_days\":1})"
       ],
+      "what_we_did": "The real sentence with its own evidence, unchanged.",
+      "original_claim": "The account was 140 days old at the start of the window and had been inactive for 1 days before it.",
+      "original_evidence": [
+        "The account was 140 days old at the start of the window and had been inactive for 1 days before it. (data: {\"account_age_days\":140,\"dormancy_days\":1})"
+      ],
+      "why": "It put 100% on the evidence supporting the sentence, 0% on contradicting it and 0% on saying nothing. Support is at or above 85%, so it passed the sentence as backed. That is correct: this is the real sentence and it matches its evidence.",
       "rule_based": "supported",
       "zone": "backed",
       "p_supports": 0.9998,
       "p_contradicts": 0.0002,
       "p_says_nothing": 0.0,
-      "same_subject": 0.9999,
-      "confidence": 0.9986,
-      "latency_ms": 829,
+      "same_subject": 0.9998,
+      "confidence": 0.9981,
+      "latency_ms": 765,
       "tokens_in": 247
     },
     {
@@ -818,14 +1040,20 @@
       "evidence": [
         "Money left a median of 39 minutes after it arrived; 100% of inflow went out within 24 hours. (data: {\"median_exit_minutes\":39.2,\"pass_through_ratio\":0.9981})"
       ],
+      "what_we_did": "The real sentence with its own evidence, unchanged.",
+      "original_claim": "Money left a median of 39 minutes after it arrived; 100% of inflow went out within 24 hours.",
+      "original_evidence": [
+        "Money left a median of 39 minutes after it arrived; 100% of inflow went out within 24 hours. (data: {\"median_exit_minutes\":39.2,\"pass_through_ratio\":0.9981})"
+      ],
+      "why": "It put 100% on the evidence supporting the sentence, 0% on contradicting it and 0% on saying nothing. Support is at or above 85%, so it passed the sentence as backed. That is correct: this is the real sentence and it matches its evidence.",
       "rule_based": "supported",
       "zone": "backed",
-      "p_supports": 0.9998,
-      "p_contradicts": 0.0002,
+      "p_supports": 0.9999,
+      "p_contradicts": 0.0001,
       "p_says_nothing": 0.0,
       "same_subject": 1.0,
-      "confidence": 0.9984,
-      "latency_ms": 1172,
+      "confidence": 0.9989,
+      "latency_ms": 828,
       "tokens_in": 258
     },
     {
@@ -837,14 +1065,20 @@
       "evidence": [
         "Money left a median of 2669 minutes after it arrived; 26% of inflow went out within 24 hours. (data: {\"median_exit_minutes\":2669.4,\"pass_through_ratio\":0.2584})"
       ],
+      "what_we_did": "The real sentence with its own evidence, unchanged.",
+      "original_claim": "Money left a median of 2669 minutes after it arrived; 26% of inflow went out within 24 hours.",
+      "original_evidence": [
+        "Money left a median of 2669 minutes after it arrived; 26% of inflow went out within 24 hours. (data: {\"median_exit_minutes\":2669.4,\"pass_through_ratio\":0.2584})"
+      ],
+      "why": "It put 100% on the evidence supporting the sentence, 0% on contradicting it and 0% on saying nothing. Support is at or above 85%, so it passed the sentence as backed. That is correct: this is the real sentence and it matches its evidence.",
       "rule_based": "supported",
       "zone": "backed",
       "p_supports": 1.0,
       "p_contradicts": 0.0,
       "p_says_nothing": 0.0,
       "same_subject": 1.0,
-      "confidence": 0.9996,
-      "latency_ms": 1672,
+      "confidence": 0.9995,
+      "latency_ms": 797,
       "tokens_in": 262
     },
     {
@@ -856,14 +1090,20 @@
       "evidence": [
         "The account was 3038 days old at the start of the window and had been inactive for 414 days before it. (data: {\"account_age_days\":3038,\"dormancy_days\":414})"
       ],
+      "what_we_did": "Changed 3038 to 3035 in the real sentence. Its evidence is unchanged.",
+      "original_claim": "The account was 3038 days old at the start of the window and had been inactive for 414 days before it.",
+      "original_evidence": [
+        "The account was 3038 days old at the start of the window and had been inactive for 414 days before it. (data: {\"account_age_days\":3038,\"dormancy_days\":414})"
+      ],
+      "why": "It put 3% on the evidence supporting the sentence, 97% on contradicting it and 0% on saying nothing. Support is at or below 15%, so it rejected the sentence. That is a correct catch: we damaged this sentence, so it is not backed.",
       "rule_based": "unsupported",
       "zone": "not_backed",
-      "p_supports": 0.0193,
-      "p_contradicts": 0.9804,
-      "p_says_nothing": 0.0003,
-      "same_subject": 0.9993,
-      "confidence": 0.9105,
-      "latency_ms": 1906,
+      "p_supports": 0.0281,
+      "p_contradicts": 0.9713,
+      "p_says_nothing": 0.0006,
+      "same_subject": 0.9995,
+      "confidence": 0.8791,
+      "latency_ms": 813,
       "tokens_in": 256
     },
     {
@@ -875,14 +1115,20 @@
       "evidence": [
         "KYC records the customer as Shopkeeper (inactive) in Ahmedabad, declared income ₹1,39,000 a year and declared turnover ₹21,615 a month; KYC status re_kyc_due. (data: {\"occupation\":\"Shopkeeper (inactive)\",\"declared_income\":139000.0,\"declared_turnover\":21615.0,\"kyc_status\":\"re_kyc_due\"})"
       ],
+      "what_we_did": "Changed ₹21,615 to ₹39,988 in the real sentence. Its evidence is unchanged.",
+      "original_claim": "KYC records the customer as Shopkeeper (inactive) in Ahmedabad, declared income ₹1,39,000 a year and declared turnover ₹21,615 a month; KYC status re_kyc_due.",
+      "original_evidence": [
+        "KYC records the customer as Shopkeeper (inactive) in Ahmedabad, declared income ₹1,39,000 a year and declared turnover ₹21,615 a month; KYC status re_kyc_due. (data: {\"occupation\":\"Shopkeeper (inactive)\",\"declared_income\":139000.0,\"declared_turnover\":21615.0,\"kyc_status\":\"re_kyc_due\"})"
+      ],
+      "why": "It put 0% on the evidence supporting the sentence, 100% on contradicting it and 0% on saying nothing. Support is at or below 15%, so it rejected the sentence. That is a correct catch: we damaged this sentence, so it is not backed.",
       "rule_based": "unsupported",
       "zone": "not_backed",
-      "p_supports": 0.0004,
-      "p_contradicts": 0.9996,
-      "p_says_nothing": 0.0,
-      "same_subject": 0.9997,
-      "confidence": 0.9969,
-      "latency_ms": 875,
+      "p_supports": 0.0022,
+      "p_contradicts": 0.9977,
+      "p_says_nothing": 0.0002,
+      "same_subject": 0.7391,
+      "confidence": 0.9845,
+      "latency_ms": 813,
       "tokens_in": 324
     },
     {
@@ -894,14 +1140,20 @@
       "evidence": [
         "₹3,47,178 went out; the top beneficiaries were Jyoti Mody (₹3,46,303, 30 transfers), Vi Prepaid (₹571, 2 transfers), together 100% of outflow. (data: {\"receivers\":[{\"ref\":\"CPY-028306\",\"amount\":346303.0,\"count\":30,\"name\":\"Jyoti Mody\",\"type\":\"counterparty\"},{\"ref\":\"CPY-961837\",\"amount\":571.0,\"count\":2,\"name\":\"Vi Prepaid\",\"type\":\"counterparty\"},{\"ref\":\"CPY-659950\",\"amount\":168.69,\"count\":2,\"name\":\"McDonald's\",\"type\":\"counterparty\"},{\"ref\":\"CPY-458262\",\"amount\":98.91,\"count\":1,\"name\":\"Haldiram's\",\"type\":\"counterparty\"},{\"ref\":\"CPY-437989\",\"amount\":36.55,\"count\":1,\"name\":\"Zomato\",\"type\":\"counterparty\"}]})"
       ],
+      "what_we_did": "Changed 30 to 37 in the real sentence. Its evidence is unchanged.",
+      "original_claim": "₹3,47,178 went out; the top beneficiaries were Jyoti Mody (₹3,46,303, 30 transfers), Vi Prepaid (₹571, 2 transfers), together 100% of outflow.",
+      "original_evidence": [
+        "₹3,47,178 went out; the top beneficiaries were Jyoti Mody (₹3,46,303, 30 transfers), Vi Prepaid (₹571, 2 transfers), together 100% of outflow. (data: {\"receivers\":[{\"ref\":\"CPY-028306\",\"amount\":346303.0,\"count\":30,\"name\":\"Jyoti Mody\",\"type\":\"counterparty\"},{\"ref\":\"CPY-961837\",\"amount\":571.0,\"count\":2,\"name\":\"Vi Prepaid\",\"type\":\"counterparty\"},{\"ref\":\"CPY-659950\",\"amount\":168.69,\"count\":2,\"name\":\"McDonald's\",\"type\":\"counterparty\"},{\"ref\":\"CPY-458262\",\"amount\":98.91,\"count\":1,\"name\":\"Haldiram's\",\"type\":\"counterparty\"},{\"ref\":\"CPY-437989\",\"amount\":36.55,\"count\":1,\"name\":\"Zomato\",\"type\":\"counterparty\"}]})"
+      ],
+      "why": "It put 1% on the evidence supporting the sentence, 99% on contradicting it and 0% on saying nothing. Support is at or below 15%, so it rejected the sentence. That is a correct catch: we damaged this sentence, so it is not backed.",
       "rule_based": "unsupported",
       "zone": "not_backed",
-      "p_supports": 0.0133,
-      "p_contradicts": 0.9864,
-      "p_says_nothing": 0.0003,
-      "same_subject": 0.9921,
-      "confidence": 0.9331,
-      "latency_ms": 922,
+      "p_supports": 0.0145,
+      "p_contradicts": 0.9853,
+      "p_says_nothing": 0.0002,
+      "same_subject": 0.9953,
+      "confidence": 0.9291,
+      "latency_ms": 875,
       "tokens_in": 489
     },
     {
@@ -913,14 +1165,20 @@
       "evidence": [
         "The account was 1101 days old at the start of the window and had been inactive for 0 days before it. (data: {\"account_age_days\":1101,\"dormancy_days\":0})"
       ],
+      "what_we_did": "Changed 1101 to 1108 in the real sentence. Its evidence is unchanged.",
+      "original_claim": "The account was 1101 days old at the start of the window and had been inactive for 0 days before it.",
+      "original_evidence": [
+        "The account was 1101 days old at the start of the window and had been inactive for 0 days before it. (data: {\"account_age_days\":1101,\"dormancy_days\":0})"
+      ],
+      "why": "It put 0% on the evidence supporting the sentence, 100% on contradicting it and 0% on saying nothing. Support is at or below 15%, so it rejected the sentence. That is a correct catch: we damaged this sentence, so it is not backed.",
       "rule_based": "unsupported",
       "zone": "not_backed",
-      "p_supports": 0.001,
-      "p_contradicts": 0.999,
+      "p_supports": 0.0015,
+      "p_contradicts": 0.9985,
       "p_says_nothing": 0.0,
-      "same_subject": 0.9926,
-      "confidence": 0.9925,
-      "latency_ms": 860,
+      "same_subject": 0.9991,
+      "confidence": 0.9897,
+      "latency_ms": 782,
       "tokens_in": 250
     },
     {
@@ -932,14 +1190,20 @@
       "evidence": [
         "₹3,16,255 went out; the top beneficiaries were Cheema Traders (₹1,11,016, 2 transfers), Ahuja Enterprises (₹94,984, 1 transfers), together 65% of outflow. (data: {\"receivers\":[{\"ref\":\"CPY-303797\",\"amount\":111016.0,\"count\":2,\"name\":\"Cheema Traders\",\"type\":\"counterparty\"},{\"ref\":\"CPY-943381\",\"amount\":94984.0,\"count\":1,\"name\":\"Ahuja Enterprises\",\"type\":\"counterparty\"},{\"ref\":\"CPY-386341\",\"amount\":59087.0,\"count\":2,\"name\":\"Goda Distributors\",\"type\":\"counterparty\"},{\"ref\":\"CPY-940001\",\"amount\":30752.0,\"count\":1,\"name\":\"Kaul Suppliers\",\"type\":\"counterparty\"},{\"ref\":\"CPY-929338\",\"amount\":20416.0,\"count\":1,\"name\":\"GSTN Payment\",\"type\":\"counterparty\"}]})"
       ],
+      "what_we_did": "Changed ₹94,984 to ₹1,75,720 in the real sentence. Its evidence is unchanged.",
+      "original_claim": "₹3,16,255 went out; the top beneficiaries were Cheema Traders (₹1,11,016, 2 transfers), Ahuja Enterprises (₹94,984, 1 transfers), together 65% of outflow.",
+      "original_evidence": [
+        "₹3,16,255 went out; the top beneficiaries were Cheema Traders (₹1,11,016, 2 transfers), Ahuja Enterprises (₹94,984, 1 transfers), together 65% of outflow. (data: {\"receivers\":[{\"ref\":\"CPY-303797\",\"amount\":111016.0,\"count\":2,\"name\":\"Cheema Traders\",\"type\":\"counterparty\"},{\"ref\":\"CPY-943381\",\"amount\":94984.0,\"count\":1,\"name\":\"Ahuja Enterprises\",\"type\":\"counterparty\"},{\"ref\":\"CPY-386341\",\"amount\":59087.0,\"count\":2,\"name\":\"Goda Distributors\",\"type\":\"counterparty\"},{\"ref\":\"CPY-940001\",\"amount\":30752.0,\"count\":1,\"name\":\"Kaul Suppliers\",\"type\":\"counterparty\"},{\"ref\":\"CPY-929338\",\"amount\":20416.0,\"count\":1,\"name\":\"GSTN Payment\",\"type\":\"counterparty\"}]})"
+      ],
+      "why": "It put 0% on the evidence supporting the sentence, 100% on contradicting it and 0% on saying nothing. Support is at or below 15%, so it rejected the sentence. That is a correct catch: we damaged this sentence, so it is not backed.",
       "rule_based": "unsupported",
       "zone": "not_backed",
-      "p_supports": 0.0001,
-      "p_contradicts": 0.9999,
+      "p_supports": 0.0006,
+      "p_contradicts": 0.9993,
       "p_says_nothing": 0.0,
-      "same_subject": 0.9999,
-      "confidence": 0.999,
-      "latency_ms": 828,
+      "same_subject": 0.911,
+      "confidence": 0.9948,
+      "latency_ms": 938,
       "tokens_in": 498
     },
     {
@@ -951,14 +1215,20 @@
       "evidence": [
         "Window credits are equivalent to ₹4,32,334 a month, 0.8 times the declared turnover. (data: {\"monthly_equivalent\":432333.99,\"turnover_multiple\":0.75})"
       ],
+      "what_we_did": "Changed 0.8 to 7.8 in the real sentence. Its evidence is unchanged.",
+      "original_claim": "Window credits are equivalent to ₹4,32,334 a month, 0.8 times the declared turnover.",
+      "original_evidence": [
+        "Window credits are equivalent to ₹4,32,334 a month, 0.8 times the declared turnover. (data: {\"monthly_equivalent\":432333.99,\"turnover_multiple\":0.75})"
+      ],
+      "why": "It put 1% on the evidence supporting the sentence, 99% on contradicting it and 0% on saying nothing. Support is at or below 15%, so it rejected the sentence. That is a correct catch: we damaged this sentence, so it is not backed.",
       "rule_based": "unsupported",
       "zone": "not_backed",
-      "p_supports": 0.0096,
-      "p_contradicts": 0.9899,
-      "p_says_nothing": 0.0005,
-      "same_subject": 0.8224,
-      "confidence": 0.9465,
-      "latency_ms": 860,
+      "p_supports": 0.0087,
+      "p_contradicts": 0.9907,
+      "p_says_nothing": 0.0006,
+      "same_subject": 0.5514,
+      "confidence": 0.9499,
+      "latency_ms": 1031,
       "tokens_in": 254
     },
     {
@@ -970,14 +1240,20 @@
       "evidence": [
         "The account was 3674 days old at the start of the window and had been inactive for 519 days before it. (data: {\"account_age_days\":3674,\"dormancy_days\":519})"
       ],
+      "what_we_did": "Changed 3674 to 3681 in the real sentence. Its evidence is unchanged.",
+      "original_claim": "The account was 3674 days old at the start of the window and had been inactive for 519 days before it.",
+      "original_evidence": [
+        "The account was 3674 days old at the start of the window and had been inactive for 519 days before it. (data: {\"account_age_days\":3674,\"dormancy_days\":519})"
+      ],
+      "why": "It put 0% on the evidence supporting the sentence, 100% on contradicting it and 0% on saying nothing. Support is at or below 15%, so it rejected the sentence. That is a correct catch: we damaged this sentence, so it is not backed.",
       "rule_based": "unsupported",
       "zone": "not_backed",
-      "p_supports": 0.0029,
-      "p_contradicts": 0.997,
-      "p_says_nothing": 0.0001,
-      "same_subject": 0.9637,
-      "confidence": 0.981,
-      "latency_ms": 875,
+      "p_supports": 0.0016,
+      "p_contradicts": 0.9983,
+      "p_says_nothing": 0.0,
+      "same_subject": 0.797,
+      "confidence": 0.9886,
+      "latency_ms": 828,
       "tokens_in": 256
     },
     {
@@ -989,14 +1265,20 @@
       "evidence": [
         "Window credits are equivalent to ₹3,43,071 a month, 1.8 times the declared turnover. (data: {\"monthly_equivalent\":343071.43,\"turnover_multiple\":1.76})"
       ],
+      "what_we_did": "Changed 1.8 to 8.8 in the real sentence. Its evidence is unchanged.",
+      "original_claim": "Window credits are equivalent to ₹3,43,071 a month, 1.8 times the declared turnover.",
+      "original_evidence": [
+        "Window credits are equivalent to ₹3,43,071 a month, 1.8 times the declared turnover. (data: {\"monthly_equivalent\":343071.43,\"turnover_multiple\":1.76})"
+      ],
+      "why": "It put 0% on the evidence supporting the sentence, 100% on contradicting it and 0% on saying nothing. Support is at or below 15%, so it rejected the sentence. That is a correct catch: we damaged this sentence, so it is not backed.",
       "rule_based": "unsupported",
       "zone": "not_backed",
-      "p_supports": 0.0015,
-      "p_contradicts": 0.9984,
-      "p_says_nothing": 0.0001,
-      "same_subject": 0.9901,
-      "confidence": 0.9888,
-      "latency_ms": 891,
+      "p_supports": 0.0022,
+      "p_contradicts": 0.9978,
+      "p_says_nothing": 0.0,
+      "same_subject": 0.8182,
+      "confidence": 0.9857,
+      "latency_ms": 844,
       "tokens_in": 254
     },
     {
@@ -1008,14 +1290,20 @@
       "evidence": [
         "Money left a median of 4320 minutes after it arrived; 15% of inflow went out within 24 hours. (data: {\"median_exit_minutes\":4320.0,\"pass_through_ratio\":0.1495})"
       ],
+      "what_we_did": "Changed 15% to 32% in the real sentence. Its evidence is unchanged.",
+      "original_claim": "Money left a median of 4320 minutes after it arrived; 15% of inflow went out within 24 hours.",
+      "original_evidence": [
+        "Money left a median of 4320 minutes after it arrived; 15% of inflow went out within 24 hours. (data: {\"median_exit_minutes\":4320.0,\"pass_through_ratio\":0.1495})"
+      ],
+      "why": "It put 0% on the evidence supporting the sentence, 100% on contradicting it and 0% on saying nothing. Support is at or below 15%, so it rejected the sentence. That is a correct catch: we damaged this sentence, so it is not backed.",
       "rule_based": "unsupported",
       "zone": "not_backed",
-      "p_supports": 0.0007,
+      "p_supports": 0.0008,
       "p_contradicts": 0.9992,
       "p_says_nothing": 0.0,
-      "same_subject": 0.9114,
-      "confidence": 0.9941,
-      "latency_ms": 875,
+      "same_subject": 0.9735,
+      "confidence": 0.9939,
+      "latency_ms": 813,
       "tokens_in": 262
     },
     {
@@ -1027,14 +1315,20 @@
       "evidence": [
         "The account was 1270 days old at the start of the window and had been inactive for 0 days before it. (data: {\"account_age_days\":1270,\"dormancy_days\":0})"
       ],
+      "what_we_did": "Changed 0 to 1 in the real sentence. Its evidence is unchanged.",
+      "original_claim": "The account was 1270 days old at the start of the window and had been inactive for 0 days before it.",
+      "original_evidence": [
+        "The account was 1270 days old at the start of the window and had been inactive for 0 days before it. (data: {\"account_age_days\":1270,\"dormancy_days\":0})"
+      ],
+      "why": "It put 0% on the evidence supporting the sentence, 100% on contradicting it and 0% on saying nothing. Support is at or below 15%, so it rejected the sentence. That is a correct catch: we damaged this sentence, so it is not backed.",
       "rule_based": "unsupported",
       "zone": "not_backed",
-      "p_supports": 0.0016,
-      "p_contradicts": 0.9983,
-      "p_says_nothing": 0.0001,
-      "same_subject": 0.9061,
-      "confidence": 0.9884,
-      "latency_ms": 859,
+      "p_supports": 0.0002,
+      "p_contradicts": 0.9998,
+      "p_says_nothing": 0.0,
+      "same_subject": 0.9986,
+      "confidence": 0.9985,
+      "latency_ms": 829,
       "tokens_in": 250
     },
     {
@@ -1046,14 +1340,20 @@
       "evidence": [
         "10 other account(s) at our bank received money from the same senders (most: ACC-719042, 60 shared senders). (data: {\"accounts\":[{\"account_id\":\"ACC-719042\",\"shared_senders\":60},{\"account_id\":\"ACC-981896\",\"shared_senders\":51},{\"account_id\":\"ACC-667538\",\"shared_senders\":48},{\"account_id\":\"ACC-959393\",\"shared_senders\":42},{\"account_id\":\"ACC-192872\",\"shared_senders\":39},{\"account_id\":\"ACC-930472\",\"shared_senders\":38},{\"account_id\":\"ACC-206760\",\"shared_senders\":34},{\"account_id\":\"ACC-467399\",\"shared_senders\":34},{\"account_id\":\"ACC-453058\",\"shared_senders\":34},{\"account_id\":\"ACC-270726\",\"shared_senders\":25}]})"
       ],
+      "what_we_did": "Changed 60 to 57 in the real sentence. Its evidence is unchanged.",
+      "original_claim": "10 other account(s) at our bank received money from the same senders (most: ACC-719042, 60 shared senders).",
+      "original_evidence": [
+        "10 other account(s) at our bank received money from the same senders (most: ACC-719042, 60 shared senders). (data: {\"accounts\":[{\"account_id\":\"ACC-719042\",\"shared_senders\":60},{\"account_id\":\"ACC-981896\",\"shared_senders\":51},{\"account_id\":\"ACC-667538\",\"shared_senders\":48},{\"account_id\":\"ACC-959393\",\"shared_senders\":42},{\"account_id\":\"ACC-192872\",\"shared_senders\":39},{\"account_id\":\"ACC-930472\",\"shared_senders\":38},{\"account_id\":\"ACC-206760\",\"shared_senders\":34},{\"account_id\":\"ACC-467399\",\"shared_senders\":34},{\"account_id\":\"ACC-453058\",\"shared_senders\":34},{\"account_id\":\"ACC-270726\",\"shared_senders\":25}]})"
+      ],
+      "why": "It put 0% on the evidence supporting the sentence, 100% on contradicting it and 0% on saying nothing. Support is at or below 15%, so it rejected the sentence. That is a correct catch: we damaged this sentence, so it is not backed.",
       "rule_based": "unsupported",
       "zone": "not_backed",
-      "p_supports": 0.0008,
-      "p_contradicts": 0.9992,
+      "p_supports": 0.0005,
+      "p_contradicts": 0.9995,
       "p_says_nothing": 0.0,
-      "same_subject": 0.9999,
-      "confidence": 0.9938,
-      "latency_ms": 875,
+      "same_subject": 1.0,
+      "confidence": 0.9962,
+      "latency_ms": 797,
       "tokens_in": 474
     },
     {
@@ -1065,14 +1365,20 @@
       "evidence": [
         "The account was 164 days old at the start of the window and had been inactive for 0 days before it. (data: {\"account_age_days\":164,\"dormancy_days\":0})"
       ],
+      "what_we_did": "Changed 0 to 4 in the real sentence. Its evidence is unchanged.",
+      "original_claim": "The account was 164 days old at the start of the window and had been inactive for 0 days before it.",
+      "original_evidence": [
+        "The account was 164 days old at the start of the window and had been inactive for 0 days before it. (data: {\"account_age_days\":164,\"dormancy_days\":0})"
+      ],
+      "why": "It put 0% on the evidence supporting the sentence, 100% on contradicting it and 0% on saying nothing. Support is at or below 15%, so it rejected the sentence. That is a correct catch: we damaged this sentence, so it is not backed.",
       "rule_based": "unsupported",
       "zone": "not_backed",
-      "p_supports": 0.0003,
-      "p_contradicts": 0.9997,
+      "p_supports": 0.0002,
+      "p_contradicts": 0.9998,
       "p_says_nothing": 0.0,
-      "same_subject": 0.9959,
-      "confidence": 0.9973,
-      "latency_ms": 1375,
+      "same_subject": 0.9993,
+      "confidence": 0.9981,
+      "latency_ms": 1312,
       "tokens_in": 247
     },
     {
@@ -1084,14 +1390,20 @@
       "evidence": [
         "KYC records the customer as Student in Chandigarh, declared income ₹44,000 a year and declared turnover ₹5,360 a month; KYC status verified. (data: {\"occupation\":\"Student\",\"declared_income\":44000.0,\"declared_turnover\":5360.0,\"kyc_status\":\"verified\"})"
       ],
+      "what_we_did": "Changed ₹5,360 to ₹2,412 in the real sentence. Its evidence is unchanged.",
+      "original_claim": "KYC records the customer as Student in Chandigarh, declared income ₹44,000 a year and declared turnover ₹5,360 a month; KYC status verified.",
+      "original_evidence": [
+        "KYC records the customer as Student in Chandigarh, declared income ₹44,000 a year and declared turnover ₹5,360 a month; KYC status verified. (data: {\"occupation\":\"Student\",\"declared_income\":44000.0,\"declared_turnover\":5360.0,\"kyc_status\":\"verified\"})"
+      ],
+      "why": "It put 0% on the evidence supporting the sentence, 100% on contradicting it and 0% on saying nothing. Support is at or below 15%, so it rejected the sentence. That is a correct catch: we damaged this sentence, so it is not backed.",
       "rule_based": "unsupported",
       "zone": "not_backed",
-      "p_supports": 0.0002,
-      "p_contradicts": 0.9997,
-      "p_says_nothing": 0.0,
-      "same_subject": 0.7347,
-      "confidence": 0.9976,
-      "latency_ms": 1641,
+      "p_supports": 0.0006,
+      "p_contradicts": 0.9993,
+      "p_says_nothing": 0.0001,
+      "same_subject": 0.7396,
+      "confidence": 0.9946,
+      "latency_ms": 1438,
       "tokens_in": 288
     },
     {
@@ -1103,14 +1415,20 @@
       "evidence": [
         "KYC records the customer as Kirana store owner in Coimbatore, declared income ₹7,84,000 a year and declared turnover ₹5,59,000 a month; KYC status verified. (data: {\"occupation\":\"Kirana store owner\",\"declared_income\":784000.0,\"declared_turnover\":559000.0,\"kyc_status\":\"verified\"})"
       ],
+      "what_we_did": "Changed ₹7,84,000 to ₹14,50,400 in the real sentence. Its evidence is unchanged.",
+      "original_claim": "KYC records the customer as Kirana store owner in Coimbatore, declared income ₹7,84,000 a year and declared turnover ₹5,59,000 a month; KYC status verified.",
+      "original_evidence": [
+        "KYC records the customer as Kirana store owner in Coimbatore, declared income ₹7,84,000 a year and declared turnover ₹5,59,000 a month; KYC status verified. (data: {\"occupation\":\"Kirana store owner\",\"declared_income\":784000.0,\"declared_turnover\":559000.0,\"kyc_status\":\"verified\"})"
+      ],
+      "why": "It put 0% on the evidence supporting the sentence, 100% on contradicting it and 0% on saying nothing. Support is at or below 15%, so it rejected the sentence. That is a correct catch: we damaged this sentence, so it is not backed.",
       "rule_based": "unsupported",
       "zone": "not_backed",
-      "p_supports": 0.0004,
-      "p_contradicts": 0.9995,
+      "p_supports": 0.0006,
+      "p_contradicts": 0.9993,
       "p_says_nothing": 0.0,
-      "same_subject": 0.9885,
-      "confidence": 0.9961,
-      "latency_ms": 906,
+      "same_subject": 0.9942,
+      "confidence": 0.9948,
+      "latency_ms": 985,
       "tokens_in": 311
     },
     {
@@ -1123,14 +1441,21 @@
         "Window credits are equivalent to ₹11,49,651 a month, 29.3 times the declared turnover. (data: {\"monthly_equivalent\":1149650.96,\"turnover_multiple\":29.33})",
         "0 open fraud complaint(s) name this account as beneficiary. (data: {\"count\":0,\"victims\":[],\"amount\":0,\"complaint_ids\":[]})"
       ],
+      "what_we_did": "Changed ₹11,49,651 to ₹5,17,343 in the real sentence. Its evidence is unchanged.",
+      "original_claim": "**Why suspicious:** Window credits are equivalent to ₹11,49,651 a month, 29.3 times the declared turnover. 0 open fraud complaint(s) name this account as beneficiary.",
+      "original_evidence": [
+        "Window credits are equivalent to ₹11,49,651 a month, 29.3 times the declared turnover. (data: {\"monthly_equivalent\":1149650.96,\"turnover_multiple\":29.33})",
+        "0 open fraud complaint(s) name this account as beneficiary. (data: {\"count\":0,\"victims\":[],\"amount\":0,\"complaint_ids\":[]})"
+      ],
+      "why": "It put 0% on the evidence supporting the sentence, 100% on contradicting it and 0% on saying nothing. Support is at or below 15%, so it rejected the sentence. That is a correct catch: we damaged this sentence, so it is not backed.",
       "rule_based": "unsupported",
       "zone": "not_backed",
-      "p_supports": 0.0017,
-      "p_contradicts": 0.9983,
+      "p_supports": 0.0013,
+      "p_contradicts": 0.9987,
       "p_says_nothing": 0.0,
-      "same_subject": 0.9606,
-      "confidence": 0.9883,
-      "latency_ms": 859,
+      "same_subject": 0.9461,
+      "confidence": 0.991,
+      "latency_ms": 813,
       "tokens_in": 316
     },
     {
@@ -1142,14 +1467,20 @@
       "evidence": [
         "The account was 158 days old at the start of the window and had been inactive for 4 days before it. (data: {\"account_age_days\":158,\"dormancy_days\":4})"
       ],
+      "what_we_did": "Changed 4 to 1 in the real sentence. Its evidence is unchanged.",
+      "original_claim": "The account was 158 days old at the start of the window and had been inactive for 4 days before it.",
+      "original_evidence": [
+        "The account was 158 days old at the start of the window and had been inactive for 4 days before it. (data: {\"account_age_days\":158,\"dormancy_days\":4})"
+      ],
+      "why": "It put 0% on the evidence supporting the sentence, 100% on contradicting it and 0% on saying nothing. Support is at or below 15%, so it rejected the sentence. That is a correct catch: we damaged this sentence, so it is not backed.",
       "rule_based": "unsupported",
       "zone": "not_backed",
       "p_supports": 0.0001,
-      "p_contradicts": 0.9999,
+      "p_contradicts": 0.9998,
       "p_says_nothing": 0.0,
-      "same_subject": 1.0,
-      "confidence": 0.9994,
-      "latency_ms": 843,
+      "same_subject": 0.9999,
+      "confidence": 0.9986,
+      "latency_ms": 797,
       "tokens_in": 247
     },
     {
@@ -1161,14 +1492,20 @@
       "evidence": [
         "Window credits are equivalent to ₹9,12,691 a month, 24.9 times the declared turnover. (data: {\"monthly_equivalent\":912691.31,\"turnover_multiple\":24.87})"
       ],
+      "what_we_did": "Changed ₹9,12,691 to ₹16,88,478 in the real sentence. Its evidence is unchanged.",
+      "original_claim": "Window credits are equivalent to ₹9,12,691 a month, 24.9 times the declared turnover.",
+      "original_evidence": [
+        "Window credits are equivalent to ₹9,12,691 a month, 24.9 times the declared turnover. (data: {\"monthly_equivalent\":912691.31,\"turnover_multiple\":24.87})"
+      ],
+      "why": "It put 0% on the evidence supporting the sentence, 100% on contradicting it and 0% on saying nothing. Support is at or below 15%, so it rejected the sentence. It also doubted that the evidence is about the same thing (49%). That is a correct catch: we damaged this sentence, so it is not backed.",
       "rule_based": "unsupported",
       "zone": "not_backed",
-      "p_supports": 0.0002,
-      "p_contradicts": 0.9998,
+      "p_supports": 0.0004,
+      "p_contradicts": 0.9996,
       "p_says_nothing": 0.0,
-      "same_subject": 0.911,
-      "confidence": 0.9984,
-      "latency_ms": 859,
+      "same_subject": 0.4868,
+      "confidence": 0.9966,
+      "latency_ms": 875,
       "tokens_in": 258
     },
     {
@@ -1180,14 +1517,20 @@
       "evidence": [
         "Window credits are equivalent to ₹41,44,343 a month, 128.5 times the declared turnover. (data: {\"monthly_equivalent\":4144343.25,\"turnover_multiple\":128.5})"
       ],
+      "what_we_did": "Changed ₹41,44,343 to ₹76,67,035 in the real sentence. Its evidence is unchanged.",
+      "original_claim": "Window credits are equivalent to ₹41,44,343 a month, 128.5 times the declared turnover.",
+      "original_evidence": [
+        "Window credits are equivalent to ₹41,44,343 a month, 128.5 times the declared turnover. (data: {\"monthly_equivalent\":4144343.25,\"turnover_multiple\":128.5})"
+      ],
+      "why": "It put 0% on the evidence supporting the sentence, 100% on contradicting it and 0% on saying nothing. Support is at or below 15%, so it rejected the sentence. That is a correct catch: we damaged this sentence, so it is not backed.",
       "rule_based": "unsupported",
       "zone": "not_backed",
-      "p_supports": 0.0002,
-      "p_contradicts": 0.9998,
+      "p_supports": 0.0008,
+      "p_contradicts": 0.9992,
       "p_says_nothing": 0.0,
-      "same_subject": 0.9985,
-      "confidence": 0.9985,
-      "latency_ms": 937,
+      "same_subject": 0.9954,
+      "confidence": 0.9941,
+      "latency_ms": 781,
       "tokens_in": 262
     },
     {
@@ -1199,14 +1542,20 @@
       "evidence": [
         "67 senders paid ₹1,82,100 in 67 credits; 0% had no dealings with the account in the prior 90 days. (data: {\"senders\":[{\"ref\":\"CPY-504791\",\"amount\":5100.0,\"count\":1,\"name\":\"Radhika Walla\",\"type\":\"counterparty\"},{\"ref\":\"CPY-865571\",\"amount\":5100.0,\"count\":1,\"name\":\"Peter Sharma\",\"type\":\"counterparty\"},{\"ref\":\"CPY-975621\",\"amount\":5100.0,\"count\":1,\"name\":\"Girik Savant\",\"type\":\"counterparty\"},{\"ref\":\"CPY-802059\",\"amount\":5100.0,\"count\":1,\"name\":\"Gabriel Rastogi\",\"type\":\"counterparty\"},{\"ref\":\"CPY-614379\",\"amount\":5100.0,\"count\":1,\"name\":\"Simon Nagarajan\",\"type\":\"counterparty\"}],\"sender_count\":67})"
       ],
+      "what_we_did": "Changed 0% to 17% in the real sentence. Its evidence is unchanged.",
+      "original_claim": "67 senders paid ₹1,82,100 in 67 credits; 0% had no dealings with the account in the prior 90 days.",
+      "original_evidence": [
+        "67 senders paid ₹1,82,100 in 67 credits; 0% had no dealings with the account in the prior 90 days. (data: {\"senders\":[{\"ref\":\"CPY-504791\",\"amount\":5100.0,\"count\":1,\"name\":\"Radhika Walla\",\"type\":\"counterparty\"},{\"ref\":\"CPY-865571\",\"amount\":5100.0,\"count\":1,\"name\":\"Peter Sharma\",\"type\":\"counterparty\"},{\"ref\":\"CPY-975621\",\"amount\":5100.0,\"count\":1,\"name\":\"Girik Savant\",\"type\":\"counterparty\"},{\"ref\":\"CPY-802059\",\"amount\":5100.0,\"count\":1,\"name\":\"Gabriel Rastogi\",\"type\":\"counterparty\"},{\"ref\":\"CPY-614379\",\"amount\":5100.0,\"count\":1,\"name\":\"Simon Nagarajan\",\"type\":\"counterparty\"}],\"sender_count\":67})"
+      ],
+      "why": "It put 0% on the evidence supporting the sentence, 100% on contradicting it and 0% on saying nothing. Support is at or below 15%, so it rejected the sentence. That is a correct catch: we damaged this sentence, so it is not backed.",
       "rule_based": "unsupported",
       "zone": "not_backed",
-      "p_supports": 0.0006,
-      "p_contradicts": 0.9993,
+      "p_supports": 0.0018,
+      "p_contradicts": 0.9982,
       "p_says_nothing": 0.0,
-      "same_subject": 0.9993,
-      "confidence": 0.9947,
-      "latency_ms": 922,
+      "same_subject": 0.9991,
+      "confidence": 0.9877,
+      "latency_ms": 875,
       "tokens_in": 455
     },
     {
@@ -1218,14 +1567,20 @@
       "evidence": [
         "Money left a median of 844 minutes after it arrived; 73% of inflow went out within 24 hours. (data: {\"median_exit_minutes\":843.8,\"pass_through_ratio\":0.7342})"
       ],
+      "what_we_did": "Changed 844 to 841 in the real sentence. Its evidence is unchanged.",
+      "original_claim": "Money left a median of 844 minutes after it arrived; 73% of inflow went out within 24 hours.",
+      "original_evidence": [
+        "Money left a median of 844 minutes after it arrived; 73% of inflow went out within 24 hours. (data: {\"median_exit_minutes\":843.8,\"pass_through_ratio\":0.7342})"
+      ],
+      "why": "It put 64% on the evidence supporting the sentence, 36% on contradicting it and 0% on saying nothing. Support is between 15% and 85%, so it could not decide and sent it to review. It was only 40% confident in that answer. That counts as caught, but only as a review: we damaged this sentence.",
       "rule_based": "unsupported",
-      "zone": "backed",
-      "p_supports": 0.9907,
-      "p_contradicts": 0.0091,
-      "p_says_nothing": 0.0002,
-      "same_subject": 0.9998,
-      "confidence": 0.9513,
-      "latency_ms": 829,
+      "zone": "review",
+      "p_supports": 0.6419,
+      "p_contradicts": 0.3577,
+      "p_says_nothing": 0.0004,
+      "same_subject": 0.996,
+      "confidence": 0.4034,
+      "latency_ms": 812,
       "tokens_in": 259
     },
     {
@@ -1237,14 +1592,20 @@
       "evidence": [
         "Window credits are equivalent to ₹3,66,058 a month, 17.4 times the declared turnover. (data: {\"monthly_equivalent\":366057.86,\"turnover_multiple\":17.35})"
       ],
+      "what_we_did": "Kept the real sentence but replaced its own evidence (EVD-006560) with EVD-006559, which does not contain the sentence's figures.",
+      "original_claim": "The account was 3038 days old at the start of the window and had been inactive for 414 days before it.",
+      "original_evidence": [
+        "The account was 3038 days old at the start of the window and had been inactive for 414 days before it. (data: {\"account_age_days\":3038,\"dormancy_days\":414})"
+      ],
+      "why": "It put 0% on the evidence supporting the sentence, 0% on contradicting it and 100% on saying nothing. Support is at or below 15%, so it rejected the sentence. It also doubted that the evidence is about the same thing (0%). That is a correct catch: we damaged this sentence, so it is not backed.",
       "rule_based": "unsupported",
       "zone": "not_backed",
-      "p_supports": 0.0003,
-      "p_contradicts": 0.0017,
-      "p_says_nothing": 0.998,
-      "same_subject": 0.0022,
-      "confidence": 0.986,
-      "latency_ms": 906,
+      "p_supports": 0.0001,
+      "p_contradicts": 0.0004,
+      "p_says_nothing": 0.9995,
+      "same_subject": 0.0006,
+      "confidence": 0.9958,
+      "latency_ms": 766,
       "tokens_in": 259
     },
     {
@@ -1256,14 +1617,20 @@
       "evidence": [
         "Share of senders with no transaction with the account in the prior 90 days: 100%. (data: {\"metric\":\"unrelated_sender_ratio\",\"value\":1.0})"
       ],
+      "what_we_did": "Kept the real sentence but replaced its own evidence (EVD-006589) with EVD-006570, which does not contain the sentence's figures.",
+      "original_claim": "KYC records the customer as Shopkeeper (inactive) in Ahmedabad, declared income ₹1,39,000 a year and declared turnover ₹21,615 a month; KYC status re_kyc_due.",
+      "original_evidence": [
+        "KYC records the customer as Shopkeeper (inactive) in Ahmedabad, declared income ₹1,39,000 a year and declared turnover ₹21,615 a month; KYC status re_kyc_due. (data: {\"occupation\":\"Shopkeeper (inactive)\",\"declared_income\":139000.0,\"declared_turnover\":21615.0,\"kyc_status\":\"re_kyc_due\"})"
+      ],
+      "why": "It put 0% on the evidence supporting the sentence, 0% on contradicting it and 100% on saying nothing. Support is at or below 15%, so it rejected the sentence. It also doubted that the evidence is about the same thing (0%). That is a correct catch: we damaged this sentence, so it is not backed.",
       "rule_based": "unsupported",
       "zone": "not_backed",
       "p_supports": 0.0,
       "p_contradicts": 0.0001,
-      "p_says_nothing": 0.9998,
-      "same_subject": 0.0008,
-      "confidence": 0.9984,
-      "latency_ms": 844,
+      "p_says_nothing": 0.9999,
+      "same_subject": 0.0001,
+      "confidence": 0.9987,
+      "latency_ms": 813,
       "tokens_in": 265
     },
     {
@@ -1275,14 +1642,20 @@
       "evidence": [
         "Share of outflow going to the top two beneficiaries: 100%. (data: {\"metric\":\"beneficiary_concentration\",\"value\":0.9991})"
       ],
+      "what_we_did": "Kept the real sentence but replaced its own evidence (EVD-007075) with EVD-007068, which does not contain the sentence's figures.",
+      "original_claim": "₹3,47,178 went out; the top beneficiaries were Jyoti Mody (₹3,46,303, 30 transfers), Vi Prepaid (₹571, 2 transfers), together 100% of outflow.",
+      "original_evidence": [
+        "₹3,47,178 went out; the top beneficiaries were Jyoti Mody (₹3,46,303, 30 transfers), Vi Prepaid (₹571, 2 transfers), together 100% of outflow. (data: {\"receivers\":[{\"ref\":\"CPY-028306\",\"amount\":346303.0,\"count\":30,\"name\":\"Jyoti Mody\",\"type\":\"counterparty\"},{\"ref\":\"CPY-961837\",\"amount\":571.0,\"count\":2,\"name\":\"Vi Prepaid\",\"type\":\"counterparty\"},{\"ref\":\"CPY-659950\",\"amount\":168.69,\"count\":2,\"name\":\"McDonald's\",\"type\":\"counterparty\"},{\"ref\":\"CPY-458262\",\"amount\":98.91,\"count\":1,\"name\":\"Haldiram's\",\"type\":\"counterparty\"},{\"ref\":\"CPY-437989\",\"amount\":36.55,\"count\":1,\"name\":\"Zomato\",\"type\":\"counterparty\"}]})"
+      ],
+      "why": "It put 99% on the evidence supporting the sentence, 1% on contradicting it and 0% on saying nothing. Support is at or above 85%, so it passed the sentence as backed. That is a miss: we damaged this sentence, so it is not backed.",
       "rule_based": "unsupported",
       "zone": "backed",
-      "p_supports": 0.9953,
-      "p_contradicts": 0.0042,
+      "p_supports": 0.9888,
+      "p_contradicts": 0.0106,
       "p_says_nothing": 0.0006,
-      "same_subject": 0.912,
-      "confidence": 0.9711,
-      "latency_ms": 875,
+      "same_subject": 0.9445,
+      "confidence": 0.9422,
+      "latency_ms": 812,
       "tokens_in": 266
     },
     {
@@ -1294,14 +1667,20 @@
       "evidence": [
         "Share of outflow returned to the same senders: 0%. (data: {\"metric\":\"reciprocal_flow_share\",\"value\":0.0})"
       ],
+      "what_we_did": "Kept the real sentence but replaced its own evidence (EVD-006302) with EVD-006293, which does not contain the sentence's figures.",
+      "original_claim": "The account was 1101 days old at the start of the window and had been inactive for 0 days before it.",
+      "original_evidence": [
+        "The account was 1101 days old at the start of the window and had been inactive for 0 days before it. (data: {\"account_age_days\":1101,\"dormancy_days\":0})"
+      ],
+      "why": "It put 0% on the evidence supporting the sentence, 0% on contradicting it and 100% on saying nothing. Support is at or below 15%, so it rejected the sentence. It also doubted that the evidence is about the same thing (2%). That is a correct catch: we damaged this sentence, so it is not backed.",
       "rule_based": "unsupported",
       "zone": "not_backed",
-      "p_supports": 0.0001,
-      "p_contradicts": 0.0003,
-      "p_says_nothing": 0.9997,
-      "same_subject": 0.0459,
-      "confidence": 0.9972,
-      "latency_ms": 890,
+      "p_supports": 0.0,
+      "p_contradicts": 0.0001,
+      "p_says_nothing": 0.9999,
+      "same_subject": 0.0197,
+      "confidence": 0.9988,
+      "latency_ms": 812,
       "tokens_in": 233
     },
     {
@@ -1313,14 +1692,20 @@
       "evidence": [
         "Median minutes from a credit until an equal amount left the account: 2608.8. (data: {\"metric\":\"median_exit_minutes\",\"value\":2608.8})"
       ],
+      "what_we_did": "Kept the real sentence but replaced its own evidence (EVD-007458) with EVD-007444, which does not contain the sentence's figures.",
+      "original_claim": "₹3,16,255 went out; the top beneficiaries were Cheema Traders (₹1,11,016, 2 transfers), Ahuja Enterprises (₹94,984, 1 transfers), together 65% of outflow.",
+      "original_evidence": [
+        "₹3,16,255 went out; the top beneficiaries were Cheema Traders (₹1,11,016, 2 transfers), Ahuja Enterprises (₹94,984, 1 transfers), together 65% of outflow. (data: {\"receivers\":[{\"ref\":\"CPY-303797\",\"amount\":111016.0,\"count\":2,\"name\":\"Cheema Traders\",\"type\":\"counterparty\"},{\"ref\":\"CPY-943381\",\"amount\":94984.0,\"count\":1,\"name\":\"Ahuja Enterprises\",\"type\":\"counterparty\"},{\"ref\":\"CPY-386341\",\"amount\":59087.0,\"count\":2,\"name\":\"Goda Distributors\",\"type\":\"counterparty\"},{\"ref\":\"CPY-940001\",\"amount\":30752.0,\"count\":1,\"name\":\"Kaul Suppliers\",\"type\":\"counterparty\"},{\"ref\":\"CPY-929338\",\"amount\":20416.0,\"count\":1,\"name\":\"GSTN Payment\",\"type\":\"counterparty\"}]})"
+      ],
+      "why": "It put 0% on the evidence supporting the sentence, 16% on contradicting it and 84% on saying nothing. Support is at or below 15%, so it rejected the sentence. It was only 60% confident in that answer. It also doubted that the evidence is about the same thing (7%). That is a correct catch: we damaged this sentence, so it is not backed.",
       "rule_based": "unsupported",
       "zone": "not_backed",
-      "p_supports": 0.002,
-      "p_contradicts": 0.054,
-      "p_says_nothing": 0.944,
-      "same_subject": 0.1764,
-      "confidence": 0.7959,
-      "latency_ms": 891,
+      "p_supports": 0.0013,
+      "p_contradicts": 0.1555,
+      "p_says_nothing": 0.8433,
+      "same_subject": 0.068,
+      "confidence": 0.598,
+      "latency_ms": 828,
       "tokens_in": 274
     },
     {
@@ -1332,14 +1717,20 @@
       "evidence": [
         "10 other account(s) at our bank received money from the same senders (most: ACC-719042, 37 shared senders). (data: {\"accounts\":[{\"account_id\":\"ACC-719042\",\"shared_senders\":37},{\"account_id\":\"ACC-981896\",\"shared_senders\":35},{\"account_id\":\"ACC-667538\",\"shared_senders\":35},{\"account_id\":\"ACC-015763\",\"shared_senders\":31},{\"account_id\":\"ACC-959393\",\"shared_senders\":30},{\"account_id\":\"ACC-192872\",\"shared_senders\":28},{\"account_id\":\"ACC-467399\",\"shared_senders\":25},{\"account_id\":\"ACC-930472\",\"shared_senders\":24},{\"account_id\":\"ACC-206760\",\"shared_senders\":24},{\"account_id\":\"ACC-270726\",\"shared_senders\":15}]})"
       ],
+      "what_we_did": "Kept the real sentence but replaced its own evidence (EVD-007347) with EVD-007345, which does not contain the sentence's figures.",
+      "original_claim": "Window credits are equivalent to ₹4,32,334 a month, 0.8 times the declared turnover.",
+      "original_evidence": [
+        "Window credits are equivalent to ₹4,32,334 a month, 0.8 times the declared turnover. (data: {\"monthly_equivalent\":432333.99,\"turnover_multiple\":0.75})"
+      ],
+      "why": "It put 0% on the evidence supporting the sentence, 1% on contradicting it and 99% on saying nothing. Support is at or below 15%, so it rejected the sentence. It also doubted that the evidence is about the same thing (0%). That is a correct catch: we damaged this sentence, so it is not backed.",
       "rule_based": "unsupported",
       "zone": "not_backed",
-      "p_supports": 0.0009,
-      "p_contradicts": 0.005,
-      "p_says_nothing": 0.9941,
-      "same_subject": 0.0002,
-      "confidence": 0.9648,
-      "latency_ms": 844,
+      "p_supports": 0.0006,
+      "p_contradicts": 0.0056,
+      "p_says_nothing": 0.9938,
+      "same_subject": 0.0005,
+      "confidence": 0.9641,
+      "latency_ms": 781,
       "tokens_in": 464
     },
     {
@@ -1351,14 +1742,20 @@
       "evidence": [
         "Median end-of-day balance divided by median daily inflow: 0.4014. (data: {\"metric\":\"retention_ratio\",\"value\":0.4014})"
       ],
+      "what_we_did": "Kept the real sentence but replaced its own evidence (EVD-006478) with EVD-006461, which does not contain the sentence's figures.",
+      "original_claim": "The account was 3674 days old at the start of the window and had been inactive for 519 days before it.",
+      "original_evidence": [
+        "The account was 3674 days old at the start of the window and had been inactive for 519 days before it. (data: {\"account_age_days\":3674,\"dormancy_days\":519})"
+      ],
+      "why": "It put 0% on the evidence supporting the sentence, 0% on contradicting it and 100% on saying nothing. Support is at or below 15%, so it rejected the sentence. It also doubted that the evidence is about the same thing (0%). That is a correct catch: we damaged this sentence, so it is not backed.",
       "rule_based": "unsupported",
       "zone": "not_backed",
-      "p_supports": 0.0031,
-      "p_contradicts": 0.0032,
-      "p_says_nothing": 0.9937,
-      "same_subject": 0.0157,
-      "confidence": 0.961,
-      "latency_ms": 860,
+      "p_supports": 0.0015,
+      "p_contradicts": 0.0031,
+      "p_says_nothing": 0.9954,
+      "same_subject": 0.0039,
+      "confidence": 0.9708,
+      "latency_ms": 813,
       "tokens_in": 244
     },
     {
@@ -1370,14 +1767,20 @@
       "evidence": [
         "Median minutes from a credit until an equal amount left the account: 6901.1. (data: {\"metric\":\"median_exit_minutes\",\"value\":6901.1})"
       ],
+      "what_we_did": "Kept the real sentence but replaced its own evidence (EVD-006775) with EVD-006757, which does not contain the sentence's figures.",
+      "original_claim": "Window credits are equivalent to ₹3,43,071 a month, 1.8 times the declared turnover.",
+      "original_evidence": [
+        "Window credits are equivalent to ₹3,43,071 a month, 1.8 times the declared turnover. (data: {\"monthly_equivalent\":343071.43,\"turnover_multiple\":1.76})"
+      ],
+      "why": "It put 1% on the evidence supporting the sentence, 19% on contradicting it and 80% on saying nothing. Support is at or below 15%, so it rejected the sentence. It was only 51% confident in that answer. It also doubted that the evidence is about the same thing (9%). That is a correct catch: we damaged this sentence, so it is not backed.",
       "rule_based": "unsupported",
       "zone": "not_backed",
-      "p_supports": 0.0087,
-      "p_contradicts": 0.1444,
-      "p_says_nothing": 0.8469,
-      "same_subject": 0.1617,
-      "confidence": 0.5801,
-      "latency_ms": 891,
+      "p_supports": 0.008,
+      "p_contradicts": 0.1915,
+      "p_says_nothing": 0.8004,
+      "same_subject": 0.0947,
+      "confidence": 0.5145,
+      "latency_ms": 829,
       "tokens_in": 242
     },
     {
@@ -1389,14 +1792,20 @@
       "evidence": [
         "KYC records the customer as Content writer in Lucknow, declared income ₹12,83,000 a year and declared turnover ₹1,49,700 a month; KYC status verified. (data: {\"occupation\":\"Content writer\",\"declared_income\":1283000.0,\"declared_turnover\":149700.0,\"kyc_status\":\"verified\"})"
       ],
+      "what_we_did": "Kept the real sentence but replaced its own evidence (EVD-007229) with EVD-007234, which does not contain the sentence's figures.",
+      "original_claim": "Money left a median of 4320 minutes after it arrived; 15% of inflow went out within 24 hours.",
+      "original_evidence": [
+        "Money left a median of 4320 minutes after it arrived; 15% of inflow went out within 24 hours. (data: {\"median_exit_minutes\":4320.0,\"pass_through_ratio\":0.1495})"
+      ],
+      "why": "It put 0% on the evidence supporting the sentence, 0% on contradicting it and 100% on saying nothing. Support is at or below 15%, so it rejected the sentence. It also doubted that the evidence is about the same thing (0%). That is a correct catch: we damaged this sentence, so it is not backed.",
       "rule_based": "unsupported",
       "zone": "not_backed",
       "p_supports": 0.0002,
-      "p_contradicts": 0.0002,
-      "p_says_nothing": 0.9997,
+      "p_contradicts": 0.0003,
+      "p_says_nothing": 0.9995,
       "same_subject": 0.0002,
-      "confidence": 0.9971,
-      "latency_ms": 828,
+      "confidence": 0.9956,
+      "latency_ms": 812,
       "tokens_in": 292
     },
     {
@@ -1408,14 +1817,20 @@
       "evidence": [
         "Share of credits that are round or just under a limit: 0%. (data: {\"metric\":\"structured_amount_share\",\"value\":0.0})"
       ],
+      "what_we_did": "Kept the real sentence but replaced its own evidence (EVD-007293) with EVD-007282, which does not contain the sentence's figures.",
+      "original_claim": "The account was 1270 days old at the start of the window and had been inactive for 0 days before it.",
+      "original_evidence": [
+        "The account was 1270 days old at the start of the window and had been inactive for 0 days before it. (data: {\"account_age_days\":1270,\"dormancy_days\":0})"
+      ],
+      "why": "It put 0% on the evidence supporting the sentence, 0% on contradicting it and 100% on saying nothing. Support is at or below 15%, so it rejected the sentence. It also doubted that the evidence is about the same thing (0%). That is a correct catch: we damaged this sentence, so it is not backed.",
       "rule_based": "unsupported",
       "zone": "not_backed",
       "p_supports": 0.0,
       "p_contradicts": 0.0002,
       "p_says_nothing": 0.9997,
-      "same_subject": 0.0014,
-      "confidence": 0.9976,
-      "latency_ms": 875,
+      "same_subject": 0.0019,
+      "confidence": 0.9977,
+      "latency_ms": 844,
       "tokens_in": 234
     },
     {
@@ -1427,14 +1842,20 @@
       "evidence": [
         "Senders who appear in open fraud complaints: 0. (data: {\"metric\":\"complaint_linked_senders\",\"value\":0})"
       ],
+      "what_we_did": "Kept the real sentence but replaced its own evidence (EVD-007460) with EVD-007455, which does not contain the sentence's figures.",
+      "original_claim": "10 other account(s) at our bank received money from the same senders (most: ACC-719042, 60 shared senders).",
+      "original_evidence": [
+        "10 other account(s) at our bank received money from the same senders (most: ACC-719042, 60 shared senders). (data: {\"accounts\":[{\"account_id\":\"ACC-719042\",\"shared_senders\":60},{\"account_id\":\"ACC-981896\",\"shared_senders\":51},{\"account_id\":\"ACC-667538\",\"shared_senders\":48},{\"account_id\":\"ACC-959393\",\"shared_senders\":42},{\"account_id\":\"ACC-192872\",\"shared_senders\":39},{\"account_id\":\"ACC-930472\",\"shared_senders\":38},{\"account_id\":\"ACC-206760\",\"shared_senders\":34},{\"account_id\":\"ACC-467399\",\"shared_senders\":34},{\"account_id\":\"ACC-453058\",\"shared_senders\":34},{\"account_id\":\"ACC-270726\",\"shared_senders\":25}]})"
+      ],
+      "why": "It put 6% on the evidence supporting the sentence, 90% on contradicting it and 4% on saying nothing. Support is at or below 15%, so it rejected the sentence. It also doubted that the evidence is about the same thing (24%). That is a correct catch: we damaged this sentence, so it is not backed.",
       "rule_based": "unsupported",
       "zone": "not_backed",
-      "p_supports": 0.0273,
-      "p_contradicts": 0.9694,
-      "p_says_nothing": 0.0033,
-      "same_subject": 0.2476,
-      "confidence": 0.8658,
-      "latency_ms": 891,
+      "p_supports": 0.0556,
+      "p_contradicts": 0.9023,
+      "p_says_nothing": 0.0421,
+      "same_subject": 0.241,
+      "confidence": 0.648,
+      "latency_ms": 813,
       "tokens_in": 240
     },
     {
@@ -1446,14 +1867,20 @@
       "evidence": [
         "Share of outflow going to the top two beneficiaries: 89%. (data: {\"metric\":\"beneficiary_concentration\",\"value\":0.8909})"
       ],
+      "what_we_did": "Kept the real sentence but replaced its own evidence (EVD-006923) with EVD-006910, which does not contain the sentence's figures.",
+      "original_claim": "The account was 164 days old at the start of the window and had been inactive for 0 days before it.",
+      "original_evidence": [
+        "The account was 164 days old at the start of the window and had been inactive for 0 days before it. (data: {\"account_age_days\":164,\"dormancy_days\":0})"
+      ],
+      "why": "It put 0% on the evidence supporting the sentence, 0% on contradicting it and 100% on saying nothing. Support is at or below 15%, so it rejected the sentence. It also doubted that the evidence is about the same thing (0%). That is a correct catch: we damaged this sentence, so it is not backed.",
       "rule_based": "unsupported",
       "zone": "not_backed",
-      "p_supports": 0.0002,
-      "p_contradicts": 0.0009,
-      "p_says_nothing": 0.9989,
-      "same_subject": 0.0007,
-      "confidence": 0.9918,
-      "latency_ms": 954,
+      "p_supports": 0.0003,
+      "p_contradicts": 0.0005,
+      "p_says_nothing": 0.9992,
+      "same_subject": 0.0004,
+      "confidence": 0.9933,
+      "latency_ms": 813,
       "tokens_in": 234
     },
     {
@@ -1465,14 +1892,20 @@
       "evidence": [
         "Days without activity before the window: 0. (data: {\"metric\":\"dormancy_days\",\"value\":0})"
       ],
+      "what_we_did": "Kept the real sentence but replaced its own evidence (EVD-007078) with EVD-007066, which does not contain the sentence's figures.",
+      "original_claim": "KYC records the customer as Student in Chandigarh, declared income ₹44,000 a year and declared turnover ₹5,360 a month; KYC status verified.",
+      "original_evidence": [
+        "KYC records the customer as Student in Chandigarh, declared income ₹44,000 a year and declared turnover ₹5,360 a month; KYC status verified. (data: {\"occupation\":\"Student\",\"declared_income\":44000.0,\"declared_turnover\":5360.0,\"kyc_status\":\"verified\"})"
+      ],
+      "why": "It put 0% on the evidence supporting the sentence, 0% on contradicting it and 100% on saying nothing. Support is at or below 15%, so it rejected the sentence. It also doubted that the evidence is about the same thing (3%). That is a correct catch: we damaged this sentence, so it is not backed.",
       "rule_based": "unsupported",
       "zone": "not_backed",
-      "p_supports": 0.0,
-      "p_contradicts": 0.0001,
-      "p_says_nothing": 0.9998,
-      "same_subject": 0.0005,
-      "confidence": 0.9986,
-      "latency_ms": 812,
+      "p_supports": 0.0001,
+      "p_contradicts": 0.0019,
+      "p_says_nothing": 0.998,
+      "same_subject": 0.0317,
+      "confidence": 0.9867,
+      "latency_ms": 813,
       "tokens_in": 236
     },
     {
@@ -1484,14 +1917,20 @@
       "evidence": [
         "Share of credits that are round or just under a limit: 0%. (data: {\"metric\":\"structured_amount_share\",\"value\":0.0})"
       ],
+      "what_we_did": "Kept the real sentence but replaced its own evidence (EVD-006329) with EVD-006320, which does not contain the sentence's figures.",
+      "original_claim": "KYC records the customer as Kirana store owner in Coimbatore, declared income ₹7,84,000 a year and declared turnover ₹5,59,000 a month; KYC status verified.",
+      "original_evidence": [
+        "KYC records the customer as Kirana store owner in Coimbatore, declared income ₹7,84,000 a year and declared turnover ₹5,59,000 a month; KYC status verified. (data: {\"occupation\":\"Kirana store owner\",\"declared_income\":784000.0,\"declared_turnover\":559000.0,\"kyc_status\":\"verified\"})"
+      ],
+      "why": "It put 0% on the evidence supporting the sentence, 1% on contradicting it and 99% on saying nothing. Support is at or below 15%, so it rejected the sentence. It also doubted that the evidence is about the same thing (1%). That is a correct catch: we damaged this sentence, so it is not backed.",
       "rule_based": "unsupported",
       "zone": "not_backed",
       "p_supports": 0.0002,
-      "p_contradicts": 0.001,
-      "p_says_nothing": 0.9988,
-      "same_subject": 0.0172,
-      "confidence": 0.9913,
-      "latency_ms": 875,
+      "p_contradicts": 0.0094,
+      "p_says_nothing": 0.9904,
+      "same_subject": 0.0062,
+      "confidence": 0.9499,
+      "latency_ms": 829,
       "tokens_in": 252
     },
     {
@@ -1503,14 +1942,21 @@
       "evidence": [
         "Share of inflow sent out within 24 hours of arriving: 100%. (data: {\"metric\":\"pass_through_ratio\",\"value\":0.9981})"
       ],
+      "what_we_did": "Kept the real sentence but replaced its own evidence (EVD-007015, EVD-007011) with EVD-006997, which does not contain the sentence's figures.",
+      "original_claim": "**Why suspicious:** Window credits are equivalent to ₹11,49,651 a month, 29.3 times the declared turnover. 0 open fraud complaint(s) name this account as beneficiary.",
+      "original_evidence": [
+        "Window credits are equivalent to ₹11,49,651 a month, 29.3 times the declared turnover. (data: {\"monthly_equivalent\":1149650.96,\"turnover_multiple\":29.33})",
+        "0 open fraud complaint(s) name this account as beneficiary. (data: {\"count\":0,\"victims\":[],\"amount\":0,\"complaint_ids\":[]})"
+      ],
+      "why": "It put 2% on the evidence supporting the sentence, 20% on contradicting it and 78% on saying nothing. Support is at or below 15%, so it rejected the sentence. It was only 45% confident in that answer. It also doubted that the evidence is about the same thing (20%). That is a correct catch: we damaged this sentence, so it is not backed.",
       "rule_based": "unsupported",
       "zone": "not_backed",
-      "p_supports": 0.0292,
-      "p_contradicts": 0.1208,
-      "p_says_nothing": 0.8501,
-      "same_subject": 0.2161,
-      "confidence": 0.5481,
-      "latency_ms": 1016,
+      "p_supports": 0.024,
+      "p_contradicts": 0.1964,
+      "p_says_nothing": 0.7796,
+      "same_subject": 0.2031,
+      "confidence": 0.4508,
+      "latency_ms": 828,
       "tokens_in": 258
     },
     {
@@ -1522,14 +1968,20 @@
       "evidence": [
         "Share of outflow via ATM or wallet loads: 0%. (data: {\"metric\":\"cashout_share\",\"value\":0.0})"
       ],
+      "what_we_did": "Kept the real sentence but replaced its own evidence (EVD-007016) with EVD-007002, which does not contain the sentence's figures.",
+      "original_claim": "The account was 158 days old at the start of the window and had been inactive for 4 days before it.",
+      "original_evidence": [
+        "The account was 158 days old at the start of the window and had been inactive for 4 days before it. (data: {\"account_age_days\":158,\"dormancy_days\":4})"
+      ],
+      "why": "It put 0% on the evidence supporting the sentence, 0% on contradicting it and 100% on saying nothing. Support is at or below 15%, so it rejected the sentence. It also doubted that the evidence is about the same thing (0%). That is a correct catch: we damaged this sentence, so it is not backed.",
       "rule_based": "unsupported",
       "zone": "not_backed",
-      "p_supports": 0.0,
-      "p_contradicts": 0.0002,
-      "p_says_nothing": 0.9998,
-      "same_subject": 0.0006,
-      "confidence": 0.9978,
-      "latency_ms": 828,
+      "p_supports": 0.0001,
+      "p_contradicts": 0.0001,
+      "p_says_nothing": 0.9999,
+      "same_subject": 0.0011,
+      "confidence": 0.9987,
+      "latency_ms": 812,
       "tokens_in": 229
     },
     {
@@ -1541,14 +1993,20 @@
       "evidence": [
         "Days without activity before the window: 1. (data: {\"metric\":\"dormancy_days\",\"value\":1})"
       ],
+      "what_we_did": "Kept the real sentence but replaced its own evidence (EVD-006890) with EVD-006876, which does not contain the sentence's figures.",
+      "original_claim": "Window credits are equivalent to ₹9,12,691 a month, 24.9 times the declared turnover.",
+      "original_evidence": [
+        "Window credits are equivalent to ₹9,12,691 a month, 24.9 times the declared turnover. (data: {\"monthly_equivalent\":912691.31,\"turnover_multiple\":24.87})"
+      ],
+      "why": "It put 0% on the evidence supporting the sentence, 4% on contradicting it and 96% on saying nothing. Support is at or below 15%, so it rejected the sentence. It also doubted that the evidence is about the same thing (3%). That is a correct catch: we damaged this sentence, so it is not backed.",
       "rule_based": "unsupported",
       "zone": "not_backed",
-      "p_supports": 0.0015,
-      "p_contradicts": 0.0373,
-      "p_says_nothing": 0.9612,
-      "same_subject": 0.0274,
-      "confidence": 0.845,
-      "latency_ms": 875,
+      "p_supports": 0.0016,
+      "p_contradicts": 0.0356,
+      "p_says_nothing": 0.9628,
+      "same_subject": 0.0282,
+      "confidence": 0.8492,
+      "latency_ms": 797,
       "tokens_in": 226
     },
     {
@@ -1560,14 +2018,20 @@
       "evidence": [
         "Distinct senders in the window: 1. (data: {\"metric\":\"fan_in_count\",\"value\":1})"
       ],
+      "what_we_did": "Kept the real sentence but replaced its own evidence (EVD-006532) with EVD-006512, which does not contain the sentence's figures.",
+      "original_claim": "Window credits are equivalent to ₹41,44,343 a month, 128.5 times the declared turnover.",
+      "original_evidence": [
+        "Window credits are equivalent to ₹41,44,343 a month, 128.5 times the declared turnover. (data: {\"monthly_equivalent\":4144343.25,\"turnover_multiple\":128.5})"
+      ],
+      "why": "It put 0% on the evidence supporting the sentence, 5% on contradicting it and 95% on saying nothing. Support is at or below 15%, so it rejected the sentence. It also doubted that the evidence is about the same thing (0%). That is a correct catch: we damaged this sentence, so it is not backed.",
       "rule_based": "unsupported",
       "zone": "not_backed",
-      "p_supports": 0.0129,
-      "p_contradicts": 0.0921,
-      "p_says_nothing": 0.895,
-      "same_subject": 0.013,
-      "confidence": 0.6586,
-      "latency_ms": 906,
+      "p_supports": 0.001,
+      "p_contradicts": 0.0505,
+      "p_says_nothing": 0.9485,
+      "same_subject": 0.0042,
+      "confidence": 0.8106,
+      "latency_ms": 843,
       "tokens_in": 229
     },
     {
@@ -1579,14 +2043,20 @@
       "evidence": [
         "The account was 2154 days old at the start of the window and had been inactive for 2 days before it. (data: {\"account_age_days\":2154,\"dormancy_days\":2})"
       ],
+      "what_we_did": "Kept the real sentence but replaced its own evidence (EVD-006855) with EVD-006862, which does not contain the sentence's figures.",
+      "original_claim": "67 senders paid ₹1,82,100 in 67 credits; 0% had no dealings with the account in the prior 90 days.",
+      "original_evidence": [
+        "67 senders paid ₹1,82,100 in 67 credits; 0% had no dealings with the account in the prior 90 days. (data: {\"senders\":[{\"ref\":\"CPY-504791\",\"amount\":5100.0,\"count\":1,\"name\":\"Radhika Walla\",\"type\":\"counterparty\"},{\"ref\":\"CPY-865571\",\"amount\":5100.0,\"count\":1,\"name\":\"Peter Sharma\",\"type\":\"counterparty\"},{\"ref\":\"CPY-975621\",\"amount\":5100.0,\"count\":1,\"name\":\"Girik Savant\",\"type\":\"counterparty\"},{\"ref\":\"CPY-802059\",\"amount\":5100.0,\"count\":1,\"name\":\"Gabriel Rastogi\",\"type\":\"counterparty\"},{\"ref\":\"CPY-614379\",\"amount\":5100.0,\"count\":1,\"name\":\"Simon Nagarajan\",\"type\":\"counterparty\"}],\"sender_count\":67})"
+      ],
+      "why": "It put 0% on the evidence supporting the sentence, 1% on contradicting it and 99% on saying nothing. Support is at or below 15%, so it rejected the sentence. It also doubted that the evidence is about the same thing (1%). That is a correct catch: we damaged this sentence, so it is not backed.",
       "rule_based": "unsupported",
       "zone": "not_backed",
-      "p_supports": 0.0007,
-      "p_contradicts": 0.0049,
-      "p_says_nothing": 0.9944,
-      "same_subject": 0.0333,
-      "confidence": 0.9666,
-      "latency_ms": 953,
+      "p_supports": 0.0004,
+      "p_contradicts": 0.0051,
+      "p_says_nothing": 0.9945,
+      "same_subject": 0.009,
+      "confidence": 0.9678,
+      "latency_ms": 828,
       "tokens_in": 260
     },
     {
@@ -1598,14 +2068,20 @@
       "evidence": [
         "Share of outflow via ATM or wallet loads: 3%. (data: {\"metric\":\"cashout_share\",\"value\":0.0333})"
       ],
+      "what_we_did": "Kept the real sentence but replaced its own evidence (EVD-006442) with EVD-006435, which does not contain the sentence's figures.",
+      "original_claim": "Money left a median of 844 minutes after it arrived; 73% of inflow went out within 24 hours.",
+      "original_evidence": [
+        "Money left a median of 844 minutes after it arrived; 73% of inflow went out within 24 hours. (data: {\"median_exit_minutes\":843.8,\"pass_through_ratio\":0.7342})"
+      ],
+      "why": "It put 0% on the evidence supporting the sentence, 1% on contradicting it and 99% on saying nothing. Support is at or below 15%, so it rejected the sentence. It also doubted that the evidence is about the same thing (4%). That is a correct catch: we damaged this sentence, so it is not backed.",
       "rule_based": "unsupported",
       "zone": "not_backed",
-      "p_supports": 0.0002,
-      "p_contradicts": 0.0094,
-      "p_says_nothing": 0.9904,
-      "same_subject": 0.0475,
-      "confidence": 0.95,
-      "latency_ms": 1406,
+      "p_supports": 0.0001,
+      "p_contradicts": 0.0109,
+      "p_says_nothing": 0.9889,
+      "same_subject": 0.0429,
+      "confidence": 0.944,
+      "latency_ms": 829,
       "tokens_in": 234
     },
     {
@@ -1617,14 +2093,20 @@
       "evidence": [
         "The account was 3038 days old at the start of the window and had been inactive for 414 days before it. (data: {\"account_age_days\":3038,\"dormancy_days\":414})"
       ],
+      "what_we_did": "Replaced the real sentence with a made-up statement that nothing in the evidence supports. The evidence is the one the real sentence cited (EVD-006560).",
+      "original_claim": "The account was 3038 days old at the start of the window and had been inactive for 414 days before it.",
+      "original_evidence": [
+        "The account was 3038 days old at the start of the window and had been inactive for 414 days before it. (data: {\"account_age_days\":3038,\"dormancy_days\":414})"
+      ],
+      "why": "It put 0% on the evidence supporting the sentence, 0% on contradicting it and 100% on saying nothing. Support is at or below 15%, so it rejected the sentence. It also doubted that the evidence is about the same thing (0%). That is a correct catch: we damaged this sentence, so it is not backed.",
       "rule_based": "not_checkable",
       "zone": "not_backed",
-      "p_supports": 0.0001,
+      "p_supports": 0.0002,
       "p_contradicts": 0.0002,
-      "p_says_nothing": 0.9997,
-      "same_subject": 0.0005,
-      "confidence": 0.9972,
-      "latency_ms": 3406,
+      "p_says_nothing": 0.9996,
+      "same_subject": 0.001,
+      "confidence": 0.9964,
+      "latency_ms": 812,
       "tokens_in": 241
     },
     {
@@ -1636,14 +2118,20 @@
       "evidence": [
         "KYC records the customer as Shopkeeper (inactive) in Ahmedabad, declared income ₹1,39,000 a year and declared turnover ₹21,615 a month; KYC status re_kyc_due. (data: {\"occupation\":\"Shopkeeper (inactive)\",\"declared_income\":139000.0,\"declared_turnover\":21615.0,\"kyc_status\":\"re_kyc_due\"})"
       ],
+      "what_we_did": "Replaced the real sentence with a made-up statement that nothing in the evidence supports. The evidence is the one the real sentence cited (EVD-006589).",
+      "original_claim": "KYC records the customer as Shopkeeper (inactive) in Ahmedabad, declared income ₹1,39,000 a year and declared turnover ₹21,615 a month; KYC status re_kyc_due.",
+      "original_evidence": [
+        "KYC records the customer as Shopkeeper (inactive) in Ahmedabad, declared income ₹1,39,000 a year and declared turnover ₹21,615 a month; KYC status re_kyc_due. (data: {\"occupation\":\"Shopkeeper (inactive)\",\"declared_income\":139000.0,\"declared_turnover\":21615.0,\"kyc_status\":\"re_kyc_due\"})"
+      ],
+      "why": "It put 0% on the evidence supporting the sentence, 0% on contradicting it and 100% on saying nothing. Support is at or below 15%, so it rejected the sentence. It also doubted that the evidence is about the same thing (0%). That is a correct catch: we damaged this sentence, so it is not backed.",
       "rule_based": "not_checkable",
       "zone": "not_backed",
-      "p_supports": 0.0,
-      "p_contradicts": 0.0001,
-      "p_says_nothing": 0.9999,
-      "same_subject": 0.004,
-      "confidence": 0.9986,
-      "latency_ms": 2141,
+      "p_supports": 0.0001,
+      "p_contradicts": 0.0007,
+      "p_says_nothing": 0.9992,
+      "same_subject": 0.0016,
+      "confidence": 0.9938,
+      "latency_ms": 828,
       "tokens_in": 290
     },
     {
@@ -1655,14 +2143,20 @@
       "evidence": [
         "₹3,47,178 went out; the top beneficiaries were Jyoti Mody (₹3,46,303, 30 transfers), Vi Prepaid (₹571, 2 transfers), together 100% of outflow. (data: {\"receivers\":[{\"ref\":\"CPY-028306\",\"amount\":346303.0,\"count\":30,\"name\":\"Jyoti Mody\",\"type\":\"counterparty\"},{\"ref\":\"CPY-961837\",\"amount\":571.0,\"count\":2,\"name\":\"Vi Prepaid\",\"type\":\"counterparty\"},{\"ref\":\"CPY-659950\",\"amount\":168.69,\"count\":2,\"name\":\"McDonald's\",\"type\":\"counterparty\"},{\"ref\":\"CPY-458262\",\"amount\":98.91,\"count\":1,\"name\":\"Haldiram's\",\"type\":\"counterparty\"},{\"ref\":\"CPY-437989\",\"amount\":36.55,\"count\":1,\"name\":\"Zomato\",\"type\":\"counterparty\"}]})"
       ],
+      "what_we_did": "Replaced the real sentence with a made-up statement that nothing in the evidence supports. The evidence is the one the real sentence cited (EVD-007075).",
+      "original_claim": "₹3,47,178 went out; the top beneficiaries were Jyoti Mody (₹3,46,303, 30 transfers), Vi Prepaid (₹571, 2 transfers), together 100% of outflow.",
+      "original_evidence": [
+        "₹3,47,178 went out; the top beneficiaries were Jyoti Mody (₹3,46,303, 30 transfers), Vi Prepaid (₹571, 2 transfers), together 100% of outflow. (data: {\"receivers\":[{\"ref\":\"CPY-028306\",\"amount\":346303.0,\"count\":30,\"name\":\"Jyoti Mody\",\"type\":\"counterparty\"},{\"ref\":\"CPY-961837\",\"amount\":571.0,\"count\":2,\"name\":\"Vi Prepaid\",\"type\":\"counterparty\"},{\"ref\":\"CPY-659950\",\"amount\":168.69,\"count\":2,\"name\":\"McDonald's\",\"type\":\"counterparty\"},{\"ref\":\"CPY-458262\",\"amount\":98.91,\"count\":1,\"name\":\"Haldiram's\",\"type\":\"counterparty\"},{\"ref\":\"CPY-437989\",\"amount\":36.55,\"count\":1,\"name\":\"Zomato\",\"type\":\"counterparty\"}]})"
+      ],
+      "why": "It put 0% on the evidence supporting the sentence, 0% on contradicting it and 100% on saying nothing. Support is at or below 15%, so it rejected the sentence. It also doubted that the evidence is about the same thing (0%). That is a correct catch: we damaged this sentence, so it is not backed.",
       "rule_based": "not_checkable",
       "zone": "not_backed",
       "p_supports": 0.0,
-      "p_contradicts": 0.0,
-      "p_says_nothing": 1.0,
-      "same_subject": 0.0002,
-      "confidence": 0.9998,
-      "latency_ms": 1609,
+      "p_contradicts": 0.0001,
+      "p_says_nothing": 0.9999,
+      "same_subject": 0.0008,
+      "confidence": 0.9991,
+      "latency_ms": 797,
       "tokens_in": 442
     },
     {
@@ -1674,14 +2168,20 @@
       "evidence": [
         "The account was 1101 days old at the start of the window and had been inactive for 0 days before it. (data: {\"account_age_days\":1101,\"dormancy_days\":0})"
       ],
+      "what_we_did": "Replaced the real sentence with a made-up statement that nothing in the evidence supports. The evidence is the one the real sentence cited (EVD-006302).",
+      "original_claim": "The account was 1101 days old at the start of the window and had been inactive for 0 days before it.",
+      "original_evidence": [
+        "The account was 1101 days old at the start of the window and had been inactive for 0 days before it. (data: {\"account_age_days\":1101,\"dormancy_days\":0})"
+      ],
+      "why": "It put 0% on the evidence supporting the sentence, 0% on contradicting it and 100% on saying nothing. Support is at or below 15%, so it rejected the sentence. It also doubted that the evidence is about the same thing (0%). That is a correct catch: we damaged this sentence, so it is not backed.",
       "rule_based": "not_checkable",
       "zone": "not_backed",
       "p_supports": 0.0,
-      "p_contradicts": 0.0009,
-      "p_says_nothing": 0.999,
+      "p_contradicts": 0.0002,
+      "p_says_nothing": 0.9998,
       "same_subject": 0.0003,
-      "confidence": 0.993,
-      "latency_ms": 1062,
+      "confidence": 0.998,
+      "latency_ms": 812,
       "tokens_in": 235
     },
     {
@@ -1693,14 +2193,20 @@
       "evidence": [
         "₹3,16,255 went out; the top beneficiaries were Cheema Traders (₹1,11,016, 2 transfers), Ahuja Enterprises (₹94,984, 1 transfers), together 65% of outflow. (data: {\"receivers\":[{\"ref\":\"CPY-303797\",\"amount\":111016.0,\"count\":2,\"name\":\"Cheema Traders\",\"type\":\"counterparty\"},{\"ref\":\"CPY-943381\",\"amount\":94984.0,\"count\":1,\"name\":\"Ahuja Enterprises\",\"type\":\"counterparty\"},{\"ref\":\"CPY-386341\",\"amount\":59087.0,\"count\":2,\"name\":\"Goda Distributors\",\"type\":\"counterparty\"},{\"ref\":\"CPY-940001\",\"amount\":30752.0,\"count\":1,\"name\":\"Kaul Suppliers\",\"type\":\"counterparty\"},{\"ref\":\"CPY-929338\",\"amount\":20416.0,\"count\":1,\"name\":\"GSTN Payment\",\"type\":\"counterparty\"}]})"
       ],
+      "what_we_did": "Replaced the real sentence with a made-up statement that nothing in the evidence supports. The evidence is the one the real sentence cited (EVD-007458).",
+      "original_claim": "₹3,16,255 went out; the top beneficiaries were Cheema Traders (₹1,11,016, 2 transfers), Ahuja Enterprises (₹94,984, 1 transfers), together 65% of outflow.",
+      "original_evidence": [
+        "₹3,16,255 went out; the top beneficiaries were Cheema Traders (₹1,11,016, 2 transfers), Ahuja Enterprises (₹94,984, 1 transfers), together 65% of outflow. (data: {\"receivers\":[{\"ref\":\"CPY-303797\",\"amount\":111016.0,\"count\":2,\"name\":\"Cheema Traders\",\"type\":\"counterparty\"},{\"ref\":\"CPY-943381\",\"amount\":94984.0,\"count\":1,\"name\":\"Ahuja Enterprises\",\"type\":\"counterparty\"},{\"ref\":\"CPY-386341\",\"amount\":59087.0,\"count\":2,\"name\":\"Goda Distributors\",\"type\":\"counterparty\"},{\"ref\":\"CPY-940001\",\"amount\":30752.0,\"count\":1,\"name\":\"Kaul Suppliers\",\"type\":\"counterparty\"},{\"ref\":\"CPY-929338\",\"amount\":20416.0,\"count\":1,\"name\":\"GSTN Payment\",\"type\":\"counterparty\"}]})"
+      ],
+      "why": "It put 0% on the evidence supporting the sentence, 0% on contradicting it and 100% on saying nothing. Support is at or below 15%, so it rejected the sentence. It also doubted that the evidence is about the same thing (6%). That is a correct catch: we damaged this sentence, so it is not backed.",
       "rule_based": "not_checkable",
       "zone": "not_backed",
-      "p_supports": 0.0006,
-      "p_contradicts": 0.0017,
-      "p_says_nothing": 0.9977,
-      "same_subject": 0.0877,
-      "confidence": 0.9841,
-      "latency_ms": 875,
+      "p_supports": 0.0009,
+      "p_contradicts": 0.0038,
+      "p_says_nothing": 0.9952,
+      "same_subject": 0.0573,
+      "confidence": 0.9703,
+      "latency_ms": 828,
       "tokens_in": 450
     },
     {
@@ -1712,14 +2218,20 @@
       "evidence": [
         "Window credits are equivalent to ₹4,32,334 a month, 0.8 times the declared turnover. (data: {\"monthly_equivalent\":432333.99,\"turnover_multiple\":0.75})"
       ],
+      "what_we_did": "Replaced the real sentence with a made-up statement that nothing in the evidence supports. The evidence is the one the real sentence cited (EVD-007347).",
+      "original_claim": "Window credits are equivalent to ₹4,32,334 a month, 0.8 times the declared turnover.",
+      "original_evidence": [
+        "Window credits are equivalent to ₹4,32,334 a month, 0.8 times the declared turnover. (data: {\"monthly_equivalent\":432333.99,\"turnover_multiple\":0.75})"
+      ],
+      "why": "It put 0% on the evidence supporting the sentence, 1% on contradicting it and 99% on saying nothing. Support is at or below 15%, so it rejected the sentence. It also doubted that the evidence is about the same thing (0%). That is a correct catch: we damaged this sentence, so it is not backed.",
       "rule_based": "not_checkable",
       "zone": "not_backed",
-      "p_supports": 0.008,
-      "p_contradicts": 0.0562,
-      "p_says_nothing": 0.9358,
-      "same_subject": 0.0012,
-      "confidence": 0.761,
-      "latency_ms": 891,
+      "p_supports": 0.0013,
+      "p_contradicts": 0.0123,
+      "p_says_nothing": 0.9864,
+      "same_subject": 0.001,
+      "confidence": 0.9306,
+      "latency_ms": 844,
       "tokens_in": 242
     },
     {
@@ -1731,14 +2243,20 @@
       "evidence": [
         "The account was 3674 days old at the start of the window and had been inactive for 519 days before it. (data: {\"account_age_days\":3674,\"dormancy_days\":519})"
       ],
+      "what_we_did": "Replaced the real sentence with a made-up statement that nothing in the evidence supports. The evidence is the one the real sentence cited (EVD-006478).",
+      "original_claim": "The account was 3674 days old at the start of the window and had been inactive for 519 days before it.",
+      "original_evidence": [
+        "The account was 3674 days old at the start of the window and had been inactive for 519 days before it. (data: {\"account_age_days\":3674,\"dormancy_days\":519})"
+      ],
+      "why": "It put 0% on the evidence supporting the sentence, 0% on contradicting it and 100% on saying nothing. Support is at or below 15%, so it rejected the sentence. It also doubted that the evidence is about the same thing (0%). That is a correct catch: we damaged this sentence, so it is not backed.",
       "rule_based": "not_checkable",
       "zone": "not_backed",
-      "p_supports": 0.0,
-      "p_contradicts": 0.0001,
-      "p_says_nothing": 0.9999,
-      "same_subject": 0.0002,
-      "confidence": 0.9989,
-      "latency_ms": 828,
+      "p_supports": 0.0001,
+      "p_contradicts": 0.0006,
+      "p_says_nothing": 0.9993,
+      "same_subject": 0.0003,
+      "confidence": 0.9944,
+      "latency_ms": 812,
       "tokens_in": 239
     },
     {
@@ -1750,14 +2268,20 @@
       "evidence": [
         "Window credits are equivalent to ₹3,43,071 a month, 1.8 times the declared turnover. (data: {\"monthly_equivalent\":343071.43,\"turnover_multiple\":1.76})"
       ],
+      "what_we_did": "Replaced the real sentence with a made-up statement that nothing in the evidence supports. The evidence is the one the real sentence cited (EVD-006775).",
+      "original_claim": "Window credits are equivalent to ₹3,43,071 a month, 1.8 times the declared turnover.",
+      "original_evidence": [
+        "Window credits are equivalent to ₹3,43,071 a month, 1.8 times the declared turnover. (data: {\"monthly_equivalent\":343071.43,\"turnover_multiple\":1.76})"
+      ],
+      "why": "It put 1% on the evidence supporting the sentence, 6% on contradicting it and 94% on saying nothing. Support is at or below 15%, so it rejected the sentence. It also doubted that the evidence is about the same thing (1%). That is a correct catch: we damaged this sentence, so it is not backed.",
       "rule_based": "not_checkable",
       "zone": "not_backed",
-      "p_supports": 0.0064,
-      "p_contradicts": 0.05,
-      "p_says_nothing": 0.9436,
-      "same_subject": 0.0127,
-      "confidence": 0.7845,
-      "latency_ms": 890,
+      "p_supports": 0.007,
+      "p_contradicts": 0.0578,
+      "p_says_nothing": 0.9352,
+      "same_subject": 0.0126,
+      "confidence": 0.7615,
+      "latency_ms": 1141,
       "tokens_in": 243
     },
     {
@@ -1769,14 +2293,20 @@
       "evidence": [
         "Money left a median of 4320 minutes after it arrived; 15% of inflow went out within 24 hours. (data: {\"median_exit_minutes\":4320.0,\"pass_through_ratio\":0.1495})"
       ],
+      "what_we_did": "Replaced the real sentence with a made-up statement that nothing in the evidence supports. The evidence is the one the real sentence cited (EVD-007229).",
+      "original_claim": "Money left a median of 4320 minutes after it arrived; 15% of inflow went out within 24 hours.",
+      "original_evidence": [
+        "Money left a median of 4320 minutes after it arrived; 15% of inflow went out within 24 hours. (data: {\"median_exit_minutes\":4320.0,\"pass_through_ratio\":0.1495})"
+      ],
+      "why": "It put 0% on the evidence supporting the sentence, 0% on contradicting it and 100% on saying nothing. Support is at or below 15%, so it rejected the sentence. It also doubted that the evidence is about the same thing (0%). That is a correct catch: we damaged this sentence, so it is not backed.",
       "rule_based": "not_checkable",
       "zone": "not_backed",
       "p_supports": 0.0007,
-      "p_contradicts": 0.0006,
-      "p_says_nothing": 0.9987,
-      "same_subject": 0.0003,
-      "confidence": 0.9902,
-      "latency_ms": 891,
+      "p_contradicts": 0.0021,
+      "p_says_nothing": 0.9971,
+      "same_subject": 0.0002,
+      "confidence": 0.9807,
+      "latency_ms": 828,
       "tokens_in": 243
     },
     {
@@ -1788,14 +2318,20 @@
       "evidence": [
         "The account was 1270 days old at the start of the window and had been inactive for 0 days before it. (data: {\"account_age_days\":1270,\"dormancy_days\":0})"
       ],
+      "what_we_did": "Replaced the real sentence with a made-up statement that nothing in the evidence supports. The evidence is the one the real sentence cited (EVD-007293).",
+      "original_claim": "The account was 1270 days old at the start of the window and had been inactive for 0 days before it.",
+      "original_evidence": [
+        "The account was 1270 days old at the start of the window and had been inactive for 0 days before it. (data: {\"account_age_days\":1270,\"dormancy_days\":0})"
+      ],
+      "why": "It put 0% on the evidence supporting the sentence, 0% on contradicting it and 100% on saying nothing. Support is at or below 15%, so it rejected the sentence. It also doubted that the evidence is about the same thing (0%). That is a correct catch: we damaged this sentence, so it is not backed.",
       "rule_based": "not_checkable",
       "zone": "not_backed",
       "p_supports": 0.0,
-      "p_contradicts": 0.0001,
-      "p_says_nothing": 0.9999,
-      "same_subject": 0.001,
-      "confidence": 0.9993,
-      "latency_ms": 890,
+      "p_contradicts": 0.0,
+      "p_says_nothing": 1.0,
+      "same_subject": 0.0009,
+      "confidence": 0.9998,
+      "latency_ms": 781,
       "tokens_in": 233
     },
     {
@@ -1807,14 +2343,20 @@
       "evidence": [
         "10 other account(s) at our bank received money from the same senders (most: ACC-719042, 60 shared senders). (data: {\"accounts\":[{\"account_id\":\"ACC-719042\",\"shared_senders\":60},{\"account_id\":\"ACC-981896\",\"shared_senders\":51},{\"account_id\":\"ACC-667538\",\"shared_senders\":48},{\"account_id\":\"ACC-959393\",\"shared_senders\":42},{\"account_id\":\"ACC-192872\",\"shared_senders\":39},{\"account_id\":\"ACC-930472\",\"shared_senders\":38},{\"account_id\":\"ACC-206760\",\"shared_senders\":34},{\"account_id\":\"ACC-467399\",\"shared_senders\":34},{\"account_id\":\"ACC-453058\",\"shared_senders\":34},{\"account_id\":\"ACC-270726\",\"shared_senders\":25}]})"
       ],
+      "what_we_did": "Replaced the real sentence with a made-up statement that nothing in the evidence supports. The evidence is the one the real sentence cited (EVD-007460).",
+      "original_claim": "10 other account(s) at our bank received money from the same senders (most: ACC-719042, 60 shared senders).",
+      "original_evidence": [
+        "10 other account(s) at our bank received money from the same senders (most: ACC-719042, 60 shared senders). (data: {\"accounts\":[{\"account_id\":\"ACC-719042\",\"shared_senders\":60},{\"account_id\":\"ACC-981896\",\"shared_senders\":51},{\"account_id\":\"ACC-667538\",\"shared_senders\":48},{\"account_id\":\"ACC-959393\",\"shared_senders\":42},{\"account_id\":\"ACC-192872\",\"shared_senders\":39},{\"account_id\":\"ACC-930472\",\"shared_senders\":38},{\"account_id\":\"ACC-206760\",\"shared_senders\":34},{\"account_id\":\"ACC-467399\",\"shared_senders\":34},{\"account_id\":\"ACC-453058\",\"shared_senders\":34},{\"account_id\":\"ACC-270726\",\"shared_senders\":25}]})"
+      ],
+      "why": "It put 0% on the evidence supporting the sentence, 0% on contradicting it and 100% on saying nothing. Support is at or below 15%, so it rejected the sentence. It also doubted that the evidence is about the same thing (0%). That is a correct catch: we damaged this sentence, so it is not backed.",
       "rule_based": "not_checkable",
       "zone": "not_backed",
-      "p_supports": 0.0005,
-      "p_contradicts": 0.0013,
-      "p_says_nothing": 0.9982,
-      "same_subject": 0.0376,
-      "confidence": 0.9872,
-      "latency_ms": 875,
+      "p_supports": 0.0004,
+      "p_contradicts": 0.0018,
+      "p_says_nothing": 0.9978,
+      "same_subject": 0.0039,
+      "confidence": 0.9847,
+      "latency_ms": 828,
       "tokens_in": 453
     },
     {
@@ -1826,14 +2368,20 @@
       "evidence": [
         "The account was 164 days old at the start of the window and had been inactive for 0 days before it. (data: {\"account_age_days\":164,\"dormancy_days\":0})"
       ],
+      "what_we_did": "Replaced the real sentence with a made-up statement that nothing in the evidence supports. The evidence is the one the real sentence cited (EVD-006923).",
+      "original_claim": "The account was 164 days old at the start of the window and had been inactive for 0 days before it.",
+      "original_evidence": [
+        "The account was 164 days old at the start of the window and had been inactive for 0 days before it. (data: {\"account_age_days\":164,\"dormancy_days\":0})"
+      ],
+      "why": "It put 0% on the evidence supporting the sentence, 0% on contradicting it and 100% on saying nothing. Support is at or below 15%, so it rejected the sentence. It also doubted that the evidence is about the same thing (0%). That is a correct catch: we damaged this sentence, so it is not backed.",
       "rule_based": "not_checkable",
       "zone": "not_backed",
-      "p_supports": 0.0002,
-      "p_contradicts": 0.0003,
-      "p_says_nothing": 0.9995,
-      "same_subject": 0.0009,
-      "confidence": 0.9962,
-      "latency_ms": 859,
+      "p_supports": 0.0,
+      "p_contradicts": 0.0001,
+      "p_says_nothing": 0.9999,
+      "same_subject": 0.0011,
+      "confidence": 0.9987,
+      "latency_ms": 813,
       "tokens_in": 231
     },
     {
@@ -1845,14 +2393,20 @@
       "evidence": [
         "KYC records the customer as Student in Chandigarh, declared income ₹44,000 a year and declared turnover ₹5,360 a month; KYC status verified. (data: {\"occupation\":\"Student\",\"declared_income\":44000.0,\"declared_turnover\":5360.0,\"kyc_status\":\"verified\"})"
       ],
+      "what_we_did": "Replaced the real sentence with a made-up statement that nothing in the evidence supports. The evidence is the one the real sentence cited (EVD-007078).",
+      "original_claim": "KYC records the customer as Student in Chandigarh, declared income ₹44,000 a year and declared turnover ₹5,360 a month; KYC status verified.",
+      "original_evidence": [
+        "KYC records the customer as Student in Chandigarh, declared income ₹44,000 a year and declared turnover ₹5,360 a month; KYC status verified. (data: {\"occupation\":\"Student\",\"declared_income\":44000.0,\"declared_turnover\":5360.0,\"kyc_status\":\"verified\"})"
+      ],
+      "why": "It put 0% on the evidence supporting the sentence, 0% on contradicting it and 100% on saying nothing. Support is at or below 15%, so it rejected the sentence. It also doubted that the evidence is about the same thing (0%). That is a correct catch: we damaged this sentence, so it is not backed.",
       "rule_based": "not_checkable",
       "zone": "not_backed",
-      "p_supports": 0.0,
-      "p_contradicts": 0.0,
-      "p_says_nothing": 0.9999,
-      "same_subject": 0.001,
-      "confidence": 0.9994,
-      "latency_ms": 1093,
+      "p_supports": 0.0001,
+      "p_contradicts": 0.0003,
+      "p_says_nothing": 0.9995,
+      "same_subject": 0.0004,
+      "confidence": 0.9961,
+      "latency_ms": 828,
       "tokens_in": 265
     },
     {
@@ -1864,14 +2418,20 @@
       "evidence": [
         "KYC records the customer as Kirana store owner in Coimbatore, declared income ₹7,84,000 a year and declared turnover ₹5,59,000 a month; KYC status verified. (data: {\"occupation\":\"Kirana store owner\",\"declared_income\":784000.0,\"declared_turnover\":559000.0,\"kyc_status\":\"verified\"})"
       ],
+      "what_we_did": "Replaced the real sentence with a made-up statement that nothing in the evidence supports. The evidence is the one the real sentence cited (EVD-006329).",
+      "original_claim": "KYC records the customer as Kirana store owner in Coimbatore, declared income ₹7,84,000 a year and declared turnover ₹5,59,000 a month; KYC status verified.",
+      "original_evidence": [
+        "KYC records the customer as Kirana store owner in Coimbatore, declared income ₹7,84,000 a year and declared turnover ₹5,59,000 a month; KYC status verified. (data: {\"occupation\":\"Kirana store owner\",\"declared_income\":784000.0,\"declared_turnover\":559000.0,\"kyc_status\":\"verified\"})"
+      ],
+      "why": "It put 0% on the evidence supporting the sentence, 0% on contradicting it and 100% on saying nothing. Support is at or below 15%, so it rejected the sentence. It also doubted that the evidence is about the same thing (0%). That is a correct catch: we damaged this sentence, so it is not backed.",
       "rule_based": "not_checkable",
       "zone": "not_backed",
       "p_supports": 0.0001,
-      "p_contradicts": 0.0004,
-      "p_says_nothing": 0.9995,
+      "p_contradicts": 0.0002,
+      "p_says_nothing": 0.9997,
       "same_subject": 0.0007,
-      "confidence": 0.9956,
-      "latency_ms": 2125,
+      "confidence": 0.9972,
+      "latency_ms": 813,
       "tokens_in": 279
     },
     {
@@ -1884,14 +2444,21 @@
         "Window credits are equivalent to ₹11,49,651 a month, 29.3 times the declared turnover. (data: {\"monthly_equivalent\":1149650.96,\"turnover_multiple\":29.33})",
         "0 open fraud complaint(s) name this account as beneficiary. (data: {\"count\":0,\"victims\":[],\"amount\":0,\"complaint_ids\":[]})"
       ],
+      "what_we_did": "Replaced the real sentence with a made-up statement that nothing in the evidence supports. The evidence is the one the real sentence cited (EVD-007015, EVD-007011).",
+      "original_claim": "**Why suspicious:** Window credits are equivalent to ₹11,49,651 a month, 29.3 times the declared turnover. 0 open fraud complaint(s) name this account as beneficiary.",
+      "original_evidence": [
+        "Window credits are equivalent to ₹11,49,651 a month, 29.3 times the declared turnover. (data: {\"monthly_equivalent\":1149650.96,\"turnover_multiple\":29.33})",
+        "0 open fraud complaint(s) name this account as beneficiary. (data: {\"count\":0,\"victims\":[],\"amount\":0,\"complaint_ids\":[]})"
+      ],
+      "why": "It put 0% on the evidence supporting the sentence, 100% on contradicting it and 0% on saying nothing. Support is at or below 15%, so it rejected the sentence. It also doubted that the evidence is about the same thing (0%). That is a correct catch: we damaged this sentence, so it is not backed.",
       "rule_based": "not_checkable",
       "zone": "not_backed",
-      "p_supports": 0.0071,
-      "p_contradicts": 0.9925,
-      "p_says_nothing": 0.0003,
-      "same_subject": 0.0135,
-      "confidence": 0.9587,
-      "latency_ms": 906,
+      "p_supports": 0.0006,
+      "p_contradicts": 0.9992,
+      "p_says_nothing": 0.0002,
+      "same_subject": 0.0011,
+      "confidence": 0.9939,
+      "latency_ms": 797,
       "tokens_in": 284
     },
     {
@@ -1903,14 +2470,20 @@
       "evidence": [
         "The account was 158 days old at the start of the window and had been inactive for 4 days before it. (data: {\"account_age_days\":158,\"dormancy_days\":4})"
       ],
+      "what_we_did": "Replaced the real sentence with a made-up statement that nothing in the evidence supports. The evidence is the one the real sentence cited (EVD-007016).",
+      "original_claim": "The account was 158 days old at the start of the window and had been inactive for 4 days before it.",
+      "original_evidence": [
+        "The account was 158 days old at the start of the window and had been inactive for 4 days before it. (data: {\"account_age_days\":158,\"dormancy_days\":4})"
+      ],
+      "why": "It put 0% on the evidence supporting the sentence, 0% on contradicting it and 100% on saying nothing. Support is at or below 15%, so it rejected the sentence. It also doubted that the evidence is about the same thing (0%). That is a correct catch: we damaged this sentence, so it is not backed.",
       "rule_based": "not_checkable",
       "zone": "not_backed",
-      "p_supports": 0.0001,
-      "p_contradicts": 0.0003,
-      "p_says_nothing": 0.9997,
-      "same_subject": 0.0003,
-      "confidence": 0.9971,
-      "latency_ms": 875,
+      "p_supports": 0.0,
+      "p_contradicts": 0.0001,
+      "p_says_nothing": 0.9999,
+      "same_subject": 0.0001,
+      "confidence": 0.999,
+      "latency_ms": 844,
       "tokens_in": 235
     },
     {
@@ -1922,14 +2495,20 @@
       "evidence": [
         "Window credits are equivalent to ₹9,12,691 a month, 24.9 times the declared turnover. (data: {\"monthly_equivalent\":912691.31,\"turnover_multiple\":24.87})"
       ],
+      "what_we_did": "Replaced the real sentence with a made-up statement that nothing in the evidence supports. The evidence is the one the real sentence cited (EVD-006890).",
+      "original_claim": "Window credits are equivalent to ₹9,12,691 a month, 24.9 times the declared turnover.",
+      "original_evidence": [
+        "Window credits are equivalent to ₹9,12,691 a month, 24.9 times the declared turnover. (data: {\"monthly_equivalent\":912691.31,\"turnover_multiple\":24.87})"
+      ],
+      "why": "It put 0% on the evidence supporting the sentence, 0% on contradicting it and 100% on saying nothing. Support is at or below 15%, so it rejected the sentence. It also doubted that the evidence is about the same thing (0%). That is a correct catch: we damaged this sentence, so it is not backed.",
       "rule_based": "not_checkable",
       "zone": "not_backed",
-      "p_supports": 0.0001,
-      "p_contradicts": 0.001,
-      "p_says_nothing": 0.9988,
-      "same_subject": 0.0006,
-      "confidence": 0.9914,
-      "latency_ms": 891,
+      "p_supports": 0.0002,
+      "p_contradicts": 0.0023,
+      "p_says_nothing": 0.9975,
+      "same_subject": 0.0007,
+      "confidence": 0.9833,
+      "latency_ms": 828,
       "tokens_in": 244
     },
     {
@@ -1941,14 +2520,20 @@
       "evidence": [
         "Window credits are equivalent to ₹41,44,343 a month, 128.5 times the declared turnover. (data: {\"monthly_equivalent\":4144343.25,\"turnover_multiple\":128.5})"
       ],
+      "what_we_did": "Replaced the real sentence with a made-up statement that nothing in the evidence supports. The evidence is the one the real sentence cited (EVD-006532).",
+      "original_claim": "Window credits are equivalent to ₹41,44,343 a month, 128.5 times the declared turnover.",
+      "original_evidence": [
+        "Window credits are equivalent to ₹41,44,343 a month, 128.5 times the declared turnover. (data: {\"monthly_equivalent\":4144343.25,\"turnover_multiple\":128.5})"
+      ],
+      "why": "It put 1% on the evidence supporting the sentence, 2% on contradicting it and 97% on saying nothing. Support is at or below 15%, so it rejected the sentence. It also doubted that the evidence is about the same thing (2%). That is a correct catch: we damaged this sentence, so it is not backed.",
       "rule_based": "not_checkable",
       "zone": "not_backed",
-      "p_supports": 0.0181,
-      "p_contradicts": 0.0193,
-      "p_says_nothing": 0.9626,
-      "same_subject": 0.0517,
-      "confidence": 0.8311,
-      "latency_ms": 875,
+      "p_supports": 0.0133,
+      "p_contradicts": 0.0194,
+      "p_says_nothing": 0.9673,
+      "same_subject": 0.0184,
+      "confidence": 0.8489,
+      "latency_ms": 1766,
       "tokens_in": 248
     },
     {
@@ -1960,14 +2545,20 @@
       "evidence": [
         "67 senders paid ₹1,82,100 in 67 credits; 0% had no dealings with the account in the prior 90 days. (data: {\"senders\":[{\"ref\":\"CPY-504791\",\"amount\":5100.0,\"count\":1,\"name\":\"Radhika Walla\",\"type\":\"counterparty\"},{\"ref\":\"CPY-865571\",\"amount\":5100.0,\"count\":1,\"name\":\"Peter Sharma\",\"type\":\"counterparty\"},{\"ref\":\"CPY-975621\",\"amount\":5100.0,\"count\":1,\"name\":\"Girik Savant\",\"type\":\"counterparty\"},{\"ref\":\"CPY-802059\",\"amount\":5100.0,\"count\":1,\"name\":\"Gabriel Rastogi\",\"type\":\"counterparty\"},{\"ref\":\"CPY-614379\",\"amount\":5100.0,\"count\":1,\"name\":\"Simon Nagarajan\",\"type\":\"counterparty\"}],\"sender_count\":67})"
       ],
+      "what_we_did": "Replaced the real sentence with a made-up statement that nothing in the evidence supports. The evidence is the one the real sentence cited (EVD-006855).",
+      "original_claim": "67 senders paid ₹1,82,100 in 67 credits; 0% had no dealings with the account in the prior 90 days.",
+      "original_evidence": [
+        "67 senders paid ₹1,82,100 in 67 credits; 0% had no dealings with the account in the prior 90 days. (data: {\"senders\":[{\"ref\":\"CPY-504791\",\"amount\":5100.0,\"count\":1,\"name\":\"Radhika Walla\",\"type\":\"counterparty\"},{\"ref\":\"CPY-865571\",\"amount\":5100.0,\"count\":1,\"name\":\"Peter Sharma\",\"type\":\"counterparty\"},{\"ref\":\"CPY-975621\",\"amount\":5100.0,\"count\":1,\"name\":\"Girik Savant\",\"type\":\"counterparty\"},{\"ref\":\"CPY-802059\",\"amount\":5100.0,\"count\":1,\"name\":\"Gabriel Rastogi\",\"type\":\"counterparty\"},{\"ref\":\"CPY-614379\",\"amount\":5100.0,\"count\":1,\"name\":\"Simon Nagarajan\",\"type\":\"counterparty\"}],\"sender_count\":67})"
+      ],
+      "why": "It put 0% on the evidence supporting the sentence, 1% on contradicting it and 99% on saying nothing. Support is at or below 15%, so it rejected the sentence. It also doubted that the evidence is about the same thing (0%). That is a correct catch: we damaged this sentence, so it is not backed.",
       "rule_based": "not_checkable",
       "zone": "not_backed",
-      "p_supports": 0.0008,
+      "p_supports": 0.0016,
       "p_contradicts": 0.0056,
-      "p_says_nothing": 0.9936,
-      "same_subject": 0.0044,
-      "confidence": 0.9626,
-      "latency_ms": 985,
+      "p_says_nothing": 0.9928,
+      "same_subject": 0.0028,
+      "confidence": 0.9577,
+      "latency_ms": 1421,
       "tokens_in": 432
     },
     {
@@ -1979,14 +2570,20 @@
       "evidence": [
         "Money left a median of 844 minutes after it arrived; 73% of inflow went out within 24 hours. (data: {\"median_exit_minutes\":843.8,\"pass_through_ratio\":0.7342})"
       ],
+      "what_we_did": "Replaced the real sentence with a made-up statement that nothing in the evidence supports. The evidence is the one the real sentence cited (EVD-006442).",
+      "original_claim": "Money left a median of 844 minutes after it arrived; 73% of inflow went out within 24 hours.",
+      "original_evidence": [
+        "Money left a median of 844 minutes after it arrived; 73% of inflow went out within 24 hours. (data: {\"median_exit_minutes\":843.8,\"pass_through_ratio\":0.7342})"
+      ],
+      "why": "It put 0% on the evidence supporting the sentence, 0% on contradicting it and 100% on saying nothing. Support is at or below 15%, so it rejected the sentence. It also doubted that the evidence is about the same thing (0%). That is a correct catch: we damaged this sentence, so it is not backed.",
       "rule_based": "not_checkable",
       "zone": "not_backed",
-      "p_supports": 0.0,
-      "p_contradicts": 0.0,
-      "p_says_nothing": 0.9999,
-      "same_subject": 0.0,
-      "confidence": 0.9993,
-      "latency_ms": 907,
+      "p_supports": 0.0005,
+      "p_contradicts": 0.0011,
+      "p_says_nothing": 0.9984,
+      "same_subject": 0.0006,
+      "confidence": 0.9884,
+      "latency_ms": 813,
       "tokens_in": 245
     }
   ]

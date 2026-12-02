@@ -78,6 +78,9 @@ judge:
   # when P(supports) is at most 1 - not_backed_at, and goes to review in between.
   backed_at: 0.85
   not_backed_at: 0.85
+  # Only for the plain-English "why" lines: mention a weak answer or a doubtful subject match.
+  low_confidence: 0.6
+  other_subject_below: 0.5
   # How much to trust the judge: it must catch damaged sentences and leave clean ones alone.
   targets:
     catch_rate_min: 0.9

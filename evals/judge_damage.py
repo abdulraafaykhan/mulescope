@@ -44,6 +44,7 @@ COUNT_SHIFTS = (-3, 4, 7)
 SOURCE_POOL_FACTOR = 4
 """Damaged copies are drawn from this many times as many sources as clean sentences."""
 MAX_TRIES_FACTOR = 6
+CLEAN_NOTE = "The real sentence with its own evidence, unchanged."
 
 
 class Kind(StrEnum):
@@ -81,6 +82,9 @@ class CalibrationItem:
         claim: The sentence shown to the judge.
         evidence: The evidence items it is judged against.
         backed: The right answer: is the sentence backed by that evidence?
+        summary: Plain-English note of what we did to the real sentence (for the UI).
+        original_claim: The real sentence this one came from.
+        original_evidence: The real evidence that sentence cited.
     """
 
     item_id: str
@@ -89,6 +93,9 @@ class CalibrationItem:
     claim: str
     evidence: tuple[Mapping[str, Any], ...]
     backed: bool
+    summary: str = ""
+    original_claim: str = ""
+    original_evidence: tuple[Mapping[str, Any], ...] = ()
 
 
 @dataclass(frozen=True)
@@ -128,8 +135,12 @@ def _sources(
     return found
 
 
-def _change_number(sentence: str, rng: random.Random) -> str | None:
-    """Replace one figure by a different one, or None when the sentence has no plain figure."""
+def _change_number(sentence: str, rng: random.Random) -> tuple[str, str, str] | None:
+    """Replace one figure by a different one.
+
+    Returns:
+        ``(new sentence, old figure, new figure)``, or None when the sentence has no plain figure.
+    """
     facts: list[Fact] = [
         f
         for f in extract_facts(sentence)
@@ -149,7 +160,20 @@ def _change_number(sentence: str, rng: random.Random) -> str | None:
         new = f"{max(value + rng.choice(COUNT_SHIFTS), 1):.{fact.decimals}f}"
     if new == fact.text:
         return None
-    return sentence.replace(fact.text, new, 1)
+    return sentence.replace(fact.text, new, 1), fact.text, new
+
+
+@dataclass(frozen=True)
+class _Damaged:
+    """A damaged copy of a real sentence and a plain note of what was done."""
+
+    claim: str
+    evidence: tuple[Mapping[str, Any], ...]
+    summary: str
+
+
+def _ids_of(evidence: Sequence[Mapping[str, Any]]) -> str:
+    return ", ".join(str(e.get("id")) for e in evidence)
 
 
 def _make(
@@ -158,13 +182,17 @@ def _make(
     rng: random.Random,
     invented: Sequence[str],
     epsilon: float,
-) -> tuple[str, tuple[Mapping[str, Any], ...]] | None:
+) -> _Damaged | None:
     """One damaged copy of ``source`` of ``kind``, or None when it cannot be made safely."""
     if kind is Kind.NUMBER_CHANGED:
-        changed = _change_number(source.sentence, rng)
-        if changed is None or rule_based_supported(changed, source.evidence, epsilon) is not False:
+        change = _change_number(source.sentence, rng)
+        if change is None:
             return None
-        return changed, source.evidence
+        changed, old, new = change
+        if rule_based_supported(changed, source.evidence, epsilon) is not False:
+            return None
+        note = f"Changed {old} to {new} in the real sentence. Its evidence is unchanged."
+        return _Damaged(changed, source.evidence, note)
     if kind is Kind.WRONG_EVIDENCE:
         cited = {str(e.get("id")) for e in source.evidence}
         others = [
@@ -172,8 +200,21 @@ def _make(
             for key, item in sorted(source.ledger.items())
             if key not in cited and rule_based_supported(source.sentence, [item], epsilon) is False
         ]
-        return (source.sentence, (rng.choice(others),)) if others else None
-    return rng.choice(list(invented)), source.evidence
+        if not others:
+            return None
+        swapped = rng.choice(others)
+        note = (
+            "Kept the real sentence but replaced its own evidence "
+            f"({_ids_of(source.evidence)}) with {swapped.get('id')}, "
+            "which does not contain the sentence's figures."
+        )
+        return _Damaged(source.sentence, (swapped,), note)
+    made_up = rng.choice(list(invented))
+    note = (
+        "Replaced the real sentence with a made-up statement that nothing in the evidence "
+        f"supports. The evidence is the one the real sentence cited ({_ids_of(source.evidence)})."
+    )
+    return _Damaged(made_up, source.evidence, note)
 
 
 def build_items(
@@ -198,7 +239,15 @@ def build_items(
     rng.shuffle(sources)
     items = [
         CalibrationItem(
-            f"{s.case_id}:clean{n}", s.case_id, Kind.CLEAN, s.sentence, s.evidence, True
+            f"{s.case_id}:clean{n}",
+            s.case_id,
+            Kind.CLEAN,
+            s.sentence,
+            s.evidence,
+            True,
+            CLEAN_NOTE,
+            s.sentence,
+            s.evidence,
         )
         for n, s in enumerate(sources[: cfg.clean_sentences])
     ]
@@ -211,15 +260,17 @@ def build_items(
             result = _make(kind, source, rng, cfg.invented_claims, epsilon)
             if result is None:
                 continue
-            claim, evidence = result
             items.append(
                 CalibrationItem(
                     f"{source.case_id}:{kind.value}{n}",
                     source.case_id,
                     kind,
-                    claim,
-                    evidence,
+                    result.claim,
+                    result.evidence,
                     False,
+                    result.summary,
+                    source.sentence,
+                    source.evidence,
                 )
             )
             made += 1

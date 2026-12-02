@@ -26,6 +26,7 @@ from backend.app.core.evals_config import JudgeConfig
 from evals.judge_damage import CalibrationItem, Kind, rule_based_supported
 from evals.judge_port import JudgeUnavailable, SupportJudge, SupportJudgement, Zone
 from evals.judge_questions import evidence_text, strip_citations
+from evals.judge_why import explain
 from evals.summary import percentile
 
 EXAMPLES_MAX = 5
@@ -100,10 +101,11 @@ def fingerprint(items: Sequence[CalibrationItem]) -> str:
     return hashlib.sha256(text.encode()).hexdigest()[:FINGERPRINT_CHARS]
 
 
-def item_record(o: Outcome, data_chars: int, epsilon: float) -> dict[str, Any]:
-    """One sentence with its evidence, the right answer and the judge's verdict."""
+def item_record(o: Outcome, cfg: JudgeConfig, epsilon: float) -> dict[str, Any]:
+    """One sentence with its evidence, what we did to it, the right answer and the verdict."""
     j = o.judgement
     item = o.item
+    data_chars = cfg.data_chars
     return {
         "item": item.item_id,
         "case": item.case_id,
@@ -111,6 +113,10 @@ def item_record(o: Outcome, data_chars: int, epsilon: float) -> dict[str, Any]:
         "expected_backed": item.backed,
         "claim": strip_citations(item.claim),
         "evidence": [evidence_text(e, data_chars) for e in item.evidence],
+        "what_we_did": item.summary,
+        "original_claim": strip_citations(item.original_claim),
+        "original_evidence": [evidence_text(e, data_chars) for e in item.original_evidence],
+        "why": explain(item, j, cfg),
         "rule_based": RULE_VERDICT[rule_based_supported(item.claim, item.evidence, epsilon)],
         "zone": None if j is None else j.zone.value,
         "p_supports": None if j is None else round(j.p_supports, 4),
@@ -177,5 +183,5 @@ def score_judge(
         "missed": [_example(o) for o in damaged if o.judgement and not _flagged(o)][:EXAMPLES_MAX],
         "false_alarms": [_example(o) for o in clean if _flagged(o)][:EXAMPLES_MAX],
         "fingerprint": fingerprint([o.item for o in outcomes]),
-        "items": [item_record(o, judge_cfg.data_chars, epsilon) for o in outcomes],
+        "items": [item_record(o, judge_cfg, epsilon) for o in outcomes],
     }

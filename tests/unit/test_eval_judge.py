@@ -22,6 +22,7 @@ from evals.judge_jev import JevSupportJudge
 from evals.judge_port import JudgeUnavailable, SupportJudgement, Zone, zone_of
 from evals.judge_questions import build_request, build_state, strip_citations
 from evals.judge_scoring import fingerprint, judge_items, score_judge
+from evals.judge_why import explain
 
 pytestmark = pytest.mark.unit
 
@@ -172,7 +173,7 @@ def _material(case_id: str) -> CaseMaterial:
             [
                 "## Findings",
                 "38 senders paid ₹6,21,132 in 52 credits in the window. [EVD-000001]",
-                "Money left a median of 36 minutes after it arrived, which is very quick. [EVD-000003]",
+                "Money left a median of 36 minutes after it arrived, very quick. [EVD-000003]",
                 "## Risk score",
                 "The policy scored the case 72 out of 100 from signals shown. [EVD-000001]",
             ]
@@ -225,7 +226,7 @@ _Key = tuple[str, tuple[str, ...]]
 
 
 def _key(claim: str, evidence: Sequence[Mapping[str, Any]]) -> _Key:
-    """A damaged sentence can share its text with a clean one, so the evidence is part of the key."""
+    """A damaged sentence can share its text with a clean one, so the evidence is in the key."""
     return claim, tuple(str(e.get("id")) for e in evidence)
 
 
@@ -311,3 +312,67 @@ async def test_each_sentence_is_kept_as_a_record_without_evidence_ids() -> None:
     assert first["evidence"] and "EVD-" not in first["claim"]
     assert {"kind", "expected_backed", "rule_based", "zone", "p_supports"} <= set(first)
     assert scored["fingerprint"] == fingerprint(items)
+
+
+# --- what we did to each sentence, and the plain-English "why" ------------------
+
+
+def _first(kind: Kind) -> CalibrationItem:
+    return next(i for i in _items() if i.kind is kind)
+
+
+def _answer(p: float, same: float = 0.9, confidence: float = 0.9) -> SupportJudgement:
+    other = (1 - p) / 2
+    return SupportJudgement(p, other, other, same, confidence, zone_of(p, 0.85, 0.85))
+
+
+def test_every_item_says_what_was_done_and_keeps_the_real_sentence() -> None:
+    for item in _items():
+        assert item.summary
+        assert item.original_claim
+        assert item.original_evidence
+    assert _first(Kind.CLEAN).claim == _first(Kind.CLEAN).original_claim
+    assert "Changed" in _first(Kind.NUMBER_CHANGED).summary
+    assert "replaced its own evidence" in _first(Kind.WRONG_EVIDENCE).summary
+    assert "made-up" in _first(Kind.INVENTED_FACT).summary
+
+
+def test_the_note_names_the_real_change() -> None:
+    item = _first(Kind.NUMBER_CHANGED)
+    assert item.claim != item.original_claim
+    assert item.original_claim.count("[EVD") == item.claim.count("[EVD")
+
+
+def test_why_for_a_correct_catch_says_it_was_caught() -> None:
+    item = _first(Kind.NUMBER_CHANGED)
+    text = explain(item, _answer(0.02), CFG.judge)
+    assert "rejected" in text
+    assert "correct catch" in text
+    assert item.summary not in text  # the page shows "what we did" next to it, not twice
+
+
+def test_why_for_a_miss_says_so() -> None:
+    text = explain(_first(Kind.INVENTED_FACT), _answer(0.99), CFG.judge)
+    assert "passed the sentence as backed" in text
+    assert "That is a miss" in text
+
+
+def test_why_for_a_clean_sentence_sent_to_review_is_a_false_alarm() -> None:
+    text = explain(_first(Kind.CLEAN), _answer(0.5, confidence=0.4), CFG.judge)
+    assert "sent it to review" in text
+    assert "false alarm" in text
+    assert "only 40% confident" in text
+
+
+def test_why_mentions_a_doubtful_subject_and_an_unavailable_judge() -> None:
+    text = explain(_first(Kind.WRONG_EVIDENCE), _answer(0.05, same=0.1), CFG.judge)
+    assert "doubted that the evidence is about the same thing" in text
+    assert "did not answer" in explain(_first(Kind.CLEAN), None, CFG.judge)
+
+
+async def test_the_saved_record_carries_the_why_and_the_change() -> None:
+    items = _items()
+    scored = score_judge(await judge_items(_FakeJudge(set()), items), CFG.judge, 1e-6)
+    first = scored["items"][0]
+    assert first["why"] and first["what_we_did"] and first["original_claim"]
+    assert first["original_evidence"]
