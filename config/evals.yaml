@@ -85,6 +85,11 @@ judge:
   targets:
     catch_rate_min: 0.9
     false_alarm_max: 0.05
+  # Wording of the Judge page: rates closer than tie_rate are "about equal", and speeds or
+  # token counts closer than speed_ratio_notable times are "about the same".
+  compare:
+    tie_rate: 0.02
+    speed_ratio_notable: 1.5
   calibration:
     seed: 7
     clean_sentences: 40

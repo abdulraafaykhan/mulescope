@@ -41,6 +41,7 @@ from backend.app.domain.enums import LlmMode
 __all__ = [
     "CONFIG_DIR",
     "DEFAULT_AS_OF_DATE",
+    "EVAL_FIXTURES_DIR",
     "ENV_FILES",
     "GRAPH_VERSION",
     "PROJECT_ROOT",
@@ -58,6 +59,9 @@ ENV_FILES: Final[tuple[Path, ...]] = (PROJECT_ROOT / ".env",)
 
 CONFIG_DIR: Final[Path] = PROJECT_ROOT / "config"
 """Default directory of the ``config/*.yaml`` files."""
+
+EVAL_FIXTURES_DIR: Final[Path] = PROJECT_ROOT / "evals" / "fixtures"
+"""Default directory of the saved eval and judge result files the Judge page reads."""
 
 GRAPH_VERSION: Final[str] = "0.1.0"
 """Version of the investigation graph code, stamped on every case run.
@@ -86,6 +90,8 @@ class BaseAppSettings(BaseSettings):
         mongo_server_selection_timeout_ms: Mongo server selection timeout in
             milliseconds (env ``MONGO_SERVER_SELECTION_TIMEOUT_MS``).
         config_dir: Directory holding ``config/*.yaml`` (env ``CONFIG_DIR``).
+        eval_fixtures_dir: Directory of the saved judge result files (env
+            ``EVAL_FIXTURES_DIR``).
     """
 
     model_config = SettingsConfigDict(
@@ -106,6 +112,7 @@ class BaseAppSettings(BaseSettings):
     checkpoint_ttl_days: int = Field(default=7, gt=0)
     mongo_server_selection_timeout_ms: int = Field(default=5000, gt=0)
     config_dir: Path = CONFIG_DIR
+    eval_fixtures_dir: Path = EVAL_FIXTURES_DIR
 
     @field_validator("groq_api_key", "gemini_api_key", mode="before")
     @classmethod

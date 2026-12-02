@@ -80,6 +80,19 @@ class JudgeTargets(_Frozen):
     false_alarm_max: float = Field(ge=0, le=1)
 
 
+class JudgeCompareConfig(_Frozen):
+    """How the Judge page words a comparison of two judges. It never picks an overall winner.
+
+    Attributes:
+        tie_rate: Two rates closer than this are called about equal.
+        speed_ratio_notable: Two speeds or token counts closer than this ratio are called
+            about the same.
+    """
+
+    tie_rate: float = Field(ge=0, le=1)
+    speed_ratio_notable: float = Field(gt=1)
+
+
 class CalibrationConfig(_Frozen):
     """Settings of the judge calibration set (clean and deliberately damaged sentences).
 
@@ -132,6 +145,7 @@ class JudgeConfig(_Frozen):
         other_subject_below: Below this the "why" line says the judge doubted the evidence
             is about the same thing as the sentence.
         targets: Trust marks for the judge.
+        compare: Wording marks of the Judge page comparison.
         calibration: The calibration set settings.
     """
 
@@ -150,6 +164,7 @@ class JudgeConfig(_Frozen):
     low_confidence: float = Field(ge=0, le=1)
     other_subject_below: float = Field(ge=0, le=1)
     targets: JudgeTargets
+    compare: JudgeCompareConfig
     calibration: CalibrationConfig
 
     def provider(self, name: str | None = None) -> JudgeProvider:

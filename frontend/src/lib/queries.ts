@@ -15,6 +15,8 @@ import type {
   Diagnostics,
   EvalRun,
   EvalRunDetail,
+  JudgeCalibration,
+  JudgeRunReport,
   Evidence,
   Flow,
   ObservabilityPeriod,
@@ -45,6 +47,8 @@ export const keys = {
   account: (id: string) => ["account", id] as const,
   evalRuns: ["evals"] as const,
   evalRun: (id: string) => ["evals", id] as const,
+  judge: ["evals", "judge"] as const,
+  judgeRun: (id: string) => ["evals", "judge", id] as const,
   obsSummary: (period: ObservabilityPeriod) => ["observability", "summary", period] as const,
   obsRuns: (period: ObservabilityPeriod) => ["observability", "runs", period] as const,
   obsRun: (runId: string) => ["observability", "run", runId] as const,
@@ -147,6 +151,17 @@ export function useEvalRun(runId: string | null) {
     enabled: Boolean(runId),
     refetchInterval: (query) => (query.state.data?.run.status === "running" ? EVAL_POLL_MS : false),
   });
+}
+
+// Judge results are saved files that only change when a person runs the judge from a terminal.
+const JUDGE_STALE_MS = 60_000;
+
+export function useJudgeCalibration() {
+  return useQuery({ queryKey: keys.judge, queryFn: () => api.get<JudgeCalibration>("/evals/judge"), staleTime: JUDGE_STALE_MS });
+}
+
+export function useJudgeRun(runId: string) {
+  return useQuery({ queryKey: keys.judgeRun(runId), queryFn: () => api.get<JudgeRunReport>(`/evals/judge/runs/${runId}`), staleTime: JUDGE_STALE_MS });
 }
 
 export function useObservabilitySummary(period: ObservabilityPeriod) {

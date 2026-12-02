@@ -665,6 +665,160 @@ export interface EvalRunDetail {
   targets?: EvalTargets;
 }
 
+// --- AI judge (api/routers/judge.py) ----------------------------------------
+// Read from the files `judge-calibrate` and `judge-run` saved. The API never calls a judge.
+
+export type JudgeZone = "backed" | "review" | "not_backed";
+export type JudgeKind = "clean" | "number_changed" | "wrong_evidence" | "invented_fact";
+
+/** What one judge flagged out of the sentences it answered. Rates are null when nothing was answered. */
+export interface JudgeTally {
+  answered: number;
+  flagged: number;
+  rejected_outright: number;
+  flag_rate: number | null;
+  rejected_rate: number | null;
+}
+
+export interface JudgeKindTally {
+  items: number;
+  answered: number;
+  flagged: number;
+  not_backed: number;
+  review: number;
+  flag_rate: number | null;
+}
+
+export interface JudgeSpeed {
+  calls: number;
+  latency_ms_p50: number;
+  latency_ms_p95: number;
+  tokens_in_total: number;
+  tokens_in_per_call: number;
+}
+
+export interface JudgeSummary {
+  provider: string;
+  label: string;
+  model: string;
+  prompt_version: string;
+  source_run: string;
+  generated_at: string;
+  fingerprint: string;
+  damaged: JudgeTally;
+  clean: JudgeTally;
+  catch_passes: boolean;
+  false_alarm_passes: boolean;
+  false_alarm_rejected_passes: boolean;
+  per_kind: Record<string, JudgeKindTally>;
+  rule_based_catch_rate: Record<string, number | null>;
+  speed: JudgeSpeed;
+}
+
+/** One measure in words. `leader` is the provider that did better on it, or null for about equal. */
+export interface JudgeReading {
+  measure: string;
+  title: string;
+  text: string;
+  leader: string | null;
+  /** True when they came out about equal. False with no leader means nothing ranks the judges on this measure. */
+  tie: boolean;
+}
+
+export interface JudgeCounts {
+  both_right: number;
+  only_first: number;
+  only_second: number;
+  both_wrong: number;
+}
+
+export interface JudgeVerdict {
+  zone: JudgeZone;
+  p_supports: number | null;
+  right: boolean | null;
+  why: string | null;
+}
+
+/** One calibration sentence with the evidence given, what we did to it and each judge's verdict by provider. */
+export interface JudgeSentence {
+  item: string;
+  case: string;
+  kind: JudgeKind;
+  expected_backed: boolean;
+  claim: string;
+  evidence: string[];
+  what_we_did: string;
+  original_claim: string;
+  original_evidence: string[];
+  rule_based: "supported" | "unsupported" | "not_checkable";
+  verdicts: Record<string, JudgeVerdict>;
+}
+
+export interface JudgeCalibration {
+  targets: { catch_rate_min: number; false_alarm_max: number };
+  providers: JudgeSummary[];
+  comparison: {
+    names: string[];
+    head_to_head: { by_kind: Record<string, JudgeCounts>; total: JudgeCounts; skipped: number };
+    readings: JudgeReading[];
+    examples: JudgeSentence[];
+    differ: JudgeSentence[];
+    both_wrong: JudgeSentence[];
+  } | null;
+  note: string | null;
+}
+
+export interface JudgeRunSummary {
+  provider: string;
+  label: string;
+  model: string;
+  prompt_version: string;
+  run: string;
+  run_mode: string;
+  generated_at: string;
+  sentences: number;
+  answered: number;
+  unavailable: number;
+  zones: Partial<Record<JudgeZone, number>>;
+  flagged: number;
+  agreements: Record<string, number>;
+  both_checked: number;
+  agreement_rate: number | null;
+  speed: JudgeSpeed;
+  fingerprint: string;
+}
+
+export interface JudgeRunVerdict {
+  zone: JudgeZone;
+  p_supports: number | null;
+  agreement: string | null;
+  why: string | null;
+  /** False when the judge's file holds nothing for this sentence, which means it backed it. */
+  recorded: boolean;
+}
+
+export interface JudgeRunSentence {
+  case: string;
+  sentence: string;
+  evidence: string[];
+  rule_based: "supported" | "unsupported" | "not_checkable";
+  rule_reason: string;
+  verdicts: Record<string, JudgeRunVerdict>;
+}
+
+export interface JudgeRunReport {
+  run: string;
+  providers: JudgeRunSummary[];
+  comparison: {
+    names: string[];
+    overlap: { both_flag: number; only_first: number; only_second: number; neither: number };
+    readings: JudgeReading[];
+    differ: JudgeRunSentence[];
+    both_flagged: JudgeRunSentence[];
+  } | null;
+  note: string | null;
+}
+
 // --- observability (api/schemas/observability.py) ---------------------------
 // Costs are USD estimates at the list prices in config/llm.yaml. Latency
 // excludes cache hits. A rate is null when its denominator is zero.

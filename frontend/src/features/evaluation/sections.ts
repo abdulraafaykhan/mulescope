@@ -3,12 +3,13 @@
  * adding one entry here and one component; the menu and routing follow.
  */
 import type { ComponentType } from "react";
-import { FileCheck, Gauge, ListChecks, SearchCheck, Table2, Timer, type LucideIcon } from "lucide-react";
+import { FileCheck, Gauge, ListChecks, Scale, SearchCheck, Table2, Timer, type LucideIcon } from "lucide-react";
 import type { EvalMetrics } from "../../types/api";
 import { CasesSection } from "./CasesSection";
 import { CitationsSection } from "./CitationsSection";
 import { DecisionsSection } from "./DecisionsSection";
 import { EvidenceSection } from "./EvidenceSection";
+import { JudgeSection } from "./JudgeSection";
 import { OverviewSection } from "./OverviewSection";
 import type { SectionProps } from "./parts";
 import { SpeedSection } from "./SpeedSection";
@@ -32,6 +33,7 @@ export const SECTIONS: EvalSection[] = [
   { id: "citations", label: "Citations", icon: FileCheck, Component: CitationsSection, ready: (m) => m?.claim_support_rate !== undefined },
   { id: "cases", label: "Cases", icon: Table2, Component: CasesSection },
   { id: "speed", label: "Speed", icon: Timer, Component: SpeedSection },
+  { id: "judge", label: "AI judge", icon: Scale, Component: JudgeSection },
 ];
 
 /**
