@@ -50,9 +50,9 @@ claim_support:
 # The optional AI judge (uv run judge-calibrate, later uv run evals --judge jev). It only
 # measures; it never decides a disposition. The key is JEV_API_KEY in .env, never here.
 judge:
-  base_url: "https://api.codiv.ai"
+  base_url: "https://api.typesafe.ai"
   path: "/v1/systemone"
-  model: "openjev-latest"
+  model: "jev-latest"
   prompt_version: "support-1"
   timeout_seconds: 30
   max_attempts: 3

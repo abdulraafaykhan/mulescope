@@ -270,4 +270,4 @@ async def test_an_unavailable_judge_is_counted_not_hidden() -> None:
 
 def test_judge_config_matches_the_yaml() -> None:
     assert isinstance(CFG.judge, JudgeConfig)
-    assert CFG.judge.model == "openjev-latest"
+    assert CFG.judge.model == "jev-latest"
