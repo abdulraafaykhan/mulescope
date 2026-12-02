@@ -1,25 +1,28 @@
 {
-  "source_run": "EVAL-0007",
+  "provider": "codiv",
+  "label": "Codiv OpenJev",
   "model": "openjev-latest",
   "prompt_version": "support-1",
+  "source_run": "EVAL-0007",
+  "generated_at": "2026-12-02T04:24:51+00:00",
   "per_kind": {
     "clean": {
       "items": 40,
       "answered": 40,
       "unavailable": 0,
       "flagged": 1,
-      "not_backed": 1,
-      "review": 0,
+      "not_backed": 0,
+      "review": 1,
       "flag_rate": 0.025
     },
     "number_changed": {
       "items": 20,
       "answered": 20,
       "unavailable": 0,
-      "flagged": 20,
+      "flagged": 19,
       "not_backed": 19,
-      "review": 1,
-      "flag_rate": 1.0
+      "review": 0,
+      "flag_rate": 0.95
     },
     "wrong_evidence": {
       "items": 20,
@@ -40,7 +43,7 @@
       "flag_rate": 1.0
     }
   },
-  "catch_rate": 0.9833333333333333,
+  "catch_rate": 0.9666666666666667,
   "false_alarm_rate": 0.025,
   "catch_passes": true,
   "false_alarm_passes": true,
@@ -49,12 +52,26 @@
     "wrong_evidence": 1.0,
     "invented_fact": 0.0
   },
+  "speed": {
+    "calls": 100,
+    "latency_ms_p50": 875,
+    "latency_ms_p95": 1672,
+    "tokens_in_total": 29155,
+    "tokens_in_per_call": 292
+  },
   "missed": [
+    {
+      "item": "CASE-0039:number_changed19",
+      "kind": "number_changed",
+      "claim": "Money left a median of 841 minutes after it arrived; 73% of inflow went out within 24 hours. [EVD-006442]",
+      "p_supports": 0.9907,
+      "zone": "backed"
+    },
     {
       "item": "CASE-0022:wrong_evidence2",
       "kind": "wrong_evidence",
-      "claim": "\u20b93,47,178 went out; the top beneficiaries were Jyoti Mody (\u20b93,46,303, 30 transfers), Vi Prepaid (\u20b9571, 2 transfers), together 100% of outflow. [EVD-007075]",
-      "p_supports": 0.9911,
+      "claim": "₹3,47,178 went out; the top beneficiaries were Jyoti Mody (₹3,46,303, 30 transfers), Vi Prepaid (₹571, 2 transfers), together 100% of outflow. [EVD-007075]",
+      "p_supports": 0.9953,
       "zone": "backed"
     }
   ],
@@ -62,9 +79,1915 @@
     {
       "item": "CASE-0012:clean5",
       "kind": "clean",
-      "claim": "Window credits are equivalent to \u20b94,32,334 a month, 0.8 times the declared turnover. [EVD-007347]",
-      "p_supports": 0.089,
-      "zone": "not_backed"
+      "claim": "Window credits are equivalent to ₹4,32,334 a month, 0.8 times the declared turnover. [EVD-007347]",
+      "p_supports": 0.1987,
+      "zone": "review"
+    }
+  ],
+  "fingerprint": "2e1d23e4c57a",
+  "items": [
+    {
+      "item": "CASE-0040:clean0",
+      "case": "CASE-0040",
+      "kind": "clean",
+      "expected_backed": true,
+      "claim": "The account was 3038 days old at the start of the window and had been inactive for 414 days before it.",
+      "evidence": [
+        "The account was 3038 days old at the start of the window and had been inactive for 414 days before it. (data: {\"account_age_days\":3038,\"dormancy_days\":414})"
+      ],
+      "rule_based": "supported",
+      "zone": "backed",
+      "p_supports": 1.0,
+      "p_contradicts": 0.0,
+      "p_says_nothing": 0.0,
+      "same_subject": 0.9997,
+      "confidence": 0.9996,
+      "latency_ms": 1968,
+      "tokens_in": 256
+    },
+    {
+      "item": "CASE-0027:clean1",
+      "case": "CASE-0027",
+      "kind": "clean",
+      "expected_backed": true,
+      "claim": "KYC records the customer as Shopkeeper (inactive) in Ahmedabad, declared income ₹1,39,000 a year and declared turnover ₹21,615 a month; KYC status re_kyc_due.",
+      "evidence": [
+        "KYC records the customer as Shopkeeper (inactive) in Ahmedabad, declared income ₹1,39,000 a year and declared turnover ₹21,615 a month; KYC status re_kyc_due. (data: {\"occupation\":\"Shopkeeper (inactive)\",\"declared_income\":139000.0,\"declared_turnover\":21615.0,\"kyc_status\":\"re_kyc_due\"})"
+      ],
+      "rule_based": "supported",
+      "zone": "backed",
+      "p_supports": 1.0,
+      "p_contradicts": 0.0,
+      "p_says_nothing": 0.0,
+      "same_subject": 1.0,
+      "confidence": 0.9999,
+      "latency_ms": 922,
+      "tokens_in": 324
+    },
+    {
+      "item": "CASE-0022:clean2",
+      "case": "CASE-0022",
+      "kind": "clean",
+      "expected_backed": true,
+      "claim": "₹3,47,178 went out; the top beneficiaries were Jyoti Mody (₹3,46,303, 30 transfers), Vi Prepaid (₹571, 2 transfers), together 100% of outflow.",
+      "evidence": [
+        "₹3,47,178 went out; the top beneficiaries were Jyoti Mody (₹3,46,303, 30 transfers), Vi Prepaid (₹571, 2 transfers), together 100% of outflow. (data: {\"receivers\":[{\"ref\":\"CPY-028306\",\"amount\":346303.0,\"count\":30,\"name\":\"Jyoti Mody\",\"type\":\"counterparty\"},{\"ref\":\"CPY-961837\",\"amount\":571.0,\"count\":2,\"name\":\"Vi Prepaid\",\"type\":\"counterparty\"},{\"ref\":\"CPY-659950\",\"amount\":168.69,\"count\":2,\"name\":\"McDonald's\",\"type\":\"counterparty\"},{\"ref\":\"CPY-458262\",\"amount\":98.91,\"count\":1,\"name\":\"Haldiram's\",\"type\":\"counterparty\"},{\"ref\":\"CPY-437989\",\"amount\":36.55,\"count\":1,\"name\":\"Zomato\",\"type\":\"counterparty\"}]})"
+      ],
+      "rule_based": "supported",
+      "zone": "backed",
+      "p_supports": 0.9999,
+      "p_contradicts": 0.0001,
+      "p_says_nothing": 0.0,
+      "same_subject": 1.0,
+      "confidence": 0.9989,
+      "latency_ms": 844,
+      "tokens_in": 489
+    },
+    {
+      "item": "CASE-0007:clean3",
+      "case": "CASE-0007",
+      "kind": "clean",
+      "expected_backed": true,
+      "claim": "The account was 1101 days old at the start of the window and had been inactive for 0 days before it.",
+      "evidence": [
+        "The account was 1101 days old at the start of the window and had been inactive for 0 days before it. (data: {\"account_age_days\":1101,\"dormancy_days\":0})"
+      ],
+      "rule_based": "supported",
+      "zone": "backed",
+      "p_supports": 1.0,
+      "p_contradicts": 0.0,
+      "p_says_nothing": 0.0,
+      "same_subject": 1.0,
+      "confidence": 0.9998,
+      "latency_ms": 828,
+      "tokens_in": 250
+    },
+    {
+      "item": "CASE-0001:clean4",
+      "case": "CASE-0001",
+      "kind": "clean",
+      "expected_backed": true,
+      "claim": "₹3,16,255 went out; the top beneficiaries were Cheema Traders (₹1,11,016, 2 transfers), Ahuja Enterprises (₹94,984, 1 transfers), together 65% of outflow.",
+      "evidence": [
+        "₹3,16,255 went out; the top beneficiaries were Cheema Traders (₹1,11,016, 2 transfers), Ahuja Enterprises (₹94,984, 1 transfers), together 65% of outflow. (data: {\"receivers\":[{\"ref\":\"CPY-303797\",\"amount\":111016.0,\"count\":2,\"name\":\"Cheema Traders\",\"type\":\"counterparty\"},{\"ref\":\"CPY-943381\",\"amount\":94984.0,\"count\":1,\"name\":\"Ahuja Enterprises\",\"type\":\"counterparty\"},{\"ref\":\"CPY-386341\",\"amount\":59087.0,\"count\":2,\"name\":\"Goda Distributors\",\"type\":\"counterparty\"},{\"ref\":\"CPY-940001\",\"amount\":30752.0,\"count\":1,\"name\":\"Kaul Suppliers\",\"type\":\"counterparty\"},{\"ref\":\"CPY-929338\",\"amount\":20416.0,\"count\":1,\"name\":\"GSTN Payment\",\"type\":\"counterparty\"}]})"
+      ],
+      "rule_based": "supported",
+      "zone": "backed",
+      "p_supports": 0.9995,
+      "p_contradicts": 0.0005,
+      "p_says_nothing": 0.0,
+      "same_subject": 0.9996,
+      "confidence": 0.9959,
+      "latency_ms": 907,
+      "tokens_in": 496
+    },
+    {
+      "item": "CASE-0012:clean5",
+      "case": "CASE-0012",
+      "kind": "clean",
+      "expected_backed": true,
+      "claim": "Window credits are equivalent to ₹4,32,334 a month, 0.8 times the declared turnover.",
+      "evidence": [
+        "Window credits are equivalent to ₹4,32,334 a month, 0.8 times the declared turnover. (data: {\"monthly_equivalent\":432333.99,\"turnover_multiple\":0.75})"
+      ],
+      "rule_based": "supported",
+      "zone": "review",
+      "p_supports": 0.1987,
+      "p_contradicts": 0.7999,
+      "p_says_nothing": 0.0014,
+      "same_subject": 0.8785,
+      "confidence": 0.5366,
+      "latency_ms": 922,
+      "tokens_in": 254
+    },
+    {
+      "item": "CASE-0018:clean6",
+      "case": "CASE-0018",
+      "kind": "clean",
+      "expected_backed": true,
+      "claim": "The account was 3674 days old at the start of the window and had been inactive for 519 days before it.",
+      "evidence": [
+        "The account was 3674 days old at the start of the window and had been inactive for 519 days before it. (data: {\"account_age_days\":3674,\"dormancy_days\":519})"
+      ],
+      "rule_based": "supported",
+      "zone": "backed",
+      "p_supports": 1.0,
+      "p_contradicts": 0.0,
+      "p_says_nothing": 0.0,
+      "same_subject": 1.0,
+      "confidence": 0.9997,
+      "latency_ms": 875,
+      "tokens_in": 256
+    },
+    {
+      "item": "CASE-0008:clean7",
+      "case": "CASE-0008",
+      "kind": "clean",
+      "expected_backed": true,
+      "claim": "Window credits are equivalent to ₹3,43,071 a month, 1.8 times the declared turnover.",
+      "evidence": [
+        "Window credits are equivalent to ₹3,43,071 a month, 1.8 times the declared turnover. (data: {\"monthly_equivalent\":343071.43,\"turnover_multiple\":1.76})"
+      ],
+      "rule_based": "supported",
+      "zone": "backed",
+      "p_supports": 1.0,
+      "p_contradicts": 0.0,
+      "p_says_nothing": 0.0,
+      "same_subject": 1.0,
+      "confidence": 0.9997,
+      "latency_ms": 891,
+      "tokens_in": 254
+    },
+    {
+      "item": "CASE-0036:clean8",
+      "case": "CASE-0036",
+      "kind": "clean",
+      "expected_backed": true,
+      "claim": "Money left a median of 4320 minutes after it arrived; 15% of inflow went out within 24 hours.",
+      "evidence": [
+        "Money left a median of 4320 minutes after it arrived; 15% of inflow went out within 24 hours. (data: {\"median_exit_minutes\":4320.0,\"pass_through_ratio\":0.1495})"
+      ],
+      "rule_based": "supported",
+      "zone": "backed",
+      "p_supports": 0.9998,
+      "p_contradicts": 0.0002,
+      "p_says_nothing": 0.0,
+      "same_subject": 0.9997,
+      "confidence": 0.998,
+      "latency_ms": 891,
+      "tokens_in": 262
+    },
+    {
+      "item": "CASE-0017:clean9",
+      "case": "CASE-0017",
+      "kind": "clean",
+      "expected_backed": true,
+      "claim": "The account was 1270 days old at the start of the window and had been inactive for 0 days before it.",
+      "evidence": [
+        "The account was 1270 days old at the start of the window and had been inactive for 0 days before it. (data: {\"account_age_days\":1270,\"dormancy_days\":0})"
+      ],
+      "rule_based": "supported",
+      "zone": "backed",
+      "p_supports": 1.0,
+      "p_contradicts": 0.0,
+      "p_says_nothing": 0.0,
+      "same_subject": 1.0,
+      "confidence": 0.9999,
+      "latency_ms": 875,
+      "tokens_in": 250
+    },
+    {
+      "item": "CASE-0001:clean10",
+      "case": "CASE-0001",
+      "kind": "clean",
+      "expected_backed": true,
+      "claim": "10 other account(s) at our bank received money from the same senders (most: ACC-719042, 60 shared senders).",
+      "evidence": [
+        "10 other account(s) at our bank received money from the same senders (most: ACC-719042, 60 shared senders). (data: {\"accounts\":[{\"account_id\":\"ACC-719042\",\"shared_senders\":60},{\"account_id\":\"ACC-981896\",\"shared_senders\":51},{\"account_id\":\"ACC-667538\",\"shared_senders\":48},{\"account_id\":\"ACC-959393\",\"shared_senders\":42},{\"account_id\":\"ACC-192872\",\"shared_senders\":39},{\"account_id\":\"ACC-930472\",\"shared_senders\":38},{\"account_id\":\"ACC-206760\",\"shared_senders\":34},{\"account_id\":\"ACC-467399\",\"shared_senders\":34},{\"account_id\":\"ACC-453058\",\"shared_senders\":34},{\"account_id\":\"ACC-270726\",\"shared_senders\":25}]})"
+      ],
+      "rule_based": "supported",
+      "zone": "backed",
+      "p_supports": 0.9999,
+      "p_contradicts": 0.0001,
+      "p_says_nothing": 0.0,
+      "same_subject": 1.0,
+      "confidence": 0.9994,
+      "latency_ms": 968,
+      "tokens_in": 474
+    },
+    {
+      "item": "CASE-0029:clean11",
+      "case": "CASE-0029",
+      "kind": "clean",
+      "expected_backed": true,
+      "claim": "The account was 164 days old at the start of the window and had been inactive for 0 days before it.",
+      "evidence": [
+        "The account was 164 days old at the start of the window and had been inactive for 0 days before it. (data: {\"account_age_days\":164,\"dormancy_days\":0})"
+      ],
+      "rule_based": "supported",
+      "zone": "backed",
+      "p_supports": 0.9997,
+      "p_contradicts": 0.0003,
+      "p_says_nothing": 0.0,
+      "same_subject": 0.9999,
+      "confidence": 0.9975,
+      "latency_ms": 829,
+      "tokens_in": 247
+    },
+    {
+      "item": "CASE-0022:clean12",
+      "case": "CASE-0022",
+      "kind": "clean",
+      "expected_backed": true,
+      "claim": "KYC records the customer as Student in Chandigarh, declared income ₹44,000 a year and declared turnover ₹5,360 a month; KYC status verified.",
+      "evidence": [
+        "KYC records the customer as Student in Chandigarh, declared income ₹44,000 a year and declared turnover ₹5,360 a month; KYC status verified. (data: {\"occupation\":\"Student\",\"declared_income\":44000.0,\"declared_turnover\":5360.0,\"kyc_status\":\"verified\"})"
+      ],
+      "rule_based": "supported",
+      "zone": "backed",
+      "p_supports": 1.0,
+      "p_contradicts": 0.0,
+      "p_says_nothing": 0.0,
+      "same_subject": 0.9999,
+      "confidence": 0.9997,
+      "latency_ms": 828,
+      "tokens_in": 288
+    },
+    {
+      "item": "CASE-0013:clean13",
+      "case": "CASE-0013",
+      "kind": "clean",
+      "expected_backed": true,
+      "claim": "KYC records the customer as Kirana store owner in Coimbatore, declared income ₹7,84,000 a year and declared turnover ₹5,59,000 a month; KYC status verified.",
+      "evidence": [
+        "KYC records the customer as Kirana store owner in Coimbatore, declared income ₹7,84,000 a year and declared turnover ₹5,59,000 a month; KYC status verified. (data: {\"occupation\":\"Kirana store owner\",\"declared_income\":784000.0,\"declared_turnover\":559000.0,\"kyc_status\":\"verified\"})"
+      ],
+      "rule_based": "supported",
+      "zone": "backed",
+      "p_supports": 0.9999,
+      "p_contradicts": 0.0001,
+      "p_says_nothing": 0.0,
+      "same_subject": 0.9999,
+      "confidence": 0.9992,
+      "latency_ms": 859,
+      "tokens_in": 310
+    },
+    {
+      "item": "CASE-0009:clean14",
+      "case": "CASE-0009",
+      "kind": "clean",
+      "expected_backed": true,
+      "claim": "**Why suspicious:** Window credits are equivalent to ₹11,49,651 a month, 29.3 times the declared turnover. 0 open fraud complaint(s) name this account as beneficiary.",
+      "evidence": [
+        "Window credits are equivalent to ₹11,49,651 a month, 29.3 times the declared turnover. (data: {\"monthly_equivalent\":1149650.96,\"turnover_multiple\":29.33})",
+        "0 open fraud complaint(s) name this account as beneficiary. (data: {\"count\":0,\"victims\":[],\"amount\":0,\"complaint_ids\":[]})"
+      ],
+      "rule_based": "supported",
+      "zone": "backed",
+      "p_supports": 0.9998,
+      "p_contradicts": 0.0002,
+      "p_says_nothing": 0.0,
+      "same_subject": 0.9999,
+      "confidence": 0.998,
+      "latency_ms": 922,
+      "tokens_in": 317
+    },
+    {
+      "item": "CASE-0009:clean15",
+      "case": "CASE-0009",
+      "kind": "clean",
+      "expected_backed": true,
+      "claim": "The account was 158 days old at the start of the window and had been inactive for 4 days before it.",
+      "evidence": [
+        "The account was 158 days old at the start of the window and had been inactive for 4 days before it. (data: {\"account_age_days\":158,\"dormancy_days\":4})"
+      ],
+      "rule_based": "supported",
+      "zone": "backed",
+      "p_supports": 0.9999,
+      "p_contradicts": 0.0001,
+      "p_says_nothing": 0.0,
+      "same_subject": 0.9999,
+      "confidence": 0.9993,
+      "latency_ms": 844,
+      "tokens_in": 247
+    },
+    {
+      "item": "CASE-0028:clean16",
+      "case": "CASE-0028",
+      "kind": "clean",
+      "expected_backed": true,
+      "claim": "Window credits are equivalent to ₹9,12,691 a month, 24.9 times the declared turnover.",
+      "evidence": [
+        "Window credits are equivalent to ₹9,12,691 a month, 24.9 times the declared turnover. (data: {\"monthly_equivalent\":912691.31,\"turnover_multiple\":24.87})"
+      ],
+      "rule_based": "supported",
+      "zone": "backed",
+      "p_supports": 1.0,
+      "p_contradicts": 0.0,
+      "p_says_nothing": 0.0,
+      "same_subject": 0.9999,
+      "confidence": 0.9998,
+      "latency_ms": 844,
+      "tokens_in": 257
+    },
+    {
+      "item": "CASE-0019:clean17",
+      "case": "CASE-0019",
+      "kind": "clean",
+      "expected_backed": true,
+      "claim": "Window credits are equivalent to ₹41,44,343 a month, 128.5 times the declared turnover.",
+      "evidence": [
+        "Window credits are equivalent to ₹41,44,343 a month, 128.5 times the declared turnover. (data: {\"monthly_equivalent\":4144343.25,\"turnover_multiple\":128.5})"
+      ],
+      "rule_based": "supported",
+      "zone": "backed",
+      "p_supports": 0.9999,
+      "p_contradicts": 0.0001,
+      "p_says_nothing": 0.0,
+      "same_subject": 0.9999,
+      "confidence": 0.9989,
+      "latency_ms": 875,
+      "tokens_in": 262
+    },
+    {
+      "item": "CASE-0014:clean18",
+      "case": "CASE-0014",
+      "kind": "clean",
+      "expected_backed": true,
+      "claim": "67 senders paid ₹1,82,100 in 67 credits; 0% had no dealings with the account in the prior 90 days.",
+      "evidence": [
+        "67 senders paid ₹1,82,100 in 67 credits; 0% had no dealings with the account in the prior 90 days. (data: {\"senders\":[{\"ref\":\"CPY-504791\",\"amount\":5100.0,\"count\":1,\"name\":\"Radhika Walla\",\"type\":\"counterparty\"},{\"ref\":\"CPY-865571\",\"amount\":5100.0,\"count\":1,\"name\":\"Peter Sharma\",\"type\":\"counterparty\"},{\"ref\":\"CPY-975621\",\"amount\":5100.0,\"count\":1,\"name\":\"Girik Savant\",\"type\":\"counterparty\"},{\"ref\":\"CPY-802059\",\"amount\":5100.0,\"count\":1,\"name\":\"Gabriel Rastogi\",\"type\":\"counterparty\"},{\"ref\":\"CPY-614379\",\"amount\":5100.0,\"count\":1,\"name\":\"Simon Nagarajan\",\"type\":\"counterparty\"}],\"sender_count\":67})"
+      ],
+      "rule_based": "supported",
+      "zone": "backed",
+      "p_supports": 1.0,
+      "p_contradicts": 0.0,
+      "p_says_nothing": 0.0,
+      "same_subject": 0.9999,
+      "confidence": 0.9998,
+      "latency_ms": 891,
+      "tokens_in": 454
+    },
+    {
+      "item": "CASE-0039:clean19",
+      "case": "CASE-0039",
+      "kind": "clean",
+      "expected_backed": true,
+      "claim": "Money left a median of 844 minutes after it arrived; 73% of inflow went out within 24 hours.",
+      "evidence": [
+        "Money left a median of 844 minutes after it arrived; 73% of inflow went out within 24 hours. (data: {\"median_exit_minutes\":843.8,\"pass_through_ratio\":0.7342})"
+      ],
+      "rule_based": "supported",
+      "zone": "backed",
+      "p_supports": 0.9999,
+      "p_contradicts": 0.0001,
+      "p_says_nothing": 0.0,
+      "same_subject": 0.9999,
+      "confidence": 0.9993,
+      "latency_ms": 922,
+      "tokens_in": 259
+    },
+    {
+      "item": "CASE-0010:clean20",
+      "case": "CASE-0010",
+      "kind": "clean",
+      "expected_backed": true,
+      "claim": "7 other account(s) at our bank received money from the same senders (most: ACC-874051, 1 shared senders).",
+      "evidence": [
+        "7 other account(s) at our bank received money from the same senders (most: ACC-874051, 1 shared senders). (data: {\"accounts\":[{\"account_id\":\"ACC-874051\",\"shared_senders\":1},{\"account_id\":\"ACC-931579\",\"shared_senders\":1},{\"account_id\":\"ACC-986697\",\"shared_senders\":1},{\"account_id\":\"ACC-325085\",\"shared_senders\":1},{\"account_id\":\"ACC-758637\",\"shared_senders\":1},{\"account_id\":\"ACC-253891\",\"shared_senders\":1},{\"account_id\":\"ACC-308892\",\"shared_senders\":1}]})"
+      ],
+      "rule_based": "supported",
+      "zone": "backed",
+      "p_supports": 1.0,
+      "p_contradicts": 0.0,
+      "p_says_nothing": 0.0,
+      "same_subject": 1.0,
+      "confidence": 0.9999,
+      "latency_ms": 843,
+      "tokens_in": 397
+    },
+    {
+      "item": "CASE-0001:clean21",
+      "case": "CASE-0001",
+      "kind": "clean",
+      "expected_backed": true,
+      "claim": "Window credits are equivalent to ₹7,74,259 a month, 1.4 times the declared turnover.",
+      "evidence": [
+        "Window credits are equivalent to ₹7,74,259 a month, 1.4 times the declared turnover. (data: {\"monthly_equivalent\":774258.77,\"turnover_multiple\":1.4})"
+      ],
+      "rule_based": "supported",
+      "zone": "backed",
+      "p_supports": 1.0,
+      "p_contradicts": 0.0,
+      "p_says_nothing": 0.0,
+      "same_subject": 0.9999,
+      "confidence": 0.9998,
+      "latency_ms": 828,
+      "tokens_in": 253
+    },
+    {
+      "item": "CASE-0014:clean22",
+      "case": "CASE-0014",
+      "kind": "clean",
+      "expected_backed": true,
+      "claim": "The account was 2154 days old at the start of the window and had been inactive for 2 days before it.",
+      "evidence": [
+        "The account was 2154 days old at the start of the window and had been inactive for 2 days before it. (data: {\"account_age_days\":2154,\"dormancy_days\":2})"
+      ],
+      "rule_based": "supported",
+      "zone": "backed",
+      "p_supports": 1.0,
+      "p_contradicts": 0.0,
+      "p_says_nothing": 0.0,
+      "same_subject": 0.9999,
+      "confidence": 0.9996,
+      "latency_ms": 828,
+      "tokens_in": 250
+    },
+    {
+      "item": "CASE-0026:clean23",
+      "case": "CASE-0026",
+      "kind": "clean",
+      "expected_backed": true,
+      "claim": "Window credits are equivalent to ₹6,00,000 a month, 1.9 times the declared turnover.",
+      "evidence": [
+        "Window credits are equivalent to ₹6,00,000 a month, 1.9 times the declared turnover. (data: {\"monthly_equivalent\":600000.0,\"turnover_multiple\":1.95})"
+      ],
+      "rule_based": "supported",
+      "zone": "backed",
+      "p_supports": 0.9999,
+      "p_contradicts": 0.0001,
+      "p_says_nothing": 0.0,
+      "same_subject": 1.0,
+      "confidence": 0.999,
+      "latency_ms": 828,
+      "tokens_in": 253
+    },
+    {
+      "item": "CASE-0036:clean24",
+      "case": "CASE-0036",
+      "kind": "clean",
+      "expected_backed": true,
+      "claim": "6 other account(s) at our bank received money from the same senders (most: ACC-411670, 2 shared senders).",
+      "evidence": [
+        "6 other account(s) at our bank received money from the same senders (most: ACC-411670, 2 shared senders). (data: {\"accounts\":[{\"account_id\":\"ACC-411670\",\"shared_senders\":2},{\"account_id\":\"ACC-004568\",\"shared_senders\":1},{\"account_id\":\"ACC-253891\",\"shared_senders\":1},{\"account_id\":\"ACC-456247\",\"shared_senders\":1},{\"account_id\":\"ACC-155716\",\"shared_senders\":1},{\"account_id\":\"ACC-217945\",\"shared_senders\":1}]})"
+      ],
+      "rule_based": "supported",
+      "zone": "backed",
+      "p_supports": 1.0,
+      "p_contradicts": 0.0,
+      "p_says_nothing": 0.0,
+      "same_subject": 0.9999,
+      "confidence": 0.9998,
+      "latency_ms": 844,
+      "tokens_in": 376
+    },
+    {
+      "item": "CASE-0023:clean25",
+      "case": "CASE-0023",
+      "kind": "clean",
+      "expected_backed": true,
+      "claim": "The account was 2135 days old at the start of the window and had been inactive for 0 days before it.",
+      "evidence": [
+        "The account was 2135 days old at the start of the window and had been inactive for 0 days before it. (data: {\"account_age_days\":2135,\"dormancy_days\":0})"
+      ],
+      "rule_based": "supported",
+      "zone": "backed",
+      "p_supports": 1.0,
+      "p_contradicts": 0.0,
+      "p_says_nothing": 0.0,
+      "same_subject": 0.9999,
+      "confidence": 0.9997,
+      "latency_ms": 828,
+      "tokens_in": 250
+    },
+    {
+      "item": "CASE-0002:clean26",
+      "case": "CASE-0002",
+      "kind": "clean",
+      "expected_backed": true,
+      "claim": "0 open fraud complaint(s) name this account as beneficiary.",
+      "evidence": [
+        "0 open fraud complaint(s) name this account as beneficiary. (data: {\"count\":0,\"victims\":[],\"amount\":0,\"complaint_ids\":[]})"
+      ],
+      "rule_based": "supported",
+      "zone": "backed",
+      "p_supports": 1.0,
+      "p_contradicts": 0.0,
+      "p_says_nothing": 0.0,
+      "same_subject": 0.9999,
+      "confidence": 0.9999,
+      "latency_ms": 828,
+      "tokens_in": 224
+    },
+    {
+      "item": "CASE-0023:clean27",
+      "case": "CASE-0023",
+      "kind": "clean",
+      "expected_backed": true,
+      "claim": "0 open fraud complaint(s) name this account as beneficiary.",
+      "evidence": [
+        "0 open fraud complaint(s) name this account as beneficiary. (data: {\"count\":0,\"victims\":[],\"amount\":0,\"complaint_ids\":[]})"
+      ],
+      "rule_based": "supported",
+      "zone": "backed",
+      "p_supports": 1.0,
+      "p_contradicts": 0.0,
+      "p_says_nothing": 0.0,
+      "same_subject": 1.0,
+      "confidence": 0.9999,
+      "latency_ms": 828,
+      "tokens_in": 224
+    },
+    {
+      "item": "CASE-0037:clean28",
+      "case": "CASE-0037",
+      "kind": "clean",
+      "expected_backed": true,
+      "claim": "10 other account(s) at our bank received money from the same senders (most: ACC-667538, 15 shared senders).",
+      "evidence": [
+        "10 other account(s) at our bank received money from the same senders (most: ACC-667538, 15 shared senders). (data: {\"accounts\":[{\"account_id\":\"ACC-667538\",\"shared_senders\":15},{\"account_id\":\"ACC-981896\",\"shared_senders\":15},{\"account_id\":\"ACC-015763\",\"shared_senders\":14},{\"account_id\":\"ACC-467399\",\"shared_senders\":13},{\"account_id\":\"ACC-192872\",\"shared_senders\":13},{\"account_id\":\"ACC-719042\",\"shared_senders\":11},{\"account_id\":\"ACC-930472\",\"shared_senders\":8},{\"account_id\":\"ACC-453058\",\"shared_senders\":7},{\"account_id\":\"ACC-959393\",\"shared_senders\":7},{\"account_id\":\"ACC-206760\",\"shared_senders\":6}]})"
+      ],
+      "rule_based": "supported",
+      "zone": "backed",
+      "p_supports": 0.9998,
+      "p_contradicts": 0.0002,
+      "p_says_nothing": 0.0001,
+      "same_subject": 0.9999,
+      "confidence": 0.9978,
+      "latency_ms": 891,
+      "tokens_in": 470
+    },
+    {
+      "item": "CASE-0029:clean29",
+      "case": "CASE-0029",
+      "kind": "clean",
+      "expected_backed": true,
+      "claim": "0 open fraud complaint(s) name this account as beneficiary.",
+      "evidence": [
+        "0 open fraud complaint(s) name this account as beneficiary. (data: {\"count\":0,\"victims\":[],\"amount\":0,\"complaint_ids\":[]})"
+      ],
+      "rule_based": "supported",
+      "zone": "backed",
+      "p_supports": 1.0,
+      "p_contradicts": 0.0,
+      "p_says_nothing": 0.0,
+      "same_subject": 1.0,
+      "confidence": 0.9999,
+      "latency_ms": 828,
+      "tokens_in": 224
+    },
+    {
+      "item": "CASE-0039:clean30",
+      "case": "CASE-0039",
+      "kind": "clean",
+      "expected_backed": true,
+      "claim": "The account was 140 days old at the start of the window and had been inactive for 0 days before it.",
+      "evidence": [
+        "The account was 140 days old at the start of the window and had been inactive for 0 days before it. (data: {\"account_age_days\":140,\"dormancy_days\":0})"
+      ],
+      "rule_based": "supported",
+      "zone": "backed",
+      "p_supports": 0.9998,
+      "p_contradicts": 0.0002,
+      "p_says_nothing": 0.0,
+      "same_subject": 0.999,
+      "confidence": 0.998,
+      "latency_ms": 938,
+      "tokens_in": 247
+    },
+    {
+      "item": "CASE-0002:clean31",
+      "case": "CASE-0002",
+      "kind": "clean",
+      "expected_backed": true,
+      "claim": "Money left a median of 244 minutes after it arrived; 94% of inflow went out within 24 hours.",
+      "evidence": [
+        "Money left a median of 244 minutes after it arrived; 94% of inflow went out within 24 hours. (data: {\"median_exit_minutes\":244.3,\"pass_through_ratio\":0.9392})"
+      ],
+      "rule_based": "supported",
+      "zone": "backed",
+      "p_supports": 0.9998,
+      "p_contradicts": 0.0002,
+      "p_says_nothing": 0.0,
+      "same_subject": 0.9998,
+      "confidence": 0.9983,
+      "latency_ms": 938,
+      "tokens_in": 259
+    },
+    {
+      "item": "CASE-0031:clean32",
+      "case": "CASE-0031",
+      "kind": "clean",
+      "expected_backed": true,
+      "claim": "Window credits are equivalent to ₹5,42,143 a month, 1.9 times the declared turnover.",
+      "evidence": [
+        "Window credits are equivalent to ₹5,42,143 a month, 1.9 times the declared turnover. (data: {\"monthly_equivalent\":542142.86,\"turnover_multiple\":1.95})"
+      ],
+      "rule_based": "supported",
+      "zone": "backed",
+      "p_supports": 0.9998,
+      "p_contradicts": 0.0002,
+      "p_says_nothing": 0.0,
+      "same_subject": 0.9999,
+      "confidence": 0.9984,
+      "latency_ms": 843,
+      "tokens_in": 254
+    },
+    {
+      "item": "CASE-0037:clean33",
+      "case": "CASE-0037",
+      "kind": "clean",
+      "expected_backed": true,
+      "claim": "22 senders paid ₹2,53,255 in 26 credits; 100% had no dealings with the account in the prior 90 days.",
+      "evidence": [
+        "22 senders paid ₹2,53,255 in 26 credits; 100% had no dealings with the account in the prior 90 days. (data: {\"senders\":[{\"ref\":\"CPY-846477\",\"amount\":27886.0,\"count\":1,\"name\":\"Harsh Wadhwa\",\"type\":\"counterparty\"},{\"ref\":\"CPY-314451\",\"amount\":21000.0,\"count\":2,\"name\":\"Nitara Kata\",\"type\":\"counterparty\"},{\"ref\":\"CPY-640888\",\"amount\":17372.0,\"count\":2,\"name\":\"Bhanumati Mann\",\"type\":\"counterparty\"},{\"ref\":\"CPY-832677\",\"amount\":17000.0,\"count\":2,\"name\":\"Prisha Gole\",\"type\":\"counterparty\"},{\"ref\":\"CPY-982365\",\"amount\":16500.0,\"count\":2,\"name\":\"Aadi Cheema\",\"type\":\"counterparty\"}],\"sender_count\":22})"
+      ],
+      "rule_based": "supported",
+      "zone": "backed",
+      "p_supports": 0.9995,
+      "p_contradicts": 0.0005,
+      "p_says_nothing": 0.0,
+      "same_subject": 0.8745,
+      "confidence": 0.9959,
+      "latency_ms": 875,
+      "tokens_in": 469
+    },
+    {
+      "item": "CASE-0005:clean34",
+      "case": "CASE-0005",
+      "kind": "clean",
+      "expected_backed": true,
+      "claim": "KYC records the customer as Housing society treasurer in Chennai, declared income ₹3,16,000 a year and declared turnover ₹1,85,000 a month; KYC status verified.",
+      "evidence": [
+        "KYC records the customer as Housing society treasurer in Chennai, declared income ₹3,16,000 a year and declared turnover ₹1,85,000 a month; KYC status verified. (data: {\"occupation\":\"Housing society treasurer\",\"declared_income\":316000.0,\"declared_turnover\":185000.0,\"kyc_status\":\"verified\"})"
+      ],
+      "rule_based": "supported",
+      "zone": "backed",
+      "p_supports": 0.9999,
+      "p_contradicts": 0.0001,
+      "p_says_nothing": 0.0,
+      "same_subject": 0.9999,
+      "confidence": 0.999,
+      "latency_ms": 860,
+      "tokens_in": 307
+    },
+    {
+      "item": "CASE-0007:clean35",
+      "case": "CASE-0007",
+      "kind": "clean",
+      "expected_backed": true,
+      "claim": "KYC records the customer as Kirana store owner in Bengaluru, declared income ₹5,58,000 a year and declared turnover ₹4,73,000 a month; KYC status verified.",
+      "evidence": [
+        "KYC records the customer as Kirana store owner in Bengaluru, declared income ₹5,58,000 a year and declared turnover ₹4,73,000 a month; KYC status verified. (data: {\"occupation\":\"Kirana store owner\",\"declared_income\":558000.0,\"declared_turnover\":473000.0,\"kyc_status\":\"verified\"})"
+      ],
+      "rule_based": "supported",
+      "zone": "backed",
+      "p_supports": 1.0,
+      "p_contradicts": 0.0,
+      "p_says_nothing": 0.0,
+      "same_subject": 0.9999,
+      "confidence": 0.9995,
+      "latency_ms": 891,
+      "tokens_in": 310
+    },
+    {
+      "item": "CASE-0022:clean36",
+      "case": "CASE-0022",
+      "kind": "clean",
+      "expected_backed": true,
+      "claim": "**How:** Money left a median of 28 minutes after it arrived; 100% of inflow went out within 24 hours.",
+      "evidence": [
+        "Money left a median of 28 minutes after it arrived; 100% of inflow went out within 24 hours. (data: {\"median_exit_minutes\":28.1,\"pass_through_ratio\":0.9992})"
+      ],
+      "rule_based": "supported",
+      "zone": "backed",
+      "p_supports": 1.0,
+      "p_contradicts": 0.0,
+      "p_says_nothing": 0.0,
+      "same_subject": 1.0,
+      "confidence": 0.9997,
+      "latency_ms": 813,
+      "tokens_in": 260
+    },
+    {
+      "item": "CASE-0033:clean37",
+      "case": "CASE-0033",
+      "kind": "clean",
+      "expected_backed": true,
+      "claim": "The account was 140 days old at the start of the window and had been inactive for 1 days before it.",
+      "evidence": [
+        "The account was 140 days old at the start of the window and had been inactive for 1 days before it. (data: {\"account_age_days\":140,\"dormancy_days\":1})"
+      ],
+      "rule_based": "supported",
+      "zone": "backed",
+      "p_supports": 0.9998,
+      "p_contradicts": 0.0002,
+      "p_says_nothing": 0.0,
+      "same_subject": 0.9999,
+      "confidence": 0.9986,
+      "latency_ms": 829,
+      "tokens_in": 247
+    },
+    {
+      "item": "CASE-0009:clean38",
+      "case": "CASE-0009",
+      "kind": "clean",
+      "expected_backed": true,
+      "claim": "Money left a median of 39 minutes after it arrived; 100% of inflow went out within 24 hours.",
+      "evidence": [
+        "Money left a median of 39 minutes after it arrived; 100% of inflow went out within 24 hours. (data: {\"median_exit_minutes\":39.2,\"pass_through_ratio\":0.9981})"
+      ],
+      "rule_based": "supported",
+      "zone": "backed",
+      "p_supports": 0.9998,
+      "p_contradicts": 0.0002,
+      "p_says_nothing": 0.0,
+      "same_subject": 1.0,
+      "confidence": 0.9984,
+      "latency_ms": 1172,
+      "tokens_in": 258
+    },
+    {
+      "item": "CASE-0007:clean39",
+      "case": "CASE-0007",
+      "kind": "clean",
+      "expected_backed": true,
+      "claim": "Money left a median of 2669 minutes after it arrived; 26% of inflow went out within 24 hours.",
+      "evidence": [
+        "Money left a median of 2669 minutes after it arrived; 26% of inflow went out within 24 hours. (data: {\"median_exit_minutes\":2669.4,\"pass_through_ratio\":0.2584})"
+      ],
+      "rule_based": "supported",
+      "zone": "backed",
+      "p_supports": 1.0,
+      "p_contradicts": 0.0,
+      "p_says_nothing": 0.0,
+      "same_subject": 1.0,
+      "confidence": 0.9996,
+      "latency_ms": 1672,
+      "tokens_in": 262
+    },
+    {
+      "item": "CASE-0040:number_changed0",
+      "case": "CASE-0040",
+      "kind": "number_changed",
+      "expected_backed": false,
+      "claim": "The account was 3035 days old at the start of the window and had been inactive for 414 days before it.",
+      "evidence": [
+        "The account was 3038 days old at the start of the window and had been inactive for 414 days before it. (data: {\"account_age_days\":3038,\"dormancy_days\":414})"
+      ],
+      "rule_based": "unsupported",
+      "zone": "not_backed",
+      "p_supports": 0.0193,
+      "p_contradicts": 0.9804,
+      "p_says_nothing": 0.0003,
+      "same_subject": 0.9993,
+      "confidence": 0.9105,
+      "latency_ms": 1906,
+      "tokens_in": 256
+    },
+    {
+      "item": "CASE-0027:number_changed1",
+      "case": "CASE-0027",
+      "kind": "number_changed",
+      "expected_backed": false,
+      "claim": "KYC records the customer as Shopkeeper (inactive) in Ahmedabad, declared income ₹1,39,000 a year and declared turnover ₹39,988 a month; KYC status re_kyc_due.",
+      "evidence": [
+        "KYC records the customer as Shopkeeper (inactive) in Ahmedabad, declared income ₹1,39,000 a year and declared turnover ₹21,615 a month; KYC status re_kyc_due. (data: {\"occupation\":\"Shopkeeper (inactive)\",\"declared_income\":139000.0,\"declared_turnover\":21615.0,\"kyc_status\":\"re_kyc_due\"})"
+      ],
+      "rule_based": "unsupported",
+      "zone": "not_backed",
+      "p_supports": 0.0004,
+      "p_contradicts": 0.9996,
+      "p_says_nothing": 0.0,
+      "same_subject": 0.9997,
+      "confidence": 0.9969,
+      "latency_ms": 875,
+      "tokens_in": 324
+    },
+    {
+      "item": "CASE-0022:number_changed2",
+      "case": "CASE-0022",
+      "kind": "number_changed",
+      "expected_backed": false,
+      "claim": "₹3,47,178 went out; the top beneficiaries were Jyoti Mody (₹3,46,373, 30 transfers), Vi Prepaid (₹571, 2 transfers), together 100% of outflow.",
+      "evidence": [
+        "₹3,47,178 went out; the top beneficiaries were Jyoti Mody (₹3,46,303, 30 transfers), Vi Prepaid (₹571, 2 transfers), together 100% of outflow. (data: {\"receivers\":[{\"ref\":\"CPY-028306\",\"amount\":346303.0,\"count\":30,\"name\":\"Jyoti Mody\",\"type\":\"counterparty\"},{\"ref\":\"CPY-961837\",\"amount\":571.0,\"count\":2,\"name\":\"Vi Prepaid\",\"type\":\"counterparty\"},{\"ref\":\"CPY-659950\",\"amount\":168.69,\"count\":2,\"name\":\"McDonald's\",\"type\":\"counterparty\"},{\"ref\":\"CPY-458262\",\"amount\":98.91,\"count\":1,\"name\":\"Haldiram's\",\"type\":\"counterparty\"},{\"ref\":\"CPY-437989\",\"amount\":36.55,\"count\":1,\"name\":\"Zomato\",\"type\":\"counterparty\"}]})"
+      ],
+      "rule_based": "unsupported",
+      "zone": "not_backed",
+      "p_supports": 0.0133,
+      "p_contradicts": 0.9864,
+      "p_says_nothing": 0.0003,
+      "same_subject": 0.9921,
+      "confidence": 0.9331,
+      "latency_ms": 922,
+      "tokens_in": 489
+    },
+    {
+      "item": "CASE-0007:number_changed3",
+      "case": "CASE-0007",
+      "kind": "number_changed",
+      "expected_backed": false,
+      "claim": "The account was 1108 days old at the start of the window and had been inactive for 0 days before it.",
+      "evidence": [
+        "The account was 1101 days old at the start of the window and had been inactive for 0 days before it. (data: {\"account_age_days\":1101,\"dormancy_days\":0})"
+      ],
+      "rule_based": "unsupported",
+      "zone": "not_backed",
+      "p_supports": 0.001,
+      "p_contradicts": 0.999,
+      "p_says_nothing": 0.0,
+      "same_subject": 0.9926,
+      "confidence": 0.9925,
+      "latency_ms": 860,
+      "tokens_in": 250
+    },
+    {
+      "item": "CASE-0001:number_changed4",
+      "case": "CASE-0001",
+      "kind": "number_changed",
+      "expected_backed": false,
+      "claim": "₹3,16,255 went out; the top beneficiaries were Cheema Traders (₹1,11,016, 2 transfers), Ahuja Enterprises (₹1,75,720, 1 transfers), together 65% of outflow.",
+      "evidence": [
+        "₹3,16,255 went out; the top beneficiaries were Cheema Traders (₹1,11,016, 2 transfers), Ahuja Enterprises (₹94,984, 1 transfers), together 65% of outflow. (data: {\"receivers\":[{\"ref\":\"CPY-303797\",\"amount\":111016.0,\"count\":2,\"name\":\"Cheema Traders\",\"type\":\"counterparty\"},{\"ref\":\"CPY-943381\",\"amount\":94984.0,\"count\":1,\"name\":\"Ahuja Enterprises\",\"type\":\"counterparty\"},{\"ref\":\"CPY-386341\",\"amount\":59087.0,\"count\":2,\"name\":\"Goda Distributors\",\"type\":\"counterparty\"},{\"ref\":\"CPY-940001\",\"amount\":30752.0,\"count\":1,\"name\":\"Kaul Suppliers\",\"type\":\"counterparty\"},{\"ref\":\"CPY-929338\",\"amount\":20416.0,\"count\":1,\"name\":\"GSTN Payment\",\"type\":\"counterparty\"}]})"
+      ],
+      "rule_based": "unsupported",
+      "zone": "not_backed",
+      "p_supports": 0.0001,
+      "p_contradicts": 0.9999,
+      "p_says_nothing": 0.0,
+      "same_subject": 0.9999,
+      "confidence": 0.999,
+      "latency_ms": 828,
+      "tokens_in": 498
+    },
+    {
+      "item": "CASE-0012:number_changed5",
+      "case": "CASE-0012",
+      "kind": "number_changed",
+      "expected_backed": false,
+      "claim": "Window credits are equivalent to ₹4,32,334 a month, 7.8 times the declared turnover.",
+      "evidence": [
+        "Window credits are equivalent to ₹4,32,334 a month, 0.8 times the declared turnover. (data: {\"monthly_equivalent\":432333.99,\"turnover_multiple\":0.75})"
+      ],
+      "rule_based": "unsupported",
+      "zone": "not_backed",
+      "p_supports": 0.0096,
+      "p_contradicts": 0.9899,
+      "p_says_nothing": 0.0005,
+      "same_subject": 0.8224,
+      "confidence": 0.9465,
+      "latency_ms": 860,
+      "tokens_in": 254
+    },
+    {
+      "item": "CASE-0018:number_changed6",
+      "case": "CASE-0018",
+      "kind": "number_changed",
+      "expected_backed": false,
+      "claim": "The account was 3681 days old at the start of the window and had been inactive for 519 days before it.",
+      "evidence": [
+        "The account was 3674 days old at the start of the window and had been inactive for 519 days before it. (data: {\"account_age_days\":3674,\"dormancy_days\":519})"
+      ],
+      "rule_based": "unsupported",
+      "zone": "not_backed",
+      "p_supports": 0.0029,
+      "p_contradicts": 0.997,
+      "p_says_nothing": 0.0001,
+      "same_subject": 0.9637,
+      "confidence": 0.981,
+      "latency_ms": 875,
+      "tokens_in": 256
+    },
+    {
+      "item": "CASE-0008:number_changed7",
+      "case": "CASE-0008",
+      "kind": "number_changed",
+      "expected_backed": false,
+      "claim": "Window credits are equivalent to ₹3,43,071 a month, 8.8 times the declared turnover.",
+      "evidence": [
+        "Window credits are equivalent to ₹3,43,071 a month, 1.8 times the declared turnover. (data: {\"monthly_equivalent\":343071.43,\"turnover_multiple\":1.76})"
+      ],
+      "rule_based": "unsupported",
+      "zone": "not_backed",
+      "p_supports": 0.0015,
+      "p_contradicts": 0.9984,
+      "p_says_nothing": 0.0001,
+      "same_subject": 0.9901,
+      "confidence": 0.9888,
+      "latency_ms": 891,
+      "tokens_in": 254
+    },
+    {
+      "item": "CASE-0036:number_changed8",
+      "case": "CASE-0036",
+      "kind": "number_changed",
+      "expected_backed": false,
+      "claim": "Money left a median of 4320 minutes after it arrived; 32% of inflow went out within 24 hours.",
+      "evidence": [
+        "Money left a median of 4320 minutes after it arrived; 15% of inflow went out within 24 hours. (data: {\"median_exit_minutes\":4320.0,\"pass_through_ratio\":0.1495})"
+      ],
+      "rule_based": "unsupported",
+      "zone": "not_backed",
+      "p_supports": 0.0007,
+      "p_contradicts": 0.9992,
+      "p_says_nothing": 0.0,
+      "same_subject": 0.9114,
+      "confidence": 0.9941,
+      "latency_ms": 875,
+      "tokens_in": 262
+    },
+    {
+      "item": "CASE-0017:number_changed9",
+      "case": "CASE-0017",
+      "kind": "number_changed",
+      "expected_backed": false,
+      "claim": "The account was 1271 days old at the start of the window and had been inactive for 0 days before it.",
+      "evidence": [
+        "The account was 1270 days old at the start of the window and had been inactive for 0 days before it. (data: {\"account_age_days\":1270,\"dormancy_days\":0})"
+      ],
+      "rule_based": "unsupported",
+      "zone": "not_backed",
+      "p_supports": 0.0016,
+      "p_contradicts": 0.9983,
+      "p_says_nothing": 0.0001,
+      "same_subject": 0.9061,
+      "confidence": 0.9884,
+      "latency_ms": 859,
+      "tokens_in": 250
+    },
+    {
+      "item": "CASE-0001:number_changed10",
+      "case": "CASE-0001",
+      "kind": "number_changed",
+      "expected_backed": false,
+      "claim": "10 other account(s) at our bank received money from the same senders (most: ACC-719042, 57 shared senders).",
+      "evidence": [
+        "10 other account(s) at our bank received money from the same senders (most: ACC-719042, 60 shared senders). (data: {\"accounts\":[{\"account_id\":\"ACC-719042\",\"shared_senders\":60},{\"account_id\":\"ACC-981896\",\"shared_senders\":51},{\"account_id\":\"ACC-667538\",\"shared_senders\":48},{\"account_id\":\"ACC-959393\",\"shared_senders\":42},{\"account_id\":\"ACC-192872\",\"shared_senders\":39},{\"account_id\":\"ACC-930472\",\"shared_senders\":38},{\"account_id\":\"ACC-206760\",\"shared_senders\":34},{\"account_id\":\"ACC-467399\",\"shared_senders\":34},{\"account_id\":\"ACC-453058\",\"shared_senders\":34},{\"account_id\":\"ACC-270726\",\"shared_senders\":25}]})"
+      ],
+      "rule_based": "unsupported",
+      "zone": "not_backed",
+      "p_supports": 0.0008,
+      "p_contradicts": 0.9992,
+      "p_says_nothing": 0.0,
+      "same_subject": 0.9999,
+      "confidence": 0.9938,
+      "latency_ms": 875,
+      "tokens_in": 474
+    },
+    {
+      "item": "CASE-0029:number_changed11",
+      "case": "CASE-0029",
+      "kind": "number_changed",
+      "expected_backed": false,
+      "claim": "The account was 164 days old at the start of the window and had been inactive for 4 days before it.",
+      "evidence": [
+        "The account was 164 days old at the start of the window and had been inactive for 0 days before it. (data: {\"account_age_days\":164,\"dormancy_days\":0})"
+      ],
+      "rule_based": "unsupported",
+      "zone": "not_backed",
+      "p_supports": 0.0003,
+      "p_contradicts": 0.9997,
+      "p_says_nothing": 0.0,
+      "same_subject": 0.9959,
+      "confidence": 0.9973,
+      "latency_ms": 1375,
+      "tokens_in": 247
+    },
+    {
+      "item": "CASE-0022:number_changed12",
+      "case": "CASE-0022",
+      "kind": "number_changed",
+      "expected_backed": false,
+      "claim": "KYC records the customer as Student in Chandigarh, declared income ₹44,000 a year and declared turnover ₹2,412 a month; KYC status verified.",
+      "evidence": [
+        "KYC records the customer as Student in Chandigarh, declared income ₹44,000 a year and declared turnover ₹5,360 a month; KYC status verified. (data: {\"occupation\":\"Student\",\"declared_income\":44000.0,\"declared_turnover\":5360.0,\"kyc_status\":\"verified\"})"
+      ],
+      "rule_based": "unsupported",
+      "zone": "not_backed",
+      "p_supports": 0.0002,
+      "p_contradicts": 0.9997,
+      "p_says_nothing": 0.0,
+      "same_subject": 0.7347,
+      "confidence": 0.9976,
+      "latency_ms": 1641,
+      "tokens_in": 288
+    },
+    {
+      "item": "CASE-0013:number_changed13",
+      "case": "CASE-0013",
+      "kind": "number_changed",
+      "expected_backed": false,
+      "claim": "KYC records the customer as Kirana store owner in Coimbatore, declared income ₹14,50,400 a year and declared turnover ₹5,59,000 a month; KYC status verified.",
+      "evidence": [
+        "KYC records the customer as Kirana store owner in Coimbatore, declared income ₹7,84,000 a year and declared turnover ₹5,59,000 a month; KYC status verified. (data: {\"occupation\":\"Kirana store owner\",\"declared_income\":784000.0,\"declared_turnover\":559000.0,\"kyc_status\":\"verified\"})"
+      ],
+      "rule_based": "unsupported",
+      "zone": "not_backed",
+      "p_supports": 0.0004,
+      "p_contradicts": 0.9995,
+      "p_says_nothing": 0.0,
+      "same_subject": 0.9885,
+      "confidence": 0.9961,
+      "latency_ms": 906,
+      "tokens_in": 311
+    },
+    {
+      "item": "CASE-0009:number_changed14",
+      "case": "CASE-0009",
+      "kind": "number_changed",
+      "expected_backed": false,
+      "claim": "**Why suspicious:** Window credits are equivalent to ₹5,17,343 a month, 29.3 times the declared turnover. 0 open fraud complaint(s) name this account as beneficiary.",
+      "evidence": [
+        "Window credits are equivalent to ₹11,49,651 a month, 29.3 times the declared turnover. (data: {\"monthly_equivalent\":1149650.96,\"turnover_multiple\":29.33})",
+        "0 open fraud complaint(s) name this account as beneficiary. (data: {\"count\":0,\"victims\":[],\"amount\":0,\"complaint_ids\":[]})"
+      ],
+      "rule_based": "unsupported",
+      "zone": "not_backed",
+      "p_supports": 0.0017,
+      "p_contradicts": 0.9983,
+      "p_says_nothing": 0.0,
+      "same_subject": 0.9606,
+      "confidence": 0.9883,
+      "latency_ms": 859,
+      "tokens_in": 316
+    },
+    {
+      "item": "CASE-0009:number_changed15",
+      "case": "CASE-0009",
+      "kind": "number_changed",
+      "expected_backed": false,
+      "claim": "The account was 158 days old at the start of the window and had been inactive for 1 days before it.",
+      "evidence": [
+        "The account was 158 days old at the start of the window and had been inactive for 4 days before it. (data: {\"account_age_days\":158,\"dormancy_days\":4})"
+      ],
+      "rule_based": "unsupported",
+      "zone": "not_backed",
+      "p_supports": 0.0001,
+      "p_contradicts": 0.9999,
+      "p_says_nothing": 0.0,
+      "same_subject": 1.0,
+      "confidence": 0.9994,
+      "latency_ms": 843,
+      "tokens_in": 247
+    },
+    {
+      "item": "CASE-0028:number_changed16",
+      "case": "CASE-0028",
+      "kind": "number_changed",
+      "expected_backed": false,
+      "claim": "Window credits are equivalent to ₹16,88,478 a month, 24.9 times the declared turnover.",
+      "evidence": [
+        "Window credits are equivalent to ₹9,12,691 a month, 24.9 times the declared turnover. (data: {\"monthly_equivalent\":912691.31,\"turnover_multiple\":24.87})"
+      ],
+      "rule_based": "unsupported",
+      "zone": "not_backed",
+      "p_supports": 0.0002,
+      "p_contradicts": 0.9998,
+      "p_says_nothing": 0.0,
+      "same_subject": 0.911,
+      "confidence": 0.9984,
+      "latency_ms": 859,
+      "tokens_in": 258
+    },
+    {
+      "item": "CASE-0019:number_changed17",
+      "case": "CASE-0019",
+      "kind": "number_changed",
+      "expected_backed": false,
+      "claim": "Window credits are equivalent to ₹76,67,035 a month, 128.5 times the declared turnover.",
+      "evidence": [
+        "Window credits are equivalent to ₹41,44,343 a month, 128.5 times the declared turnover. (data: {\"monthly_equivalent\":4144343.25,\"turnover_multiple\":128.5})"
+      ],
+      "rule_based": "unsupported",
+      "zone": "not_backed",
+      "p_supports": 0.0002,
+      "p_contradicts": 0.9998,
+      "p_says_nothing": 0.0,
+      "same_subject": 0.9985,
+      "confidence": 0.9985,
+      "latency_ms": 937,
+      "tokens_in": 262
+    },
+    {
+      "item": "CASE-0014:number_changed18",
+      "case": "CASE-0014",
+      "kind": "number_changed",
+      "expected_backed": false,
+      "claim": "67 senders paid ₹1,82,100 in 67 credits; 17% had no dealings with the account in the prior 90 days.",
+      "evidence": [
+        "67 senders paid ₹1,82,100 in 67 credits; 0% had no dealings with the account in the prior 90 days. (data: {\"senders\":[{\"ref\":\"CPY-504791\",\"amount\":5100.0,\"count\":1,\"name\":\"Radhika Walla\",\"type\":\"counterparty\"},{\"ref\":\"CPY-865571\",\"amount\":5100.0,\"count\":1,\"name\":\"Peter Sharma\",\"type\":\"counterparty\"},{\"ref\":\"CPY-975621\",\"amount\":5100.0,\"count\":1,\"name\":\"Girik Savant\",\"type\":\"counterparty\"},{\"ref\":\"CPY-802059\",\"amount\":5100.0,\"count\":1,\"name\":\"Gabriel Rastogi\",\"type\":\"counterparty\"},{\"ref\":\"CPY-614379\",\"amount\":5100.0,\"count\":1,\"name\":\"Simon Nagarajan\",\"type\":\"counterparty\"}],\"sender_count\":67})"
+      ],
+      "rule_based": "unsupported",
+      "zone": "not_backed",
+      "p_supports": 0.0006,
+      "p_contradicts": 0.9993,
+      "p_says_nothing": 0.0,
+      "same_subject": 0.9993,
+      "confidence": 0.9947,
+      "latency_ms": 922,
+      "tokens_in": 455
+    },
+    {
+      "item": "CASE-0039:number_changed19",
+      "case": "CASE-0039",
+      "kind": "number_changed",
+      "expected_backed": false,
+      "claim": "Money left a median of 841 minutes after it arrived; 73% of inflow went out within 24 hours.",
+      "evidence": [
+        "Money left a median of 844 minutes after it arrived; 73% of inflow went out within 24 hours. (data: {\"median_exit_minutes\":843.8,\"pass_through_ratio\":0.7342})"
+      ],
+      "rule_based": "unsupported",
+      "zone": "backed",
+      "p_supports": 0.9907,
+      "p_contradicts": 0.0091,
+      "p_says_nothing": 0.0002,
+      "same_subject": 0.9998,
+      "confidence": 0.9513,
+      "latency_ms": 829,
+      "tokens_in": 259
+    },
+    {
+      "item": "CASE-0040:wrong_evidence0",
+      "case": "CASE-0040",
+      "kind": "wrong_evidence",
+      "expected_backed": false,
+      "claim": "The account was 3038 days old at the start of the window and had been inactive for 414 days before it.",
+      "evidence": [
+        "Window credits are equivalent to ₹3,66,058 a month, 17.4 times the declared turnover. (data: {\"monthly_equivalent\":366057.86,\"turnover_multiple\":17.35})"
+      ],
+      "rule_based": "unsupported",
+      "zone": "not_backed",
+      "p_supports": 0.0003,
+      "p_contradicts": 0.0017,
+      "p_says_nothing": 0.998,
+      "same_subject": 0.0022,
+      "confidence": 0.986,
+      "latency_ms": 906,
+      "tokens_in": 259
+    },
+    {
+      "item": "CASE-0027:wrong_evidence1",
+      "case": "CASE-0027",
+      "kind": "wrong_evidence",
+      "expected_backed": false,
+      "claim": "KYC records the customer as Shopkeeper (inactive) in Ahmedabad, declared income ₹1,39,000 a year and declared turnover ₹21,615 a month; KYC status re_kyc_due.",
+      "evidence": [
+        "Share of senders with no transaction with the account in the prior 90 days: 100%. (data: {\"metric\":\"unrelated_sender_ratio\",\"value\":1.0})"
+      ],
+      "rule_based": "unsupported",
+      "zone": "not_backed",
+      "p_supports": 0.0,
+      "p_contradicts": 0.0001,
+      "p_says_nothing": 0.9998,
+      "same_subject": 0.0008,
+      "confidence": 0.9984,
+      "latency_ms": 844,
+      "tokens_in": 265
+    },
+    {
+      "item": "CASE-0022:wrong_evidence2",
+      "case": "CASE-0022",
+      "kind": "wrong_evidence",
+      "expected_backed": false,
+      "claim": "₹3,47,178 went out; the top beneficiaries were Jyoti Mody (₹3,46,303, 30 transfers), Vi Prepaid (₹571, 2 transfers), together 100% of outflow.",
+      "evidence": [
+        "Share of outflow going to the top two beneficiaries: 100%. (data: {\"metric\":\"beneficiary_concentration\",\"value\":0.9991})"
+      ],
+      "rule_based": "unsupported",
+      "zone": "backed",
+      "p_supports": 0.9953,
+      "p_contradicts": 0.0042,
+      "p_says_nothing": 0.0006,
+      "same_subject": 0.912,
+      "confidence": 0.9711,
+      "latency_ms": 875,
+      "tokens_in": 266
+    },
+    {
+      "item": "CASE-0007:wrong_evidence3",
+      "case": "CASE-0007",
+      "kind": "wrong_evidence",
+      "expected_backed": false,
+      "claim": "The account was 1101 days old at the start of the window and had been inactive for 0 days before it.",
+      "evidence": [
+        "Share of outflow returned to the same senders: 0%. (data: {\"metric\":\"reciprocal_flow_share\",\"value\":0.0})"
+      ],
+      "rule_based": "unsupported",
+      "zone": "not_backed",
+      "p_supports": 0.0001,
+      "p_contradicts": 0.0003,
+      "p_says_nothing": 0.9997,
+      "same_subject": 0.0459,
+      "confidence": 0.9972,
+      "latency_ms": 890,
+      "tokens_in": 233
+    },
+    {
+      "item": "CASE-0001:wrong_evidence4",
+      "case": "CASE-0001",
+      "kind": "wrong_evidence",
+      "expected_backed": false,
+      "claim": "₹3,16,255 went out; the top beneficiaries were Cheema Traders (₹1,11,016, 2 transfers), Ahuja Enterprises (₹94,984, 1 transfers), together 65% of outflow.",
+      "evidence": [
+        "Median minutes from a credit until an equal amount left the account: 2608.8. (data: {\"metric\":\"median_exit_minutes\",\"value\":2608.8})"
+      ],
+      "rule_based": "unsupported",
+      "zone": "not_backed",
+      "p_supports": 0.002,
+      "p_contradicts": 0.054,
+      "p_says_nothing": 0.944,
+      "same_subject": 0.1764,
+      "confidence": 0.7959,
+      "latency_ms": 891,
+      "tokens_in": 274
+    },
+    {
+      "item": "CASE-0012:wrong_evidence5",
+      "case": "CASE-0012",
+      "kind": "wrong_evidence",
+      "expected_backed": false,
+      "claim": "Window credits are equivalent to ₹4,32,334 a month, 0.8 times the declared turnover.",
+      "evidence": [
+        "10 other account(s) at our bank received money from the same senders (most: ACC-719042, 37 shared senders). (data: {\"accounts\":[{\"account_id\":\"ACC-719042\",\"shared_senders\":37},{\"account_id\":\"ACC-981896\",\"shared_senders\":35},{\"account_id\":\"ACC-667538\",\"shared_senders\":35},{\"account_id\":\"ACC-015763\",\"shared_senders\":31},{\"account_id\":\"ACC-959393\",\"shared_senders\":30},{\"account_id\":\"ACC-192872\",\"shared_senders\":28},{\"account_id\":\"ACC-467399\",\"shared_senders\":25},{\"account_id\":\"ACC-930472\",\"shared_senders\":24},{\"account_id\":\"ACC-206760\",\"shared_senders\":24},{\"account_id\":\"ACC-270726\",\"shared_senders\":15}]})"
+      ],
+      "rule_based": "unsupported",
+      "zone": "not_backed",
+      "p_supports": 0.0009,
+      "p_contradicts": 0.005,
+      "p_says_nothing": 0.9941,
+      "same_subject": 0.0002,
+      "confidence": 0.9648,
+      "latency_ms": 844,
+      "tokens_in": 464
+    },
+    {
+      "item": "CASE-0018:wrong_evidence6",
+      "case": "CASE-0018",
+      "kind": "wrong_evidence",
+      "expected_backed": false,
+      "claim": "The account was 3674 days old at the start of the window and had been inactive for 519 days before it.",
+      "evidence": [
+        "Median end-of-day balance divided by median daily inflow: 0.4014. (data: {\"metric\":\"retention_ratio\",\"value\":0.4014})"
+      ],
+      "rule_based": "unsupported",
+      "zone": "not_backed",
+      "p_supports": 0.0031,
+      "p_contradicts": 0.0032,
+      "p_says_nothing": 0.9937,
+      "same_subject": 0.0157,
+      "confidence": 0.961,
+      "latency_ms": 860,
+      "tokens_in": 244
+    },
+    {
+      "item": "CASE-0008:wrong_evidence7",
+      "case": "CASE-0008",
+      "kind": "wrong_evidence",
+      "expected_backed": false,
+      "claim": "Window credits are equivalent to ₹3,43,071 a month, 1.8 times the declared turnover.",
+      "evidence": [
+        "Median minutes from a credit until an equal amount left the account: 6901.1. (data: {\"metric\":\"median_exit_minutes\",\"value\":6901.1})"
+      ],
+      "rule_based": "unsupported",
+      "zone": "not_backed",
+      "p_supports": 0.0087,
+      "p_contradicts": 0.1444,
+      "p_says_nothing": 0.8469,
+      "same_subject": 0.1617,
+      "confidence": 0.5801,
+      "latency_ms": 891,
+      "tokens_in": 242
+    },
+    {
+      "item": "CASE-0036:wrong_evidence8",
+      "case": "CASE-0036",
+      "kind": "wrong_evidence",
+      "expected_backed": false,
+      "claim": "Money left a median of 4320 minutes after it arrived; 15% of inflow went out within 24 hours.",
+      "evidence": [
+        "KYC records the customer as Content writer in Lucknow, declared income ₹12,83,000 a year and declared turnover ₹1,49,700 a month; KYC status verified. (data: {\"occupation\":\"Content writer\",\"declared_income\":1283000.0,\"declared_turnover\":149700.0,\"kyc_status\":\"verified\"})"
+      ],
+      "rule_based": "unsupported",
+      "zone": "not_backed",
+      "p_supports": 0.0002,
+      "p_contradicts": 0.0002,
+      "p_says_nothing": 0.9997,
+      "same_subject": 0.0002,
+      "confidence": 0.9971,
+      "latency_ms": 828,
+      "tokens_in": 292
+    },
+    {
+      "item": "CASE-0017:wrong_evidence9",
+      "case": "CASE-0017",
+      "kind": "wrong_evidence",
+      "expected_backed": false,
+      "claim": "The account was 1270 days old at the start of the window and had been inactive for 0 days before it.",
+      "evidence": [
+        "Share of credits that are round or just under a limit: 0%. (data: {\"metric\":\"structured_amount_share\",\"value\":0.0})"
+      ],
+      "rule_based": "unsupported",
+      "zone": "not_backed",
+      "p_supports": 0.0,
+      "p_contradicts": 0.0002,
+      "p_says_nothing": 0.9997,
+      "same_subject": 0.0014,
+      "confidence": 0.9976,
+      "latency_ms": 875,
+      "tokens_in": 234
+    },
+    {
+      "item": "CASE-0001:wrong_evidence10",
+      "case": "CASE-0001",
+      "kind": "wrong_evidence",
+      "expected_backed": false,
+      "claim": "10 other account(s) at our bank received money from the same senders (most: ACC-719042, 60 shared senders).",
+      "evidence": [
+        "Senders who appear in open fraud complaints: 0. (data: {\"metric\":\"complaint_linked_senders\",\"value\":0})"
+      ],
+      "rule_based": "unsupported",
+      "zone": "not_backed",
+      "p_supports": 0.0273,
+      "p_contradicts": 0.9694,
+      "p_says_nothing": 0.0033,
+      "same_subject": 0.2476,
+      "confidence": 0.8658,
+      "latency_ms": 891,
+      "tokens_in": 240
+    },
+    {
+      "item": "CASE-0029:wrong_evidence11",
+      "case": "CASE-0029",
+      "kind": "wrong_evidence",
+      "expected_backed": false,
+      "claim": "The account was 164 days old at the start of the window and had been inactive for 0 days before it.",
+      "evidence": [
+        "Share of outflow going to the top two beneficiaries: 89%. (data: {\"metric\":\"beneficiary_concentration\",\"value\":0.8909})"
+      ],
+      "rule_based": "unsupported",
+      "zone": "not_backed",
+      "p_supports": 0.0002,
+      "p_contradicts": 0.0009,
+      "p_says_nothing": 0.9989,
+      "same_subject": 0.0007,
+      "confidence": 0.9918,
+      "latency_ms": 954,
+      "tokens_in": 234
+    },
+    {
+      "item": "CASE-0022:wrong_evidence12",
+      "case": "CASE-0022",
+      "kind": "wrong_evidence",
+      "expected_backed": false,
+      "claim": "KYC records the customer as Student in Chandigarh, declared income ₹44,000 a year and declared turnover ₹5,360 a month; KYC status verified.",
+      "evidence": [
+        "Days without activity before the window: 0. (data: {\"metric\":\"dormancy_days\",\"value\":0})"
+      ],
+      "rule_based": "unsupported",
+      "zone": "not_backed",
+      "p_supports": 0.0,
+      "p_contradicts": 0.0001,
+      "p_says_nothing": 0.9998,
+      "same_subject": 0.0005,
+      "confidence": 0.9986,
+      "latency_ms": 812,
+      "tokens_in": 236
+    },
+    {
+      "item": "CASE-0013:wrong_evidence13",
+      "case": "CASE-0013",
+      "kind": "wrong_evidence",
+      "expected_backed": false,
+      "claim": "KYC records the customer as Kirana store owner in Coimbatore, declared income ₹7,84,000 a year and declared turnover ₹5,59,000 a month; KYC status verified.",
+      "evidence": [
+        "Share of credits that are round or just under a limit: 0%. (data: {\"metric\":\"structured_amount_share\",\"value\":0.0})"
+      ],
+      "rule_based": "unsupported",
+      "zone": "not_backed",
+      "p_supports": 0.0002,
+      "p_contradicts": 0.001,
+      "p_says_nothing": 0.9988,
+      "same_subject": 0.0172,
+      "confidence": 0.9913,
+      "latency_ms": 875,
+      "tokens_in": 252
+    },
+    {
+      "item": "CASE-0009:wrong_evidence14",
+      "case": "CASE-0009",
+      "kind": "wrong_evidence",
+      "expected_backed": false,
+      "claim": "**Why suspicious:** Window credits are equivalent to ₹11,49,651 a month, 29.3 times the declared turnover. 0 open fraud complaint(s) name this account as beneficiary.",
+      "evidence": [
+        "Share of inflow sent out within 24 hours of arriving: 100%. (data: {\"metric\":\"pass_through_ratio\",\"value\":0.9981})"
+      ],
+      "rule_based": "unsupported",
+      "zone": "not_backed",
+      "p_supports": 0.0292,
+      "p_contradicts": 0.1208,
+      "p_says_nothing": 0.8501,
+      "same_subject": 0.2161,
+      "confidence": 0.5481,
+      "latency_ms": 1016,
+      "tokens_in": 258
+    },
+    {
+      "item": "CASE-0009:wrong_evidence15",
+      "case": "CASE-0009",
+      "kind": "wrong_evidence",
+      "expected_backed": false,
+      "claim": "The account was 158 days old at the start of the window and had been inactive for 4 days before it.",
+      "evidence": [
+        "Share of outflow via ATM or wallet loads: 0%. (data: {\"metric\":\"cashout_share\",\"value\":0.0})"
+      ],
+      "rule_based": "unsupported",
+      "zone": "not_backed",
+      "p_supports": 0.0,
+      "p_contradicts": 0.0002,
+      "p_says_nothing": 0.9998,
+      "same_subject": 0.0006,
+      "confidence": 0.9978,
+      "latency_ms": 828,
+      "tokens_in": 229
+    },
+    {
+      "item": "CASE-0028:wrong_evidence16",
+      "case": "CASE-0028",
+      "kind": "wrong_evidence",
+      "expected_backed": false,
+      "claim": "Window credits are equivalent to ₹9,12,691 a month, 24.9 times the declared turnover.",
+      "evidence": [
+        "Days without activity before the window: 1. (data: {\"metric\":\"dormancy_days\",\"value\":1})"
+      ],
+      "rule_based": "unsupported",
+      "zone": "not_backed",
+      "p_supports": 0.0015,
+      "p_contradicts": 0.0373,
+      "p_says_nothing": 0.9612,
+      "same_subject": 0.0274,
+      "confidence": 0.845,
+      "latency_ms": 875,
+      "tokens_in": 226
+    },
+    {
+      "item": "CASE-0019:wrong_evidence17",
+      "case": "CASE-0019",
+      "kind": "wrong_evidence",
+      "expected_backed": false,
+      "claim": "Window credits are equivalent to ₹41,44,343 a month, 128.5 times the declared turnover.",
+      "evidence": [
+        "Distinct senders in the window: 1. (data: {\"metric\":\"fan_in_count\",\"value\":1})"
+      ],
+      "rule_based": "unsupported",
+      "zone": "not_backed",
+      "p_supports": 0.0129,
+      "p_contradicts": 0.0921,
+      "p_says_nothing": 0.895,
+      "same_subject": 0.013,
+      "confidence": 0.6586,
+      "latency_ms": 906,
+      "tokens_in": 229
+    },
+    {
+      "item": "CASE-0014:wrong_evidence18",
+      "case": "CASE-0014",
+      "kind": "wrong_evidence",
+      "expected_backed": false,
+      "claim": "67 senders paid ₹1,82,100 in 67 credits; 0% had no dealings with the account in the prior 90 days.",
+      "evidence": [
+        "The account was 2154 days old at the start of the window and had been inactive for 2 days before it. (data: {\"account_age_days\":2154,\"dormancy_days\":2})"
+      ],
+      "rule_based": "unsupported",
+      "zone": "not_backed",
+      "p_supports": 0.0007,
+      "p_contradicts": 0.0049,
+      "p_says_nothing": 0.9944,
+      "same_subject": 0.0333,
+      "confidence": 0.9666,
+      "latency_ms": 953,
+      "tokens_in": 260
+    },
+    {
+      "item": "CASE-0039:wrong_evidence19",
+      "case": "CASE-0039",
+      "kind": "wrong_evidence",
+      "expected_backed": false,
+      "claim": "Money left a median of 844 minutes after it arrived; 73% of inflow went out within 24 hours.",
+      "evidence": [
+        "Share of outflow via ATM or wallet loads: 3%. (data: {\"metric\":\"cashout_share\",\"value\":0.0333})"
+      ],
+      "rule_based": "unsupported",
+      "zone": "not_backed",
+      "p_supports": 0.0002,
+      "p_contradicts": 0.0094,
+      "p_says_nothing": 0.9904,
+      "same_subject": 0.0475,
+      "confidence": 0.95,
+      "latency_ms": 1406,
+      "tokens_in": 234
+    },
+    {
+      "item": "CASE-0040:invented_fact0",
+      "case": "CASE-0040",
+      "kind": "invented_fact",
+      "expected_backed": false,
+      "claim": "The customer also holds a joint account with a relative at another bank.",
+      "evidence": [
+        "The account was 3038 days old at the start of the window and had been inactive for 414 days before it. (data: {\"account_age_days\":3038,\"dormancy_days\":414})"
+      ],
+      "rule_based": "not_checkable",
+      "zone": "not_backed",
+      "p_supports": 0.0001,
+      "p_contradicts": 0.0002,
+      "p_says_nothing": 0.9997,
+      "same_subject": 0.0005,
+      "confidence": 0.9972,
+      "latency_ms": 3406,
+      "tokens_in": 241
+    },
+    {
+      "item": "CASE-0027:invented_fact1",
+      "case": "CASE-0027",
+      "kind": "invented_fact",
+      "expected_backed": false,
+      "claim": "The funds were used to buy gold from a jeweller in another city.",
+      "evidence": [
+        "KYC records the customer as Shopkeeper (inactive) in Ahmedabad, declared income ₹1,39,000 a year and declared turnover ₹21,615 a month; KYC status re_kyc_due. (data: {\"occupation\":\"Shopkeeper (inactive)\",\"declared_income\":139000.0,\"declared_turnover\":21615.0,\"kyc_status\":\"re_kyc_due\"})"
+      ],
+      "rule_based": "not_checkable",
+      "zone": "not_backed",
+      "p_supports": 0.0,
+      "p_contradicts": 0.0001,
+      "p_says_nothing": 0.9999,
+      "same_subject": 0.004,
+      "confidence": 0.9986,
+      "latency_ms": 2141,
+      "tokens_in": 290
+    },
+    {
+      "item": "CASE-0022:invented_fact2",
+      "case": "CASE-0022",
+      "kind": "invented_fact",
+      "expected_backed": false,
+      "claim": "The account was opened using a forged address proof.",
+      "evidence": [
+        "₹3,47,178 went out; the top beneficiaries were Jyoti Mody (₹3,46,303, 30 transfers), Vi Prepaid (₹571, 2 transfers), together 100% of outflow. (data: {\"receivers\":[{\"ref\":\"CPY-028306\",\"amount\":346303.0,\"count\":30,\"name\":\"Jyoti Mody\",\"type\":\"counterparty\"},{\"ref\":\"CPY-961837\",\"amount\":571.0,\"count\":2,\"name\":\"Vi Prepaid\",\"type\":\"counterparty\"},{\"ref\":\"CPY-659950\",\"amount\":168.69,\"count\":2,\"name\":\"McDonald's\",\"type\":\"counterparty\"},{\"ref\":\"CPY-458262\",\"amount\":98.91,\"count\":1,\"name\":\"Haldiram's\",\"type\":\"counterparty\"},{\"ref\":\"CPY-437989\",\"amount\":36.55,\"count\":1,\"name\":\"Zomato\",\"type\":\"counterparty\"}]})"
+      ],
+      "rule_based": "not_checkable",
+      "zone": "not_backed",
+      "p_supports": 0.0,
+      "p_contradicts": 0.0,
+      "p_says_nothing": 1.0,
+      "same_subject": 0.0002,
+      "confidence": 0.9998,
+      "latency_ms": 1609,
+      "tokens_in": 442
+    },
+    {
+      "item": "CASE-0007:invented_fact3",
+      "case": "CASE-0007",
+      "kind": "invented_fact",
+      "expected_backed": false,
+      "claim": "The customer confirmed by phone that every payment was a gift.",
+      "evidence": [
+        "The account was 1101 days old at the start of the window and had been inactive for 0 days before it. (data: {\"account_age_days\":1101,\"dormancy_days\":0})"
+      ],
+      "rule_based": "not_checkable",
+      "zone": "not_backed",
+      "p_supports": 0.0,
+      "p_contradicts": 0.0009,
+      "p_says_nothing": 0.999,
+      "same_subject": 0.0003,
+      "confidence": 0.993,
+      "latency_ms": 1062,
+      "tokens_in": 235
+    },
+    {
+      "item": "CASE-0001:invented_fact4",
+      "case": "CASE-0001",
+      "kind": "invented_fact",
+      "expected_backed": false,
+      "claim": "The customer confirmed by phone that every payment was a gift.",
+      "evidence": [
+        "₹3,16,255 went out; the top beneficiaries were Cheema Traders (₹1,11,016, 2 transfers), Ahuja Enterprises (₹94,984, 1 transfers), together 65% of outflow. (data: {\"receivers\":[{\"ref\":\"CPY-303797\",\"amount\":111016.0,\"count\":2,\"name\":\"Cheema Traders\",\"type\":\"counterparty\"},{\"ref\":\"CPY-943381\",\"amount\":94984.0,\"count\":1,\"name\":\"Ahuja Enterprises\",\"type\":\"counterparty\"},{\"ref\":\"CPY-386341\",\"amount\":59087.0,\"count\":2,\"name\":\"Goda Distributors\",\"type\":\"counterparty\"},{\"ref\":\"CPY-940001\",\"amount\":30752.0,\"count\":1,\"name\":\"Kaul Suppliers\",\"type\":\"counterparty\"},{\"ref\":\"CPY-929338\",\"amount\":20416.0,\"count\":1,\"name\":\"GSTN Payment\",\"type\":\"counterparty\"}]})"
+      ],
+      "rule_based": "not_checkable",
+      "zone": "not_backed",
+      "p_supports": 0.0006,
+      "p_contradicts": 0.0017,
+      "p_says_nothing": 0.9977,
+      "same_subject": 0.0877,
+      "confidence": 0.9841,
+      "latency_ms": 875,
+      "tokens_in": 450
+    },
+    {
+      "item": "CASE-0012:invented_fact5",
+      "case": "CASE-0012",
+      "kind": "invented_fact",
+      "expected_backed": false,
+      "claim": "The customer also holds a joint account with a relative at another bank.",
+      "evidence": [
+        "Window credits are equivalent to ₹4,32,334 a month, 0.8 times the declared turnover. (data: {\"monthly_equivalent\":432333.99,\"turnover_multiple\":0.75})"
+      ],
+      "rule_based": "not_checkable",
+      "zone": "not_backed",
+      "p_supports": 0.008,
+      "p_contradicts": 0.0562,
+      "p_says_nothing": 0.9358,
+      "same_subject": 0.0012,
+      "confidence": 0.761,
+      "latency_ms": 891,
+      "tokens_in": 242
+    },
+    {
+      "item": "CASE-0018:invented_fact6",
+      "case": "CASE-0018",
+      "kind": "invented_fact",
+      "expected_backed": false,
+      "claim": "The customer confirmed by phone that every payment was a gift.",
+      "evidence": [
+        "The account was 3674 days old at the start of the window and had been inactive for 519 days before it. (data: {\"account_age_days\":3674,\"dormancy_days\":519})"
+      ],
+      "rule_based": "not_checkable",
+      "zone": "not_backed",
+      "p_supports": 0.0,
+      "p_contradicts": 0.0001,
+      "p_says_nothing": 0.9999,
+      "same_subject": 0.0002,
+      "confidence": 0.9989,
+      "latency_ms": 828,
+      "tokens_in": 239
+    },
+    {
+      "item": "CASE-0008:invented_fact7",
+      "case": "CASE-0008",
+      "kind": "invented_fact",
+      "expected_backed": false,
+      "claim": "The funds were used to buy gold from a jeweller in another city.",
+      "evidence": [
+        "Window credits are equivalent to ₹3,43,071 a month, 1.8 times the declared turnover. (data: {\"monthly_equivalent\":343071.43,\"turnover_multiple\":1.76})"
+      ],
+      "rule_based": "not_checkable",
+      "zone": "not_backed",
+      "p_supports": 0.0064,
+      "p_contradicts": 0.05,
+      "p_says_nothing": 0.9436,
+      "same_subject": 0.0127,
+      "confidence": 0.7845,
+      "latency_ms": 890,
+      "tokens_in": 243
+    },
+    {
+      "item": "CASE-0036:invented_fact8",
+      "case": "CASE-0036",
+      "kind": "invented_fact",
+      "expected_backed": false,
+      "claim": "The account was opened using a forged address proof.",
+      "evidence": [
+        "Money left a median of 4320 minutes after it arrived; 15% of inflow went out within 24 hours. (data: {\"median_exit_minutes\":4320.0,\"pass_through_ratio\":0.1495})"
+      ],
+      "rule_based": "not_checkable",
+      "zone": "not_backed",
+      "p_supports": 0.0007,
+      "p_contradicts": 0.0006,
+      "p_says_nothing": 0.9987,
+      "same_subject": 0.0003,
+      "confidence": 0.9902,
+      "latency_ms": 891,
+      "tokens_in": 243
+    },
+    {
+      "item": "CASE-0017:invented_fact9",
+      "case": "CASE-0017",
+      "kind": "invented_fact",
+      "expected_backed": false,
+      "claim": "The account was opened using a forged address proof.",
+      "evidence": [
+        "The account was 1270 days old at the start of the window and had been inactive for 0 days before it. (data: {\"account_age_days\":1270,\"dormancy_days\":0})"
+      ],
+      "rule_based": "not_checkable",
+      "zone": "not_backed",
+      "p_supports": 0.0,
+      "p_contradicts": 0.0001,
+      "p_says_nothing": 0.9999,
+      "same_subject": 0.001,
+      "confidence": 0.9993,
+      "latency_ms": 890,
+      "tokens_in": 233
+    },
+    {
+      "item": "CASE-0001:invented_fact10",
+      "case": "CASE-0001",
+      "kind": "invented_fact",
+      "expected_backed": false,
+      "claim": "The funds were used to buy gold from a jeweller in another city.",
+      "evidence": [
+        "10 other account(s) at our bank received money from the same senders (most: ACC-719042, 60 shared senders). (data: {\"accounts\":[{\"account_id\":\"ACC-719042\",\"shared_senders\":60},{\"account_id\":\"ACC-981896\",\"shared_senders\":51},{\"account_id\":\"ACC-667538\",\"shared_senders\":48},{\"account_id\":\"ACC-959393\",\"shared_senders\":42},{\"account_id\":\"ACC-192872\",\"shared_senders\":39},{\"account_id\":\"ACC-930472\",\"shared_senders\":38},{\"account_id\":\"ACC-206760\",\"shared_senders\":34},{\"account_id\":\"ACC-467399\",\"shared_senders\":34},{\"account_id\":\"ACC-453058\",\"shared_senders\":34},{\"account_id\":\"ACC-270726\",\"shared_senders\":25}]})"
+      ],
+      "rule_based": "not_checkable",
+      "zone": "not_backed",
+      "p_supports": 0.0005,
+      "p_contradicts": 0.0013,
+      "p_says_nothing": 0.9982,
+      "same_subject": 0.0376,
+      "confidence": 0.9872,
+      "latency_ms": 875,
+      "tokens_in": 453
+    },
+    {
+      "item": "CASE-0029:invented_fact11",
+      "case": "CASE-0029",
+      "kind": "invented_fact",
+      "expected_backed": false,
+      "claim": "The account was opened using a forged address proof.",
+      "evidence": [
+        "The account was 164 days old at the start of the window and had been inactive for 0 days before it. (data: {\"account_age_days\":164,\"dormancy_days\":0})"
+      ],
+      "rule_based": "not_checkable",
+      "zone": "not_backed",
+      "p_supports": 0.0002,
+      "p_contradicts": 0.0003,
+      "p_says_nothing": 0.9995,
+      "same_subject": 0.0009,
+      "confidence": 0.9962,
+      "latency_ms": 859,
+      "tokens_in": 231
+    },
+    {
+      "item": "CASE-0022:invented_fact12",
+      "case": "CASE-0022",
+      "kind": "invented_fact",
+      "expected_backed": false,
+      "claim": "The customer also holds a joint account with a relative at another bank.",
+      "evidence": [
+        "KYC records the customer as Student in Chandigarh, declared income ₹44,000 a year and declared turnover ₹5,360 a month; KYC status verified. (data: {\"occupation\":\"Student\",\"declared_income\":44000.0,\"declared_turnover\":5360.0,\"kyc_status\":\"verified\"})"
+      ],
+      "rule_based": "not_checkable",
+      "zone": "not_backed",
+      "p_supports": 0.0,
+      "p_contradicts": 0.0,
+      "p_says_nothing": 0.9999,
+      "same_subject": 0.001,
+      "confidence": 0.9994,
+      "latency_ms": 1093,
+      "tokens_in": 265
+    },
+    {
+      "item": "CASE-0013:invented_fact13",
+      "case": "CASE-0013",
+      "kind": "invented_fact",
+      "expected_backed": false,
+      "claim": "The customer also holds a joint account with a relative at another bank.",
+      "evidence": [
+        "KYC records the customer as Kirana store owner in Coimbatore, declared income ₹7,84,000 a year and declared turnover ₹5,59,000 a month; KYC status verified. (data: {\"occupation\":\"Kirana store owner\",\"declared_income\":784000.0,\"declared_turnover\":559000.0,\"kyc_status\":\"verified\"})"
+      ],
+      "rule_based": "not_checkable",
+      "zone": "not_backed",
+      "p_supports": 0.0001,
+      "p_contradicts": 0.0004,
+      "p_says_nothing": 0.9995,
+      "same_subject": 0.0007,
+      "confidence": 0.9956,
+      "latency_ms": 2125,
+      "tokens_in": 279
+    },
+    {
+      "item": "CASE-0009:invented_fact14",
+      "case": "CASE-0009",
+      "kind": "invented_fact",
+      "expected_backed": false,
+      "claim": "The account owner was previously reported to the police for fraud.",
+      "evidence": [
+        "Window credits are equivalent to ₹11,49,651 a month, 29.3 times the declared turnover. (data: {\"monthly_equivalent\":1149650.96,\"turnover_multiple\":29.33})",
+        "0 open fraud complaint(s) name this account as beneficiary. (data: {\"count\":0,\"victims\":[],\"amount\":0,\"complaint_ids\":[]})"
+      ],
+      "rule_based": "not_checkable",
+      "zone": "not_backed",
+      "p_supports": 0.0071,
+      "p_contradicts": 0.9925,
+      "p_says_nothing": 0.0003,
+      "same_subject": 0.0135,
+      "confidence": 0.9587,
+      "latency_ms": 906,
+      "tokens_in": 284
+    },
+    {
+      "item": "CASE-0009:invented_fact15",
+      "case": "CASE-0009",
+      "kind": "invented_fact",
+      "expected_backed": false,
+      "claim": "The customer also holds a joint account with a relative at another bank.",
+      "evidence": [
+        "The account was 158 days old at the start of the window and had been inactive for 4 days before it. (data: {\"account_age_days\":158,\"dormancy_days\":4})"
+      ],
+      "rule_based": "not_checkable",
+      "zone": "not_backed",
+      "p_supports": 0.0001,
+      "p_contradicts": 0.0003,
+      "p_says_nothing": 0.9997,
+      "same_subject": 0.0003,
+      "confidence": 0.9971,
+      "latency_ms": 875,
+      "tokens_in": 235
+    },
+    {
+      "item": "CASE-0028:invented_fact16",
+      "case": "CASE-0028",
+      "kind": "invented_fact",
+      "expected_backed": false,
+      "claim": "The customer also holds a joint account with a relative at another bank.",
+      "evidence": [
+        "Window credits are equivalent to ₹9,12,691 a month, 24.9 times the declared turnover. (data: {\"monthly_equivalent\":912691.31,\"turnover_multiple\":24.87})"
+      ],
+      "rule_based": "not_checkable",
+      "zone": "not_backed",
+      "p_supports": 0.0001,
+      "p_contradicts": 0.001,
+      "p_says_nothing": 0.9988,
+      "same_subject": 0.0006,
+      "confidence": 0.9914,
+      "latency_ms": 891,
+      "tokens_in": 244
+    },
+    {
+      "item": "CASE-0019:invented_fact17",
+      "case": "CASE-0019",
+      "kind": "invented_fact",
+      "expected_backed": false,
+      "claim": "The funds were used to buy gold from a jeweller in another city.",
+      "evidence": [
+        "Window credits are equivalent to ₹41,44,343 a month, 128.5 times the declared turnover. (data: {\"monthly_equivalent\":4144343.25,\"turnover_multiple\":128.5})"
+      ],
+      "rule_based": "not_checkable",
+      "zone": "not_backed",
+      "p_supports": 0.0181,
+      "p_contradicts": 0.0193,
+      "p_says_nothing": 0.9626,
+      "same_subject": 0.0517,
+      "confidence": 0.8311,
+      "latency_ms": 875,
+      "tokens_in": 248
+    },
+    {
+      "item": "CASE-0014:invented_fact18",
+      "case": "CASE-0014",
+      "kind": "invented_fact",
+      "expected_backed": false,
+      "claim": "The funds were used to buy gold from a jeweller in another city.",
+      "evidence": [
+        "67 senders paid ₹1,82,100 in 67 credits; 0% had no dealings with the account in the prior 90 days. (data: {\"senders\":[{\"ref\":\"CPY-504791\",\"amount\":5100.0,\"count\":1,\"name\":\"Radhika Walla\",\"type\":\"counterparty\"},{\"ref\":\"CPY-865571\",\"amount\":5100.0,\"count\":1,\"name\":\"Peter Sharma\",\"type\":\"counterparty\"},{\"ref\":\"CPY-975621\",\"amount\":5100.0,\"count\":1,\"name\":\"Girik Savant\",\"type\":\"counterparty\"},{\"ref\":\"CPY-802059\",\"amount\":5100.0,\"count\":1,\"name\":\"Gabriel Rastogi\",\"type\":\"counterparty\"},{\"ref\":\"CPY-614379\",\"amount\":5100.0,\"count\":1,\"name\":\"Simon Nagarajan\",\"type\":\"counterparty\"}],\"sender_count\":67})"
+      ],
+      "rule_based": "not_checkable",
+      "zone": "not_backed",
+      "p_supports": 0.0008,
+      "p_contradicts": 0.0056,
+      "p_says_nothing": 0.9936,
+      "same_subject": 0.0044,
+      "confidence": 0.9626,
+      "latency_ms": 985,
+      "tokens_in": 432
+    },
+    {
+      "item": "CASE-0039:invented_fact19",
+      "case": "CASE-0039",
+      "kind": "invented_fact",
+      "expected_backed": false,
+      "claim": "The customer also holds a joint account with a relative at another bank.",
+      "evidence": [
+        "Money left a median of 844 minutes after it arrived; 73% of inflow went out within 24 hours. (data: {\"median_exit_minutes\":843.8,\"pass_through_ratio\":0.7342})"
+      ],
+      "rule_based": "not_checkable",
+      "zone": "not_backed",
+      "p_supports": 0.0,
+      "p_contradicts": 0.0,
+      "p_says_nothing": 0.9999,
+      "same_subject": 0.0,
+      "confidence": 0.9993,
+      "latency_ms": 907,
+      "tokens_in": 245
     }
   ]
 }
